@@ -29,7 +29,8 @@ import { CloudArchitectureLab } from './CloudArchitectureLab';
 import { CloudMasterChallenge } from './CloudMasterChallenge';
 import { EbpfRuntimeLab } from '../containers/EbpfRuntimeLab';
 import { ServerlessSecurityLab } from './ServerlessSecurityLab';
-import { Cloud, ArrowLeft } from 'lucide-react';
+import { Cloud } from 'lucide-react';
+import { LabShellBar } from '../../components/ui/LabShellBar';
 
 export const CloudSimulation: React.FC = () => {
   const language = useSimulationStore((s) => s.language);
@@ -107,47 +108,19 @@ export const CloudSimulation: React.FC = () => {
   ];
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-950 overflow-hidden select-none">
-      {/* Top Thin Shell Header Nav */}
-      <div className="h-12 border-b border-slate-800 bg-slate-900/90 px-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-3">
-          {activeTab !== 'map' && (
-            <button
-              onClick={() => setActiveTab('map')}
-              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors flex items-center gap-1 text-xs font-bold"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-              <span>{isAr ? 'الخريطة' : 'Map'}</span>
-            </button>
-          )}
-
-          <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs min-w-0">
-            <Cloud className="w-4 h-4 shrink-0" />
-            <span className="truncate max-w-[140px] sm:max-w-xs md:max-w-none">{isAr ? 'عالم أمن الحوسبة السحابية (Nexora Cloud)' : 'Cloud Security World (Nexora Cloud)'}</span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1 overflow-x-auto py-1 max-w-3xl text-[11px] no-scrollbar">
-          {navTabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setActiveTab(t.id)}
-              className={`px-2.5 py-1 rounded-lg font-mono font-bold transition-all whitespace-nowrap ${
-                activeTab === t.id
-                  ? 'bg-cyan-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
-            >
-              {isAr ? t.labelAr : t.labelEn}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="flex-1 flex flex-col h-full zorg-canvas overflow-hidden select-none">
+      <LabShellBar
+        title={isAr ? 'عالم أمن الحوسبة السحابية (Nexora Cloud)' : 'Cloud Security World (Nexora Cloud)'}
+        icon={Cloud}
+        onBack={activeTab !== 'map' ? () => setActiveTab('map') : undefined}
+        backLabel={isAr ? 'الخريطة' : 'Map'}
+        tabs={navTabs.map((t) => ({ id: t.id, label: isAr ? t.labelAr : t.labelEn }))}
+        activeTabId={activeTab}
+        onSelectTab={setActiveTab}
+      />
 
       {/* Main Lab Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {renderActiveLab()}
-      </div>
+      <div className="flex-1 flex flex-col overflow-hidden">{renderActiveLab()}</div>
     </div>
   );
 };

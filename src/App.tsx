@@ -1,5 +1,6 @@
-import React, { useEffect, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { Header } from './components/ui/Header';
+import { EnterpriseSidebar } from './components/navigation/EnterpriseSidebar';
 import { useSimulationStore, SimulationId } from './stores/simulationStore';
 import { GlobalSearchModal } from './components/search/GlobalSearchModal';
 import { getRegisteredSimulation, simulationRegistry } from './simulations/registry';
@@ -157,41 +158,71 @@ export default function App() {
     reloadFromStorage();
   }, [reloadFromStorage]);
 
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('omega_sidebar_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileSidebarOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [mobileSidebarOpen]);
+
   const activeRegistration = getRegisteredSimulation(activeSimulationId);
   const ActiveComponent = activeRegistration.component;
 
-  const themeClass = 
-    theme === 'light' 
-      ? 'bg-slate-50 text-slate-900' 
-      : theme === 'dark' 
-      ? 'bg-slate-950 text-slate-100' 
-      : 'bg-[#070b16] text-slate-100';
-
   return (
-    <div className={`min-h-screen flex flex-col ${themeClass} selection:bg-cyan-500/20 selection:text-cyan-200 transition-colors duration-200`}>
-      <Header />
-      <GlobalSearchModal />
+    <div className="h-screen overflow-hidden flex zorg-canvas selection:bg-cyan-500/20 selection:text-cyan-200 transition-colors duration-200">
+      <EnterpriseSidebar
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => {
+          setSidebarCollapsed((prev) => {
+            const next = !prev;
+            try {
+              localStorage.setItem('omega_sidebar_collapsed', String(next));
+            } catch {}
+            return next;
+          });
+        }}
+        mobileOpen={mobileSidebarOpen}
+        onCloseMobile={() => setMobileSidebarOpen(false)}
+      />
 
-      <main className="flex-1 flex flex-col overflow-hidden relative">
-        <SimulationErrorBoundary
-          key={activeSimulationId}
-          language={language}
-          onReset={() => useSimulationStore.getState().setActiveSimulation(activeSimulationId)}
-        >
-          <Suspense
-            fallback={
-              <div className="flex-1 flex items-center justify-center bg-slate-950">
-                <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                  <span>INITIALIZING LAB ENVIRONMENT...</span>
-                </div>
-              </div>
-            }
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+        <Header onToggleMobileSidebar={() => setMobileSidebarOpen((prev) => !prev)} />
+        <GlobalSearchModal />
+
+        <main className="flex-1 flex flex-col overflow-hidden relative">
+          <SimulationErrorBoundary
+            key={activeSimulationId}
+            language={language}
+            onReset={() => useSimulationStore.getState().setActiveSimulation(activeSimulationId)}
           >
-            <ActiveComponent />
-          </Suspense>
-        </SimulationErrorBoundary>
-      </main>
+            <Suspense
+              fallback={
+                <div className="flex-1 flex items-center justify-center zorg-canvas">
+                  <div className="flex items-center gap-2 text-xs font-mono text-cyan-500 dark:text-cyan-400">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+                    <span>{language === 'ar' ? 'جارٍ تهيئة بيئة المحاكاة...' : 'Initializing Lab Environment...'}</span>
+                  </div>
+                </div>
+              }
+            >
+              <ActiveComponent />
+            </Suspense>
+          </SimulationErrorBoundary>
+        </main>
+      </div>
     </div>
   );
 }

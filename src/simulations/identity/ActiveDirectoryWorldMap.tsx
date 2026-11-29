@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   Server,
   Layers,
-  Sparkles,
   Lock,
   Workflow,
   CheckCircle2,
@@ -198,43 +197,41 @@ export const ActiveDirectoryWorldMap: React.FC<ActiveDirectoryWorldMapProps> = (
   ];
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8 select-none">
+    <div className="p-6 max-w-7xl mx-auto space-y-8 select-none text-[var(--zorg-text-primary)]">
       {/* Hero Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 border border-slate-800 p-8 shadow-2xl">
-        <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-          <FolderGit2 className="w-96 h-96 text-cyan-400" />
-        </div>
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-800/80 text-cyan-300 text-xs font-mono font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{isAr ? 'عالم أمن الهوية والمؤسسات (World 7)' : 'Enterprise Identity & Active Directory World'}</span>
+      <div className="rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-6 sm:p-8">
+        <div className="max-w-3xl space-y-4">
+          <div className="text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+            <span>{isAr ? 'العالم ٧ · أمن الهوية والمؤسسات (Active Directory) · ZORG' : 'World 7 · Enterprise Identity & Active Directory · ZORG'}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--zorg-text-primary)]">
             {isAr ? 'خارطة منظومة Active Directory ومصادقة Kerberos' : 'Active Directory & Kerberos Architecture Map'}
           </h1>
-          <p className="text-slate-300 text-sm leading-relaxed">
+          <p className="text-[var(--zorg-text-secondary)] text-sm leading-relaxed">
             {isAr
               ? 'استكشف المعمارية المتكاملة لإدارة الهوية في المؤسسات: من شجرة الغابة ووحدات OU إلى تبادل تذاكر Kerberos وحزم PAC وقوائم التحكم بالوصول DACL وسياسات GPO المركزية.'
               : 'Explore the complete enterprise identity model: from Forest/OU hierarchy and nested groups to Kerberos 3-tier ticket exchanges (AS/TGS), PAC tokens, resource authorization, and Group Policy inheritance.'}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono">
-            <span className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300">
-              Forest: <strong className="text-cyan-400">nexora.local</strong>
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-[var(--zorg-text-secondary)]" dir="ltr">
+            <span>
+              Forest: <strong className="text-cyan-600 dark:text-cyan-400">nexora.local</strong>
             </span>
-            <span className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300">
-              Domain: <strong className="text-cyan-400">corp.nexora.local</strong>
+            <span aria-hidden="true">·</span>
+            <span>
+              Domain: <strong className="text-cyan-600 dark:text-cyan-400">corp.nexora.local</strong>
             </span>
-            <span className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300">
-              KDC / DC: <strong className="text-emerald-400">DC01-NEXORA (10.0.1.10)</strong>
+            <span aria-hidden="true">·</span>
+            <span>
+              KDC / DC: <strong className="text-emerald-600 dark:text-emerald-400">DC01-NEXORA (10.0.1.10)</strong>
             </span>
           </div>
         </div>
       </div>
 
       {/* Conceptual Pipeline Visualization */}
-      <div className="bg-slate-900/60 rounded-2xl border border-slate-800 p-6 space-y-4">
-        <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
+      <div className="bg-[var(--zorg-bg-surface)] rounded-2xl border border-[var(--zorg-border-subtle)] p-6 space-y-4">
+        <h3 className="text-xs font-mono font-bold text-[var(--zorg-text-muted)] tracking-wider">
           {isAr ? 'سلسلة تدفق الهوية والتفويض في بيئة ويندوز المؤسسية:' : 'Enterprise Identity & Access Chain:'}
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs font-mono">
@@ -249,10 +246,10 @@ export const ActiveDirectoryWorldMap: React.FC<ActiveDirectoryWorldMapProps> = (
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col justify-between"
+              className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)] flex flex-col justify-between"
             >
-              <span className="text-[11px] font-bold text-cyan-400">{isAr ? item.ar : item.step}</span>
-              <span className="text-[10px] text-slate-400 mt-1">{item.sub}</span>
+              <span className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">{isAr ? item.ar : item.step}</span>
+              <span className="text-[10px] text-[var(--zorg-text-muted)] mt-1" dir="ltr">{item.sub}</span>
             </div>
           ))}
         </div>
@@ -266,46 +263,44 @@ export const ActiveDirectoryWorldMap: React.FC<ActiveDirectoryWorldMapProps> = (
             <div
               key={cluster.id}
               onClick={() => onSelectLab(cluster.id)}
-              className={`group relative flex flex-col justify-between p-6 rounded-2xl bg-slate-900/70 border ${cluster.border} hover:border-cyan-400/80 hover:bg-slate-900/90 transition-all duration-200 cursor-pointer shadow-lg hover:shadow-cyan-950/30 hover:-translate-y-0.5`}
+              className="group flex flex-col justify-between p-6 rounded-xl zorg-card border border-[var(--zorg-border-subtle)] hover:border-cyan-500/40 transition-colors cursor-pointer"
             >
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cluster.color} flex items-center justify-center text-white shadow-md`}
-                  >
-                    <Icon className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-950 border border-slate-800 text-cyan-400">
+                  <span className="text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400">
                     {cluster.badge}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="text-[11px] font-mono text-[var(--zorg-text-muted)]">
                     {isAr ? cluster.categoryAr : cluster.categoryEn}
                   </span>
-                  <h3 className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-base font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
                     {isAr ? cluster.titleAr : cluster.titleEn}
                   </h3>
-                  <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                  <p className="text-xs text-[var(--zorg-text-secondary)] mt-1.5 leading-relaxed">
                     {isAr ? cluster.descAr : cluster.descEn}
                   </p>
                 </div>
 
                 {/* Conceptual Connections */}
-                <div className="pt-2 border-t border-slate-800/80 space-y-1">
+                <div className="pt-2 border-t border-[var(--zorg-border-subtle)] space-y-1">
                   {(isAr ? cluster.connectionsAr : cluster.connectionsEn).map((conn, idx) => (
-                    <div key={idx} className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                      <CheckCircle2 className="w-3 h-3 text-cyan-400/70 shrink-0" />
+                    <div key={idx} className="flex items-center gap-1.5 text-[11px] text-[var(--zorg-text-muted)]">
+                      <CheckCircle2 className="w-3 h-3 text-cyan-500 shrink-0" />
                       <span>{conn}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 flex items-center justify-between text-xs font-mono font-bold text-cyan-400 group-hover:text-cyan-300">
+              <div className="pt-4 flex items-center justify-between text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">
                 <span>{isAr ? 'فتح المختبر التفاعلي' : 'Launch Interactive Lab'}</span>
-                <Arrow className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <Arrow className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </div>
             </div>
           );

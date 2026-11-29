@@ -23,7 +23,7 @@ import {
   Network,
   Cpu,
   ArrowRight,
-  Sparkles,
+  Terminal,
 } from 'lucide-react';
 
 interface CloudWorldMapProps {
@@ -219,8 +219,8 @@ export const CloudWorldMap: React.FC<CloudWorldMapProps> = ({ onSelectLab }) => 
       id: 'master',
       titleEn: 'Master Challenge',
       titleAr: 'التحدي السحابي الشامل',
-      icon: Sparkles,
-      color: 'border-amber-500 text-amber-300 bg-amber-950/30',
+      icon: Terminal,
+      color: 'border-amber-500/40 text-amber-600 dark:text-amber-300 bg-amber-500/10',
       badgeEn: 'CIS Benchmark Hardening',
       badgeAr: 'تحصين المؤسسة واعتماد CIS',
       descriptionEn: 'Culminating challenge: remediate critical cloud flaws, stop ongoing attacks, and achieve CIS Grade A.',
@@ -230,38 +230,32 @@ export const CloudWorldMap: React.FC<CloudWorldMapProps> = ({ onSelectLab }) => 
   ];
 
   return (
-    <div className="flex-1 flex flex-col p-6 bg-slate-950 text-slate-100 overflow-y-auto select-none">
+    <div className="flex-1 flex flex-col p-6 zorg-canvas text-[var(--zorg-text-primary)] overflow-y-auto select-none">
       {/* Hero Header */}
-      <div className="mb-6 p-6 rounded-3xl bg-gradient-to-r from-cyan-950/60 via-slate-900 to-indigo-950/60 border border-cyan-800/40 shadow-2xl relative overflow-hidden">
-        <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                NEXORA CLOUD PLATFORM
-              </span>
-              <span className="text-xs text-slate-400 font-mono">WORLD 18 • VENDOR-NEUTRAL ARCHITECTURE</span>
-            </div>
-            <h1 className="text-2xl lg:text-3xl font-black text-white tracking-tight">
-              {isAr ? 'عالم أمن الحوسبة السحابية (Cloud Security World)' : 'Enterprise Cloud Security World'}
-            </h1>
-            <p className="text-xs lg:text-sm text-slate-300 max-w-2xl mt-1 leading-relaxed">
-              {isAr
-                ? 'محاكاة حتمية متكاملة لبيئة سحابية مؤسسية تشمل إدارة الهويات (IAM)، شبكات VPC، مجموعات الأمان، تخزين S3، وحماية IMDS من هجمات SSRF واحتواء الحوادث.'
-                : 'Deterministic, hands-on simulation covering Multi-Tenant Accounts, IAM Least Privilege, VPC Routing, Stateful Security Groups, S3 Hardening, IMDSv2 SSRF Defense, and Cloud Incident Response.'}
-            </p>
+      <div className="mb-6 p-6 rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+            <span>{isAr ? 'العالم ١٨ · منصة السحابة المؤسسية · ZORG' : 'World 18 · Enterprise Cloud Architecture · ZORG'}</span>
           </div>
+          <h1 className="text-2xl lg:text-3xl font-black text-[var(--zorg-text-primary)] tracking-tight">
+            {isAr ? 'عالم أمن الحوسبة السحابية (Cloud Security World)' : 'Enterprise Cloud Security World'}
+          </h1>
+          <p className="text-xs lg:text-sm text-[var(--zorg-text-secondary)] max-w-2xl leading-relaxed">
+            {isAr
+              ? 'محاكاة حتمية متكاملة لبيئة سحابية مؤسسية تشمل إدارة الهويات (IAM)، شبكات VPC، مجموعات الأمان، تخزين S3، وحماية IMDS من هجمات SSRF واحتواء الحوادث.'
+              : 'Deterministic, hands-on simulation covering Multi-Tenant Accounts, IAM Least Privilege, VPC Routing, Stateful Security Groups, S3 Hardening, IMDSv2 SSRF Defense, and Cloud Incident Response.'}
+          </p>
+        </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => onSelectLab('master')}
-              className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-950/50 transition-all transform hover:scale-[1.02]"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>{isAr ? 'بدء التحدي الشامل' : 'Start Master Challenge'}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            onClick={() => onSelectLab('master')}
+            className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <Terminal className="w-4 h-4 shrink-0" />
+            <span>{isAr ? 'بدء التحدي الشامل' : 'Start Master Challenge'}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180 shrink-0" />
+          </button>
         </div>
       </div>
 
@@ -273,27 +267,27 @@ export const CloudWorldMap: React.FC<CloudWorldMapProps> = ({ onSelectLab }) => 
             <div
               key={lab.id}
               onClick={() => onSelectLab(lab.labId)}
-              className="group p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-600/60 hover:bg-slate-800/60 transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg relative overflow-hidden"
+              className="group p-5 rounded-xl zorg-card border border-[var(--zorg-border-subtle)] hover:border-cyan-500/40 transition-colors cursor-pointer flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <div className={`p-2.5 rounded-xl border ${lab.color}`}>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="p-2 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-cyan-600 dark:text-cyan-400">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300">
+                  <span className="text-[11px] font-mono text-[var(--zorg-text-muted)] text-end truncate max-w-[60%]">
                     {isAr ? lab.badgeAr : lab.badgeEn}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-sm font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
                   {isAr ? lab.titleAr : lab.titleEn}
                 </h3>
-                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                <p className="text-xs text-[var(--zorg-text-secondary)] mt-1.5 leading-relaxed line-clamp-3">
                   {isAr ? lab.descriptionAr : lab.descriptionEn}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 group-hover:text-cyan-300 font-semibold">
+              <div className="mt-4 pt-3 border-t border-[var(--zorg-border-subtle)] flex items-center justify-between text-xs text-[var(--zorg-text-muted)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 font-semibold">
                 <span>{isAr ? 'فتح المختبر التفاعلي' : 'Launch Interactive Lab'}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
               </div>

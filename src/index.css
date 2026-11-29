@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *, .modern, .modern *));
+
 @theme {
   --font-sans: 'IBM Plex Sans Arabic', 'Readex Pro', 'Noto Sans Arabic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Noto Kufi Arabic', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -9,7 +11,7 @@
   --color-omega-success: #10b981; /* Emerald 500 */
   --color-omega-warning: #f59e0b; /* Amber 500 */
   --color-omega-danger: #ef4444; /* Red 500 */
-  
+
   --color-omega-bg: #020617; /* Slate 950 */
   --color-omega-surface: #0f172a; /* Slate 900 */
   --color-omega-border: #1e293b; /* Slate 800 */
@@ -17,27 +19,89 @@
 }
 
 @layer base {
+  /* =========================================================================
+     ZORG SEMANTIC DESIGN TOKENS (Modern Navy / Tactical Dark / Light Crisp)
+     ========================================================================= */
+  :root,
+  html.modern {
+    color-scheme: dark;
+    --zorg-bg-canvas: #0B1020;
+    --zorg-bg-surface: #10172B;
+    --zorg-bg-elevated: #162038;
+    --zorg-surface-elevated: #162038;
+    --zorg-surface-hover: #1E293B;
+    --zorg-bg-muted: rgba(17, 24, 39, 0.72);
+    --zorg-border-subtle: rgba(148, 163, 184, 0.14);
+    --zorg-border-strong: rgba(148, 163, 184, 0.24);
+    --zorg-text-primary: #F1F5F9;
+    --zorg-text-secondary: #CBD5E1;
+    --zorg-text-muted: #94A3B8;
+    --zorg-accent-cyan: #22D3EE;
+    --zorg-accent-emerald: #10B981;
+    --zorg-accent-amber: #F59E0B;
+    --zorg-accent-rose: #F43F5E;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --zorg-bg-canvas: #020617;
+    --zorg-bg-surface: #090F1E;
+    --zorg-bg-elevated: #0F172A;
+    --zorg-surface-elevated: #0F172A;
+    --zorg-surface-hover: #1E293B;
+    --zorg-bg-muted: rgba(15, 23, 42, 0.75);
+    --zorg-border-subtle: rgba(30, 41, 59, 0.9);
+    --zorg-border-strong: rgba(51, 65, 85, 0.9);
+    --zorg-text-primary: #F8FAFC;
+    --zorg-text-secondary: #CBD5E1;
+    --zorg-text-muted: #94A3B8;
+    --zorg-accent-cyan: #22D3EE;
+    --zorg-accent-emerald: #10B981;
+    --zorg-accent-amber: #F59E0B;
+    --zorg-accent-rose: #F43F5E;
+  }
+
+  html.light {
+    color-scheme: light;
+    --zorg-bg-canvas: #F8FAFC;
+    --zorg-bg-surface: #FFFFFF;
+    --zorg-bg-elevated: #F1F5F9;
+    --zorg-surface-elevated: #F1F5F9;
+    --zorg-surface-hover: #E2E8F0;
+    --zorg-bg-muted: rgba(241, 245, 249, 0.85);
+    --zorg-border-subtle: #E2E8F0;
+    --zorg-border-strong: #CBD5E1;
+    --zorg-text-primary: #0F172A;
+    --zorg-text-secondary: #334155;
+    --zorg-text-muted: #64748B;
+    --zorg-accent-cyan: #0891B2;
+    --zorg-accent-emerald: #059669;
+    --zorg-accent-amber: #D97706;
+    --zorg-accent-rose: #E11D48;
+  }
+
   html {
     font-family: var(--font-sans);
+    background-color: var(--zorg-bg-canvas);
+    color: var(--zorg-text-primary);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* =========================================================================
-     ZORG TRI-THEME ARCHITECTURE: Light, Modern & Dark Styling Overrides
-     ========================================================================= */
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--zorg-bg-canvas);
+    color: var(--zorg-text-primary);
+    line-height: 1.6;
+    @apply antialiased;
+  }
 
-  /* 1. LIGHT CRISP MODE */
-  html.light {
-    color-scheme: light;
-    background-color: #f8fafc;
-    color: #0f172a;
-  }
-  html.light body {
-    background-color: #f8fafc;
-    color: #0f172a;
-  }
+  /* =========================================================================
+     BACKWARD-COMPATIBILITY LAYER FOR INNER SIMULATION PANELS
+     Ensures 60 legacy simulation modules adapt gracefully to Light & Modern
+     until individually refactored, while preserving solid CTA white text.
+     ========================================================================= */
   html.light .bg-slate-950 {
     background-color: #f8fafc !important;
   }
@@ -49,16 +113,20 @@
   html.light .bg-slate-900\/40,
   html.light .bg-slate-900\/50,
   html.light .bg-slate-900\/60,
+  html.light .bg-slate-900\/70,
   html.light .bg-slate-900\/80,
-  html.light .bg-slate-900\/90 {
-    background-color: rgba(255, 255, 255, 0.9) !important;
+  html.light .bg-slate-900\/90,
+  html.light .bg-slate-900\/95 {
+    background-color: rgba(255, 255, 255, 0.92) !important;
   }
   html.light .bg-slate-950\/40,
   html.light .bg-slate-950\/50,
   html.light .bg-slate-950\/60,
+  html.light .bg-slate-950\/70,
   html.light .bg-slate-950\/80,
-  html.light .bg-slate-950\/90 {
-    background-color: rgba(248, 250, 252, 0.9) !important;
+  html.light .bg-slate-950\/90,
+  html.light .bg-slate-950\/95 {
+    background-color: rgba(248, 250, 252, 0.94) !important;
   }
   html.light .bg-slate-800,
   html.light .bg-slate-800\/40,
@@ -69,8 +137,11 @@
   html.light .border-slate-800,
   html.light .border-slate-800\/50,
   html.light .border-slate-800\/60,
+  html.light .border-slate-800\/80,
+  html.light .border-slate-800\/90,
   html.light .border-slate-900,
-  html.light .border-slate-900\/50 {
+  html.light .border-slate-900\/50,
+  html.light .border-slate-900\/80 {
     border-color: #e2e8f0 !important;
   }
   html.light .border-slate-700 {
@@ -79,6 +150,17 @@
   html.light .text-white,
   html.light .text-slate-100 {
     color: #0f172a !important;
+  }
+  html.light .bg-cyan-600.text-white,
+  html.light .bg-emerald-600.text-white,
+  html.light .bg-rose-600.text-white,
+  html.light .bg-amber-600.text-white,
+  html.light .bg-indigo-600.text-white,
+  html.light .bg-slate-700.text-white,
+  html.light .bg-slate-900.text-white,
+  html.light .bg-gradient-to-br .text-white,
+  html.light .bg-gradient-to-r .text-white {
+    color: #ffffff !important;
   }
   html.light .text-slate-200 {
     color: #1e293b !important;
@@ -93,60 +175,41 @@
     color: #64748b !important;
   }
 
-  /* 2. MODERN NAVY / OBSIDIAN MODE */
-  html.modern {
-    color-scheme: dark;
-    background-color: #070b16;
-    color: #f8fafc;
-  }
-  html.modern body {
-    background-color: #070b16;
-    color: #f8fafc;
-  }
   html.modern .bg-slate-950 {
-    background-color: #070b16 !important;
+    background-color: #0B1020 !important;
   }
   html.modern .bg-slate-900 {
-    background-color: #0d1527 !important;
+    background-color: #111827 !important;
   }
   html.modern .bg-slate-900\/20,
   html.modern .bg-slate-900\/30,
   html.modern .bg-slate-900\/40,
   html.modern .bg-slate-900\/50,
   html.modern .bg-slate-900\/60,
+  html.modern .bg-slate-900\/70,
   html.modern .bg-slate-900\/80,
-  html.modern .bg-slate-900\/90 {
-    background-color: rgba(13, 21, 39, 0.8) !important;
+  html.modern .bg-slate-900\/90,
+  html.modern .bg-slate-900\/95 {
+    background-color: rgba(17, 24, 39, 0.88) !important;
   }
   html.modern .bg-slate-950\/40,
   html.modern .bg-slate-950\/50,
   html.modern .bg-slate-950\/60,
+  html.modern .bg-slate-950\/70,
   html.modern .bg-slate-950\/80,
-  html.modern .bg-slate-950\/90 {
-    background-color: rgba(7, 11, 22, 0.85) !important;
+  html.modern .bg-slate-950\/90,
+  html.modern .bg-slate-950\/95 {
+    background-color: rgba(11, 16, 32, 0.92) !important;
   }
   html.modern .border-slate-800,
   html.modern .border-slate-800\/50,
   html.modern .border-slate-800\/60,
-  html.modern .border-slate-900 {
-    border-color: #1a2744 !important;
-  }
-
-  /* 3. TACTICAL DARK / TERMINAL BLACK MODE */
-  html.dark {
-    color-scheme: dark;
-    background-color: #020617;
-    color: #f8fafc;
-  }
-  html.dark body {
-    background-color: #020617;
-    color: #f8fafc;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    @apply antialiased;
+  html.modern .border-slate-800\/80,
+  html.modern .border-slate-800\/90,
+  html.modern .border-slate-900,
+  html.modern .border-slate-900\/50,
+  html.modern .border-slate-900\/80 {
+    border-color: #1E293B !important;
   }
 
   /* Monospace Telemetry defaults */
@@ -174,25 +237,57 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-omega-border);
+    background: var(--zorg-border-strong);
     border-radius: 99px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-omega-muted);
+    background: var(--zorg-text-muted);
   }
 }
 
 @layer components {
-  .cyber-panel {
-    @apply bg-slate-950/50 backdrop-blur-md border border-slate-900 shadow-2xl;
+  .zorg-canvas {
+    background-color: var(--zorg-bg-canvas);
+    color: var(--zorg-text-primary);
   }
-  
+
+  .zorg-surface {
+    background-color: var(--zorg-bg-surface);
+    border-color: var(--zorg-border-subtle);
+    color: var(--zorg-text-primary);
+  }
+
+  .zorg-elevated {
+    background-color: var(--zorg-bg-elevated);
+    border-color: var(--zorg-border-subtle);
+    color: var(--zorg-text-primary);
+  }
+
+  .zorg-card {
+    background-color: var(--zorg-bg-surface);
+    border: 1px solid var(--zorg-border-subtle);
+    color: var(--zorg-text-primary);
+  }
+
+  .zorg-divider {
+    border-color: var(--zorg-border-subtle);
+  }
+
+  .cyber-panel {
+    background-color: var(--zorg-bg-surface);
+    border: 1px solid var(--zorg-border-subtle);
+    @apply backdrop-blur-md;
+  }
+
   .cyber-button-primary {
-    @apply px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg transition-all active:scale-95 font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
+    @apply px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg transition-all active:scale-95 font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2;
   }
 
   .cyber-input {
-    @apply bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-400 transition-all;
+    background-color: var(--zorg-bg-elevated);
+    border: 1px solid var(--zorg-border-subtle);
+    color: var(--zorg-text-primary);
+    @apply rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/80 focus:border-cyan-400 transition-all;
   }
 }
 

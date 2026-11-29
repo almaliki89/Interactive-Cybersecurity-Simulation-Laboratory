@@ -212,46 +212,42 @@ export const ContainerWorldMap: React.FC<ContainerWorldMapProps> = ({ onSelectLa
   ];
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 bg-slate-950 text-slate-100">
+    <div className="flex-1 overflow-y-auto p-6 zorg-canvas text-[var(--zorg-text-primary)]">
       {/* Header Banner */}
       <div className="max-w-7xl mx-auto mb-8">
-        <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                  {isAr ? 'العالم 20 • النطاق E (CLOUD_DEVOPS)' : 'World 20 • Macro Domain E (CLOUD_DEVOPS)'}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  OMEGA V14
-                </span>
-              </div>
-              <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-                {isAr ? 'عالم أمن الحاويات وكوبرنيتيس (Containers & K8s Security)' : 'Container & Kubernetes Security World'}
-              </h1>
-              <p className="text-slate-400 text-sm mt-1 max-w-3xl">
+        <div className="p-6 rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+              <span>
                 {isAr
-                  ? 'منصة تفاعلية عميقة وشاملة لاستكشاف حدود عزل نواة لينكس، وتأمين سلاسل التوريد البرمجية، وتحصين معماريات Kubernetes وفق مبادئ انعدام الثقة (Zero Trust).'
-                  : 'Deep, interactive simulation engine exploring Linux kernel namespaces, container supply chain security, and enterprise Kubernetes cluster hardening.'}
-              </p>
+                  ? 'العالم ٢٠ · النطاق E (السحابة والحاويات) · ZORG'
+                  : 'World 20 · Domain E (Cloud & DevSecOps) · ZORG'}
+              </span>
             </div>
-
-            <button
-              onClick={() => onSelectLab('master')}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2 shrink-0 cursor-pointer"
-            >
-              <Terminal className="w-4 h-4" />
-              <span>{isAr ? 'خوض التحدي الشامل' : 'Launch Master Challenge'}</span>
-            </button>
+            <h1 className="text-2xl md:text-3xl font-black text-[var(--zorg-text-primary)] tracking-tight">
+              {isAr ? 'عالم أمن الحاويات وكوبرنيتيس (Containers & K8s Security)' : 'Container & Kubernetes Security World'}
+            </h1>
+            <p className="text-[var(--zorg-text-secondary)] text-sm max-w-3xl leading-relaxed">
+              {isAr
+                ? 'منصة تفاعلية عميقة وشاملة لاستكشاف حدود عزل نواة لينكس، وتأمين سلاسل التوريد البرمجية، وتحصين معماريات Kubernetes وفق مبادئ انعدام الثقة (Zero Trust).'
+                : 'Deep, interactive simulation engine exploring Linux kernel namespaces, container supply chain security, and enterprise Kubernetes cluster hardening.'}
+            </p>
           </div>
+
+          <button
+            onClick={() => onSelectLab('master')}
+            className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm transition-colors flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap"
+          >
+            <Terminal className="w-4 h-4 shrink-0" />
+            <span>{isAr ? 'خوض التحدي الشامل' : 'Launch Master Challenge'}</span>
+          </button>
         </div>
       </div>
 
       {/* Grid of Specialized Labs */}
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-          <Boxes className="w-4 h-4 text-cyan-400" />
+        <h2 className="text-xs font-bold text-[var(--zorg-text-muted)] tracking-wider mb-4 flex items-center gap-2">
+          <Boxes className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
           <span>{isAr ? 'المختبرات التخصصية (16 مختبراً تفاعلياً)' : 'Specialized Interactive Labs (16 Modules)'}</span>
         </h2>
 
@@ -264,38 +260,40 @@ export const ContainerWorldMap: React.FC<ContainerWorldMapProps> = ({ onSelectLa
               <div
                 key={lab.id}
                 onClick={() => onSelectLab(lab.id)}
-                className={`group p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                className={`group p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between ${
                   isMaster
-                    ? 'bg-gradient-to-b from-cyan-950/40 to-slate-900 border-cyan-500/40 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10'
-                    : 'bg-slate-900/60 hover:bg-slate-800/80 border-slate-800 hover:border-slate-700 hover:shadow-md'
+                    ? 'bg-cyan-500/8 border-cyan-500/40 hover:border-cyan-400'
+                    : 'zorg-card border-[var(--zorg-border-subtle)] hover:border-cyan-500/40'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div
-                      className={`p-2 rounded-lg ${
-                        isMaster ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-cyan-400 group-hover:bg-cyan-500/20'
+                      className={`p-2 rounded-lg border ${
+                        isMaster
+                          ? 'bg-cyan-600 text-white border-cyan-500'
+                          : 'bg-[var(--zorg-bg-elevated)] border-[var(--zorg-border-subtle)] text-cyan-600 dark:text-cyan-400'
                       } transition-colors`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${lab.badgeColor}`}>
+                    <span className="text-[11px] font-mono font-semibold text-[var(--zorg-text-muted)]">
                       {lab.level}
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-sm text-slate-100 group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-bold text-sm text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
                     {isAr ? lab.titleAr : lab.titleEn}
                   </h3>
 
-                  <p className="text-slate-400 text-xs mt-1.5 line-clamp-2 leading-relaxed">
+                  <p className="text-[var(--zorg-text-secondary)] text-xs mt-1.5 line-clamp-2 leading-relaxed">
                     {isAr ? lab.descAr : lab.descEn}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                <div className="mt-4 pt-3 border-t border-[var(--zorg-border-subtle)] flex items-center justify-between text-[11px] text-[var(--zorg-text-muted)] font-medium">
                   <span>{lab.category}</span>
-                  <span className="text-cyan-400 group-hover:underline font-bold">
+                  <span className="text-cyan-600 dark:text-cyan-400 group-hover:underline font-bold">
                     {isAr ? 'بدء المختبر ←' : 'Start Lab →'}
                   </span>
                 </div>

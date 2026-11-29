@@ -18,7 +18,6 @@ import {
   Lock,
   Boxes,
   Layers,
-  Sparkles,
   GitBranch,
 } from 'lucide-react';
 
@@ -212,27 +211,23 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
   const recommendedLab = progressPercent >= 90 ? 'master' : 'sast';
 
   return (
-    <div className="flex-1 overflow-y-auto p-6 bg-slate-950 text-slate-100 font-sans">
+    <div className="flex-1 overflow-y-auto p-6 zorg-canvas text-[var(--zorg-text-primary)] font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
         
         {/* Unified Cyber Range Header and Progress Strip */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Title Banner */}
-          <div className="lg:col-span-2 p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20 uppercase">
-                  {isAr ? 'العالم ٢٢ • السحابة والـ DEVOPS' : 'World 22 • Cloud & DevOps'}
-                </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">
-                  OMEGA LABS
+          <div className="lg:col-span-2 p-6 rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] flex flex-col justify-between">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+                <span>
+                  {isAr ? 'العالم ٢٢ · السحابة والـ DevSecOps · ZORG' : 'World 22 · Cloud & DevSecOps · ZORG'}
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-black text-[var(--zorg-text-primary)] tracking-tight">
                 {isAr ? 'مستودع أمن سلاسل التوريد والـ DevSecOps' : 'DevSecOps & Software Supply Chain World'}
               </h1>
-              <p className="text-slate-400 text-xs leading-relaxed max-w-2xl">
+              <p className="text-[var(--zorg-text-secondary)] text-xs leading-relaxed max-w-2xl">
                 {isAr
                   ? 'رتبة التدريب والتحدي الشامل لتطبيق آليات الشيفت ليفت، فحص الشيفرة SAST، مراقبة المكتبات المفتوحة SCA، بوابات OPA، التوقيع الرقمي بمقاييس SLSA Level 3.'
                   : 'Automated Cyber Range environment simulating continuous pipeline builds, security audits, cryptographic attestation, drift resolution, and compliance checking.'}
@@ -240,14 +235,14 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
             </div>
 
             {/* Recommended Next Action */}
-            <div className="mt-4 pt-3 border-t border-slate-850 flex items-center justify-between text-xs">
-              <span className="text-slate-500 font-medium">
+            <div className="mt-4 pt-3 border-t border-[var(--zorg-border-subtle)] flex items-center justify-between text-xs">
+              <span className="text-[var(--zorg-text-muted)] font-medium">
                 {isAr ? 'النشاط المقترح للمتابعة:' : 'RECOMMENDED ACTION:'}{' '}
-                <span className="text-purple-400 font-bold uppercase">{recommendedLab.toUpperCase()}</span>
+                <span className="text-cyan-600 dark:text-cyan-400 font-bold uppercase">{recommendedLab.toUpperCase()}</span>
               </span>
               <button
                 onClick={() => onSelectLab(recommendedLab)}
-                className="text-cyan-400 hover:text-cyan-300 font-bold transition-colors"
+                className="text-cyan-600 dark:text-cyan-400 hover:underline font-bold transition-colors cursor-pointer"
               >
                 {isAr ? 'ابدأ النشاط ←' : 'Start Task →'}
               </button>
@@ -255,20 +250,20 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
           </div>
 
           {/* World Progress Visualizer widget */}
-          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+          <div className="p-6 rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] flex flex-col justify-between space-y-4">
             <div>
-              <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest block">
+              <span className="text-[11px] font-mono font-bold text-[var(--zorg-text-muted)] tracking-wider block">
                 {isAr ? 'مؤشرات الإنجاز الإجمالية:' : 'WORLD DEVELOPMENT PROGRESS:'}
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl font-black text-white">{progressPercent}%</span>
-                <span className="text-xs text-slate-500">
+                <span className="text-3xl font-black text-[var(--zorg-text-primary)] tabular-nums">{progressPercent}%</span>
+                <span className="text-xs text-[var(--zorg-text-muted)] tabular-nums">
                   {totalHardenedPoints}/{totalMaxPoints} {isAr ? 'مؤشر أمني محصن' : 'Control Points Hardened'}
                 </span>
               </div>
               
               {/* Progress Bar */}
-              <div className="h-1.5 w-full bg-slate-950 rounded-full mt-2.5 overflow-hidden border border-slate-850">
+              <div className="h-1.5 w-full bg-[var(--zorg-bg-canvas)] rounded-full mt-2.5 overflow-hidden border border-[var(--zorg-border-subtle)]">
                 <div
                   className="h-full bg-cyan-500 rounded-full transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
@@ -277,18 +272,18 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
             </div>
 
             {/* Sub-phase Indicators */}
-            <div className="space-y-1.5 text-[10px] font-mono text-slate-400">
+            <div className="space-y-1.5 text-[10px] font-mono text-[var(--zorg-text-muted)] tabular-nums">
               <div className="flex justify-between">
                 <span>FOUNDATIONS (SAST, SECRETS)</span>
-                <span className="text-slate-300 font-bold">{Math.round(((sastCount + secretsCount) / (masterState.sastFindings.length + masterState.secretMatches.length)) * 100)}%</span>
+                <span className="text-[var(--zorg-text-primary)] font-bold">{Math.round(((sastCount + secretsCount) / (masterState.sastFindings.length + masterState.secretMatches.length)) * 100)}%</span>
               </div>
               <div className="flex justify-between">
                 <span>BUILD INTEGRITY (SCA, CONTAINER, SBOM)</span>
-                <span className="text-slate-300 font-bold">{Math.round(((scaCount + containerCount + sbomCount) / (masterState.dependencies.length + 1 + 1)) * 100)}%</span>
+                <span className="text-[var(--zorg-text-primary)] font-bold">{Math.round(((scaCount + containerCount + sbomCount) / (masterState.dependencies.length + 1 + 1)) * 100)}%</span>
               </div>
               <div className="flex justify-between">
                 <span>INFRA & DRIFT (TF, DRIFT)</span>
-                <span className="text-slate-300 font-bold">{Math.round(((tfCount + driftCount) / (masterState.terraformResources.length + masterState.driftFindings.length)) * 100)}%</span>
+                <span className="text-[var(--zorg-text-primary)] font-bold">{Math.round(((tfCount + driftCount) / (masterState.terraformResources.length + masterState.driftFindings.length)) * 100)}%</span>
               </div>
             </div>
           </div>
@@ -297,25 +292,24 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
         {/* Flagship Master Challenge Banner */}
         <div 
           onClick={() => onSelectLab('master')}
-          className="p-5 rounded-xl bg-gradient-to-r from-purple-900/40 via-slate-900 to-indigo-950/20 border border-purple-500/30 hover:border-purple-500/60 shadow-lg hover:shadow-purple-500/5 cursor-pointer transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4 group"
+          className="p-5 rounded-xl bg-[var(--zorg-bg-surface)] border border-cyan-500/35 hover:border-cyan-500/60 cursor-pointer transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-4 group"
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-purple-400 animate-pulse" />
-              <span className="text-xs font-mono font-bold text-purple-300 uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400">
+              <span>
                 {isAr ? 'بوابة التقويم الختامية' : 'Flagship Graduation Portal'}
               </span>
             </div>
-            <h2 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+            <h2 className="text-base font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
               {isAr ? 'التحدي الشامل: تحصين خط إنتاج Nexora CI/CD ومصادقة SLSA' : 'Nexora DevSecOps Master Pipeline Challenge'}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--zorg-text-secondary)]">
               {isAr 
                 ? 'طبق بوابات الأمان، وفحوصات الثغرات الثابتة والمفتوحة المصدر، وشفر Terraform، وتأكد من مطابقة SBOM وسلاسل Rekor.' 
                 : 'Assert all 11 security verification gates, secure pipeline code, check licenses, and complete cryptographic attestation.'}
             </p>
           </div>
-          <button className="px-4 py-2 rounded-lg bg-purple-500 text-slate-950 font-black text-xs shadow-md group-hover:bg-purple-400 transition-colors">
+          <button className="px-4 py-2 rounded-lg bg-cyan-600 text-white font-bold text-xs group-hover:bg-cyan-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer">
             {isAr ? 'خوض التحدي الشامل ←' : 'Launch Master Challenge ←'}
           </button>
         </div>
@@ -326,9 +320,8 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
             const phaseLabs = labs.filter((l) => l.phase === phase.id);
             return (
               <div key={phase.id} className="space-y-3">
-                <div className="flex items-center gap-2 border-b border-slate-900 pb-1.5">
-                  <span className="w-1 h-3 rounded bg-cyan-500 shrink-0" />
-                  <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                <div className="flex items-center gap-2 border-b border-[var(--zorg-border-subtle)] pb-1.5">
+                  <h3 className="text-xs font-bold text-[var(--zorg-text-muted)] tracking-wider">
                     {isAr ? phase.titleAr : phase.titleEn}
                   </h3>
                 </div>
@@ -340,30 +333,30 @@ export const DevSecOpsWorldMap: React.FC<DevSecOpsWorldMapProps> = ({ onSelectLa
                       <div
                         key={lab.id}
                         onClick={() => onSelectLab(lab.id)}
-                        className="p-4 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-850 hover:border-slate-700 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
+                        className="p-4 rounded-xl zorg-card border border-[var(--zorg-border-subtle)] hover:border-cyan-500/40 transition-colors cursor-pointer flex flex-col justify-between space-y-3 group"
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
-                            <div className="w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 text-cyan-400 flex items-center justify-center shrink-0 group-hover:text-cyan-300">
+                            <div className="w-8 h-8 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
                               <LabIcon className="w-4 h-4" />
                             </div>
-                            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-slate-950 border border-slate-850 text-slate-500 uppercase">
+                            <span className="text-[11px] font-mono font-semibold text-[var(--zorg-text-muted)]">
                               {lab.level}
                             </span>
                           </div>
 
-                          <h4 className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
+                          <h4 className="text-xs font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
                             {isAr ? lab.titleAr : lab.titleEn}
                           </h4>
 
-                          <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                          <p className="text-[11px] text-[var(--zorg-text-secondary)] leading-relaxed line-clamp-2">
                             {isAr ? lab.descAr : lab.descEn}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-2 border-t border-slate-950">
+                        <div className="flex items-center justify-between text-[10px] text-[var(--zorg-text-muted)] font-mono pt-2 border-t border-[var(--zorg-border-subtle)]">
                           <span className="uppercase">{lab.id.toUpperCase()}</span>
-                          <span className="text-cyan-400 font-bold group-hover:underline">
+                          <span className="text-cyan-600 dark:text-cyan-400 font-bold group-hover:underline">
                             {isAr ? 'ابدأ ←' : 'Start →'}
                           </span>
                         </div>

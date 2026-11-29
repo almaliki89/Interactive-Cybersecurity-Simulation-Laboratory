@@ -42,45 +42,45 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
   const userGroups = selectedUser ? globalActiveDirectoryEngine.groupResolver.resolveUserGroupNames(selectedUser) : [];
 
   return (
-    <div data-testid="ad-console" className="flex-1 flex flex-col h-full bg-slate-950 text-slate-200 font-sans text-xs overflow-hidden select-none border border-slate-800/80 rounded-xl shadow-2xl">
+    <div dir="ltr" data-testid="ad-console" className="flex-1 flex flex-col h-full bg-[var(--zorg-bg-surface)] text-[var(--zorg-text-primary)] font-sans text-xs overflow-hidden select-none border border-[var(--zorg-border-subtle)] rounded-xl text-left">
       {/* Header Banner */}
-      <div className="p-3 bg-slate-900/80 border-b border-slate-800 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/80 border border-cyan-800/60 flex items-center justify-center text-cyan-400">
+      <div className="p-3 bg-[var(--zorg-bg-elevated)] border-b border-[var(--zorg-border-subtle)] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-strong)] flex items-center justify-center text-[var(--zorg-accent-cyan)] shrink-0">
             <Building className="w-4 h-4" />
           </div>
-          <div>
-            <div className="text-xs font-bold font-mono text-white flex items-center gap-1.5">
+          <div className="min-w-0">
+            <div className="text-xs font-bold font-mono text-[var(--zorg-text-primary)] flex items-center gap-2">
               <span>NEXORA.LOCAL</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-                HEALTHY
+              <span className="text-[10px] text-[var(--zorg-accent-emerald)] font-semibold">
+                · HEALTHY
               </span>
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
+            <div className="text-[10px] text-[var(--zorg-text-muted)] font-mono truncate">
               {isAr ? 'مركز إدارة الأجهزة والهويات (Active Directory Administrative Center)' : 'Active Directory Administrative Center'}
             </div>
           </div>
         </div>
 
         {/* Domain Health Stats */}
-        <div className="flex items-center gap-3 text-[10px] font-mono">
-          <div className="bg-slate-900 border border-slate-800 px-2 py-1 rounded">
-            <span className="text-slate-500">Users: </span>
-            <span className="text-cyan-400 font-bold">{users.length}</span>
+        <div className="flex items-center gap-3 text-[10px] font-mono tabular-nums">
+          <div className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] px-2 py-1 rounded">
+            <span className="text-[var(--zorg-text-muted)]">Users: </span>
+            <span className="text-[var(--zorg-accent-cyan)] font-bold">{users.length}</span>
           </div>
-          <div className="bg-slate-900 border border-slate-800 px-2 py-1 rounded">
-            <span className="text-slate-500">Groups: </span>
-            <span className="text-cyan-400 font-bold">{groups.length}</span>
+          <div className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] px-2 py-1 rounded">
+            <span className="text-[var(--zorg-text-muted)]">Groups: </span>
+            <span className="text-[var(--zorg-accent-cyan)] font-bold">{groups.length}</span>
           </div>
-          <div className="bg-slate-900 border border-slate-800 px-2 py-1 rounded">
-            <span className="text-slate-500">Computers: </span>
-            <span className="text-cyan-400 font-bold">{computers.length}</span>
+          <div className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] px-2 py-1 rounded">
+            <span className="text-[var(--zorg-text-muted)]">Computers: </span>
+            <span className="text-[var(--zorg-accent-cyan)] font-bold">{computers.length}</span>
           </div>
         </div>
       </div>
 
       {/* Navigation Sub-Tabs */}
-      <div className="flex border-b border-slate-800 bg-slate-900/40 text-[11px] font-mono">
+      <div className="flex overflow-x-auto no-scrollbar border-b border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-elevated)] text-[11px] font-mono">
         {[
           { id: 'users', icon: Users, label: isAr ? 'المستخدمون' : 'Users' },
           { id: 'groups', icon: Shield, label: isAr ? 'المجموعات' : 'Groups' },
@@ -92,12 +92,13 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
           const isActive = activeSubTab === tab.id;
           return (
             <button
+              type="button"
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 py-2 px-3 flex items-center justify-center gap-1.5 border-b-2 transition-colors ${
+              className={`flex-1 py-2 px-3 flex items-center justify-center gap-1.5 border-b-2 transition-colors whitespace-nowrap ${
                 isActive
-                  ? 'border-cyan-400 text-cyan-300 font-bold bg-cyan-950/20'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[var(--zorg-accent-cyan)] text-[var(--zorg-accent-cyan)] font-bold bg-[var(--zorg-bg-surface)]'
+                  : 'border-transparent text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -110,7 +111,7 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
       {/* Main Split Content Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left List */}
-        <div className="w-1/2 border-r border-slate-800/80 overflow-y-auto p-2 space-y-1 bg-slate-950/60">
+        <div className="w-1/2 border-r border-[var(--zorg-border-subtle)] overflow-y-auto p-2 space-y-1 bg-[var(--zorg-bg-surface)]">
           {activeSubTab === 'users' &&
             users.map((u) => {
               const isSelected = selectedUser === u.samAccountName;
@@ -119,20 +120,20 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
                   key={u.id}
                   data-testid={`ad-user-${u.samAccountName}`}
                   onClick={() => setSelectedUser(u.samAccountName)}
-                  className={`p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between ${
+                  className={`p-2.5 rounded-lg border transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-cyan-950/40 border-cyan-800/80 text-white shadow-md'
-                      : 'bg-slate-900/40 border-slate-800/60 hover:bg-slate-900 text-slate-300'
+                      ? 'bg-[var(--zorg-bg-elevated)] border-[var(--zorg-accent-cyan)] text-[var(--zorg-text-primary)]'
+                      : 'bg-[var(--zorg-bg-elevated)]/50 border-[var(--zorg-border-subtle)] hover:bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-secondary)]'
                   }`}
                 >
                   <div className="min-w-0 flex items-center gap-2">
-                    <Users className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <Users className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
                     <div className="truncate">
-                      <div className="font-bold font-mono text-xs">{u.samAccountName}</div>
-                      <div className="text-[10px] text-slate-400 truncate">{u.displayName}</div>
+                      <div className="font-bold font-mono text-xs text-[var(--zorg-text-primary)]">{u.samAccountName}</div>
+                      <div className="text-[10px] text-[var(--zorg-text-muted)] truncate">{u.displayName}</div>
                     </div>
                   </div>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 shrink-0">
+                  <span className="text-[10px] font-mono text-[var(--zorg-text-muted)] shrink-0">
                     {u.ou.split(',')[0].replace('OU=', '')}
                   </span>
                 </div>
@@ -143,16 +144,16 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
             groups.map((g) => (
               <div
                 key={g.id}
-                className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60 flex items-center justify-between text-slate-300"
+                className="p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-between gap-2 text-[var(--zorg-text-secondary)]"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Shield className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Shield className="w-4 h-4 text-[var(--zorg-accent-amber)] shrink-0" />
                   <div className="truncate">
-                    <div className="font-bold font-mono text-xs text-white">{g.name}</div>
-                    <div className="text-[10px] text-slate-400 truncate">{g.description || g.scope}</div>
+                    <div className="font-bold font-mono text-xs text-[var(--zorg-text-primary)]">{g.name}</div>
+                    <div className="text-[10px] text-[var(--zorg-text-muted)] truncate">{g.description || g.scope}</div>
                   </div>
                 </div>
-                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
+                <span className="text-[10px] font-mono text-[var(--zorg-text-muted)] tabular-nums shrink-0">
                   {g.members.length} members
                 </span>
               </div>
@@ -162,18 +163,18 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
             computers.map((c) => (
               <div
                 key={c.id}
-                className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60 flex items-center justify-between text-slate-300"
+                className="p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-between gap-2 text-[var(--zorg-text-secondary)] tabular-nums"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Laptop className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Laptop className="w-4 h-4 text-[var(--zorg-accent-emerald)] shrink-0" />
                   <div className="truncate">
-                    <div className="font-bold font-mono text-xs text-white">{c.hostname}</div>
-                    <div className="text-[10px] text-slate-400 truncate">{c.osType}</div>
+                    <div className="font-bold font-mono text-xs text-[var(--zorg-text-primary)]">{c.hostname}</div>
+                    <div className="text-[10px] text-[var(--zorg-text-muted)] truncate">{c.osType}</div>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div className="text-[10px] font-mono text-cyan-400">{c.ipAddress}</div>
-                  <div className="text-[9px] font-mono text-emerald-400 font-bold">{c.secureChannelState}</div>
+                <div className="text-right shrink-0">
+                  <div className="text-[10px] font-mono text-[var(--zorg-accent-cyan)]">{c.ipAddress}</div>
+                  <div className="text-[9px] font-mono text-[var(--zorg-accent-emerald)] font-bold">{c.secureChannelState}</div>
                 </div>
               </div>
             ))}
@@ -182,16 +183,16 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
             spns.map((s) => (
               <div
                 key={s.spn}
-                className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60 flex items-center justify-between text-slate-300 font-mono text-xs"
+                className="p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-between gap-2 text-[var(--zorg-text-secondary)] font-mono text-xs"
               >
-                <div className="flex items-center gap-2">
-                  <Key className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <div>
-                    <div className="font-bold text-cyan-300">{s.spn}</div>
-                    <div className="text-[10px] text-slate-400">Host: {s.hostname}</div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <Key className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-[var(--zorg-accent-cyan)] truncate">{s.spn}</div>
+                    <div className="text-[10px] text-[var(--zorg-text-muted)]">Host: {s.hostname}</div>
                   </div>
                 </div>
-                <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
+                <span className="text-[10px] text-[var(--zorg-text-muted)] shrink-0">
                   {s.targetAccountName}
                 </span>
               </div>
@@ -201,13 +202,13 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
             ous.map((ou) => (
               <div
                 key={ou.dn}
-                className="p-2.5 rounded-lg bg-slate-900/40 border border-slate-800/60 flex items-center justify-between text-slate-300 font-mono text-xs"
+                className="p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-between text-[var(--zorg-text-secondary)] font-mono text-xs"
               >
-                <div className="flex items-center gap-2">
-                  <Folder className="w-4 h-4 text-amber-400 shrink-0" />
-                  <div>
-                    <div className="font-bold text-white">{ou.name}</div>
-                    <div className="text-[10px] text-slate-400">{ou.dn}</div>
+                <div className="flex items-center gap-2 min-w-0">
+                  <Folder className="w-4 h-4 text-[var(--zorg-accent-amber)] shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-[var(--zorg-text-primary)] truncate">{ou.name}</div>
+                    <div className="text-[10px] text-[var(--zorg-text-muted)] truncate">{ou.dn}</div>
                   </div>
                 </div>
               </div>
@@ -215,52 +216,52 @@ export const ActiveDirectoryConsole: React.FC<ActiveDirectoryConsoleProps> = ({ 
         </div>
 
         {/* Right Details Inspector */}
-        <div className="w-1/2 p-3 overflow-y-auto bg-slate-900/20 font-mono text-xs" data-testid="ad-user-details">
+        <div className="w-1/2 p-3 overflow-y-auto bg-[var(--zorg-bg-elevated)]/40 font-mono text-xs" data-testid="ad-user-details">
           {userObj ? (
             <div className="space-y-3">
-              <div className="pb-2 border-b border-slate-800">
-                <div className="text-sm font-bold text-white flex items-center gap-1.5">
+              <div className="pb-2 border-b border-[var(--zorg-border-subtle)]">
+                <div className="text-sm font-bold text-[var(--zorg-text-primary)] flex flex-wrap items-center gap-1.5">
                   <span>{userObj.displayName}</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
-                    {userObj.samAccountName}
+                  <span className="text-[10px] text-[var(--zorg-accent-cyan)] font-mono">
+                    · {userObj.samAccountName}
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5" data-testid="ad-user-upn">{userObj.upn}</div>
+                <div className="text-[11px] text-[var(--zorg-text-muted)] mt-0.5" data-testid="ad-user-upn">{userObj.upn}</div>
               </div>
 
-              <div className="space-y-1.5 text-[11px]">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Object SID:</span>
-                  <span className="text-slate-300 font-mono text-[10px]" data-testid="ad-user-sid">{userObj.sid}</span>
+              <div className="space-y-1.5 text-[11px] tabular-nums">
+                <div className="flex justify-between gap-2">
+                  <span className="text-[var(--zorg-text-muted)]">Object SID:</span>
+                  <span className="text-[var(--zorg-text-primary)] font-mono text-[10px] truncate" data-testid="ad-user-sid">{userObj.sid}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">OU Location:</span>
-                  <span className="text-slate-300 text-[10px]">{userObj.ou}</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[var(--zorg-text-muted)]">OU Location:</span>
+                  <span className="text-[var(--zorg-text-secondary)] text-[10px] truncate">{userObj.ou}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account Enabled:</span>
-                  <span className="text-emerald-400 font-bold" data-testid="ad-user-enabled">{userObj.enabled ? 'YES' : 'NO'}</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[var(--zorg-text-muted)]">Account Enabled:</span>
+                  <span className="text-[var(--zorg-accent-emerald)] font-bold" data-testid="ad-user-enabled">{userObj.enabled ? 'YES' : 'NO'}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">UAC Flags:</span>
-                  <span className="text-amber-400">0x200 (NORMAL_ACCOUNT)</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[var(--zorg-text-muted)]">UAC Flags:</span>
+                  <span className="text-[var(--zorg-accent-amber)]">0x200 (NORMAL_ACCOUNT)</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-800 space-y-1.5" data-testid="ad-user-groups">
-                <div className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Group Memberships ({userGroups.length})</div>
+              <div className="pt-2 border-t border-[var(--zorg-border-subtle)] space-y-1.5" data-testid="ad-user-groups">
+                <div className="text-[10px] text-[var(--zorg-text-muted)] font-bold">Group Memberships ({userGroups.length})</div>
                 <div className="space-y-1">
                   {userGroups.map((gName) => (
-                    <div key={gName} className="p-1.5 rounded bg-slate-900 border border-slate-800 flex items-center gap-1.5 text-[11px]">
-                      <Shield className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span className="text-slate-200">{gName}</span>
+                    <div key={gName} className="p-1.5 rounded bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] flex items-center gap-1.5 text-[11px]">
+                      <Shield className="w-3.5 h-3.5 text-[var(--zorg-accent-amber)] shrink-0" />
+                      <span className="text-[var(--zorg-text-primary)]">{gName}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
           ) : (
-            <div className="h-full flex items-center justify-center text-slate-500 text-center">
+            <div className="h-full flex items-center justify-center text-[var(--zorg-text-muted)] text-center">
               Select an object on the left to inspect Active Directory attributes
             </div>
           )}

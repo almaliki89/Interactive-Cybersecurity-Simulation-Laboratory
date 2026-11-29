@@ -1,6 +1,28 @@
 import React, { useState } from 'react';
-import { useSimulationStore, SimulationId } from '../../stores/simulationStore';
-import { Network, Split, Route, Layers, Server, Globe, Zap, ShieldCheck, Award, Binary, Cpu, ArrowLeft } from 'lucide-react';
+import { useSimulationStore } from '../../stores/simulationStore';
+import {
+  Network,
+  Split,
+  Route,
+  Layers,
+  Server,
+  Globe,
+  Zap,
+  ShieldCheck,
+  Award,
+  Binary,
+  Cpu,
+  ArrowLeft,
+  ArrowRight,
+  Radio,
+  Wifi,
+  Satellite,
+  Anchor,
+  Car,
+  Compass,
+  Target,
+  Building2,
+} from 'lucide-react';
 
 import { ArpSimulation } from './ArpSimulation';
 import { Ipv4Visualizer } from './Ipv4Visualizer';
@@ -22,7 +44,6 @@ import { DroneHijackMavlinkLab } from './DroneHijackMavlinkLab';
 import { Telecom6gOranLab } from './Telecom6gOranLab';
 import { SmartCityUrbanLab } from './SmartCityUrbanLab';
 import { NexoraBranchMasterChallenge } from './NexoraBranchMasterChallenge';
-import { Radio, Wifi, Satellite, Anchor, Car, Compass, Target, Building2 } from 'lucide-react';
 
 import { TcpSimulation } from '../tcp/TcpSimulation';
 import { DnsSimulation } from '../dns/DnsSimulation';
@@ -61,6 +82,7 @@ type LabKey =
 export const NetworkingWorldMap: React.FC = () => {
   const language = useSimulationStore((s) => s.language);
   const isAr = language === 'ar';
+  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
   const [activeLab, setActiveLab] = useState<LabKey>('overview');
 
@@ -101,7 +123,7 @@ export const NetworkingWorldMap: React.FC = () => {
     },
     {
       id: 'services',
-      titleAr: '5. الخدمات والتهيأة (Services & DNS)',
+      titleAr: '5. الخدمات والتهيئة (Services & DNS)',
       titleEn: '5. Network Services & Ports',
       items: [
         { key: 'dhcp', nameAr: 'تأجير العناوين DHCP DORA', nameEn: 'DHCP DORA Lease Engine', icon: Server },
@@ -140,78 +162,88 @@ export const NetworkingWorldMap: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
-        <div>
-          <div className="flex items-center gap-2 text-cyan-400 text-sm font-semibold mb-1">
-            <Network className="w-5 h-5" />
-            <span>{isAr ? 'عالم الشبكات والبنية التحتية' : 'Networking & Infrastructure World Map'}</span>
+    <div className="flex-1 overflow-y-auto zorg-canvas text-[var(--zorg-text-primary)] p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Top Header */}
+        <div className="rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-semibold">
+              <Network className="w-4 h-4 shrink-0" />
+              <span>
+                {isAr
+                  ? 'العالم ٣ · النطاق B (الشبكات والبنية التحتية) · ZORG'
+                  : 'World 3 · Domain B (Networking & Infrastructure) · ZORG'}
+              </span>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-black text-[var(--zorg-text-primary)] tracking-tight">
+              {isAr ? 'خريطة كون الشبكات السيبرانية الكاملة' : 'Complete Interactive Cybersecurity Networking Universe'}
+            </h1>
+            <p className="text-[var(--zorg-text-secondary)] text-sm">
+              {isAr
+                ? 'استكشف كافة مفاهيم وتجارب ومختبرات الشبكات المترابطة: العناوين، اللان، التوجيه، بروتوكولات النقل، والتحدي الرئيسي.'
+                : 'Explore interconnected networking concepts: Addressing, L2 Switching, Routing, TCP/UDP, Services, and the Master Challenge.'}
+            </p>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">
-            {isAr ? 'خريطة كون الشبكات السيبرانية الكاملة (World 3)' : 'Complete Interactive Cybersecurity Networking Universe'}
-          </h1>
-          <p className="text-slate-400 text-sm mt-1">
-            {isAr
-              ? 'استكشف كافة مفاهيم وتجارب ومختبرات الشبكات المترابطة: العناوين، اللان، التوجيه، بروتوكولات النقل، والتحدي الرئيسي.'
-              : 'Explore interconnected networking concepts: Addressing, L2 Switching, Routing, TCP/UDP, Services, and the Master Challenge.'}
-          </p>
+
+          {/* Navigation Tabs */}
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveLab('overview')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                activeLab === 'overview'
+                  ? 'bg-cyan-600 text-white'
+                  : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] border border-[var(--zorg-border-subtle)]'
+              }`}
+            >
+              {isAr ? 'الخريطة العامة' : 'World Overview Map'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveLab('nexora_master')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                activeLab === 'nexora_master'
+                  ? 'bg-amber-600 text-white'
+                  : 'bg-[var(--zorg-bg-elevated)] text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:border-amber-500/60'
+              }`}
+            >
+              <Award className="w-4 h-4 shrink-0" />
+              <span>{isAr ? 'التحدي الرئيسي (NEXORA)' : 'Master Challenge'}</span>
+            </button>
+          </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setActiveLab('overview')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
-              activeLab === 'overview'
-                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-900/40'
-                : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
-            }`}
-          >
-            {isAr ? 'الخريطة العامة' : 'World Overview Map'}
-          </button>
-          <button
-            onClick={() => setActiveLab('nexora_master')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
-              activeLab === 'nexora_master'
-                ? 'bg-amber-600 text-slate-950 shadow-lg shadow-amber-900/40'
-                : 'bg-slate-900 text-amber-400 hover:bg-slate-800 border border-amber-900/50'
-            }`}
-          >
-            <Award className="w-4 h-4" />
-            <span>{isAr ? 'التحدي الرئيسي (NEXORA)' : 'Master Challenge'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Content Area */}
-      {activeLab === 'overview' ? (
-        <div className="space-y-8">
-          {/* Clusters Grid */}
+        {/* Main Content Area */}
+        {activeLab === 'overview' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {clusters.map((c) => (
-              <div key={c.id} className="bg-slate-900/80 border border-slate-800 p-5 rounded-2xl space-y-4 shadow-xl">
-                <h3 className="text-sm font-bold text-cyan-300 border-b border-slate-800 pb-2">
+              <div
+                key={c.id}
+                className="zorg-card border-[var(--zorg-border-subtle)] p-5 rounded-xl space-y-4"
+              >
+                <h2 className="text-sm font-bold text-cyan-600 dark:text-cyan-400 border-b border-[var(--zorg-border-subtle)] pb-2.5">
                   {isAr ? c.titleAr : c.titleEn}
-                </h3>
+                </h2>
 
                 <div className="space-y-2">
                   {c.items.map((item) => {
                     const IconComp = item.icon;
                     return (
                       <button
+                        type="button"
                         key={item.key}
                         onClick={() => setActiveLab(item.key as LabKey)}
-                        className="w-full text-left rtl:text-right flex items-center justify-between p-3 rounded-xl bg-slate-950/80 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/50 transition group"
+                        className="w-full text-start flex items-center justify-between gap-2 p-3 rounded-lg bg-[var(--zorg-bg-elevated)] hover:border-cyan-500/40 border border-[var(--zorg-border-subtle)] transition-colors group cursor-pointer"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <IconComp className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
-                          <span className="text-xs font-bold text-slate-200 group-hover:text-cyan-200">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <IconComp className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                          <span className="text-xs font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 truncate">
                             {isAr ? item.nameAr : item.nameEn}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {isAr ? '← تشغيل' : 'Launch →'}
+                        <span className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 flex items-center gap-1 shrink-0">
+                          <span>{isAr ? 'تشغيل' : 'Launch'}</span>
+                          <ArrowIcon className="w-3 h-3 shrink-0" />
                         </span>
                       </button>
                     );
@@ -220,44 +252,46 @@ export const NetworkingWorldMap: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <button
-            onClick={() => setActiveLab('overview')}
-            className="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 w-fit transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-            <span>{isAr ? 'العودة لخريطة الشبكات' : 'Back to Networking World Map'}</span>
-          </button>
+        ) : (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setActiveLab('overview')}
+              className="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5 bg-[var(--zorg-bg-surface)] px-3 py-1.5 rounded-lg border border-[var(--zorg-border-subtle)] w-fit transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
+              <span>{isAr ? 'العودة لخريطة الشبكات' : 'Back to Networking World Map'}</span>
+            </button>
 
-          {activeLab === 'arp' && <ArpSimulation />}
-          {activeLab === 'ipv4' && <Ipv4Visualizer />}
-          {activeLab === 'subnetting' && <SubnettingLab />}
-          {activeLab === 'routing' && <RoutingLab />}
-          {activeLab === 'switching' && <SwitchingLab />}
-          {activeLab === 'vlan' && <VlanLab />}
-          {activeLab === 'dhcp' && <DhcpSimulation />}
-          {activeLab === 'nat' && <NatSimulation />}
-          {activeLab === 'udp' && <UdpSimulation />}
-          {activeLab === 'ports_services' && <PortsServicesLab />}
-          {activeLab === 'tcp' && <TcpSimulation />}
-          {activeLab === 'dns' && <DnsSimulation />}
-          {activeLab === 'http' && <HttpSimulation />}
-          {activeLab === 'tls' && <TlsSimulation />}
-          {activeLab === 'firewall' && <FirewallSimulation />}
-          {activeLab === 'ics_scada' && <IcsScadaLab language={language} />}
-          {activeLab === 'telecom_5g' && <Telecommunications5gLab language={language} />}
-          {activeLab === 'satellite' && <AerospaceSatelliteLab language={language} />}
-          {activeLab === 'maritime' && <MaritimeSecurityLab language={language} />}
-          {activeLab === 'automotive_can' && <AutomotiveCanLab language={language} />}
-          {activeLab === 'gnss_spoofing' && <GnssSpoofingLab language={language} />}
-          {activeLab === 'drone_hijack' && <DroneHijackMavlinkLab language={language} />}
-          {activeLab === 'telecom_6g' && <Telecom6gOranLab language={language} />}
-          {activeLab === 'smart_city' && <SmartCityUrbanLab language={language} />}
-          {activeLab === 'nexora_master' && <NexoraBranchMasterChallenge />}
-        </div>
-      )}
+            {activeLab === 'arp' && <ArpSimulation />}
+            {activeLab === 'ipv4' && <Ipv4Visualizer />}
+            {activeLab === 'subnetting' && <SubnettingLab />}
+            {activeLab === 'routing' && <RoutingLab />}
+            {activeLab === 'switching' && <SwitchingLab />}
+            {activeLab === 'vlan' && <VlanLab />}
+            {activeLab === 'dhcp' && <DhcpSimulation />}
+            {activeLab === 'nat' && <NatSimulation />}
+            {activeLab === 'udp' && <UdpSimulation />}
+            {activeLab === 'ports_services' && <PortsServicesLab />}
+            {activeLab === 'tcp' && <TcpSimulation />}
+            {activeLab === 'dns' && <DnsSimulation />}
+            {activeLab === 'http' && <HttpSimulation />}
+            {activeLab === 'tls' && <TlsSimulation />}
+            {activeLab === 'firewall' && <FirewallSimulation />}
+            {activeLab === 'ics_scada' && <IcsScadaLab language={language} />}
+            {activeLab === 'telecom_5g' && <Telecommunications5gLab language={language} />}
+            {activeLab === 'satellite' && <AerospaceSatelliteLab language={language} />}
+            {activeLab === 'maritime' && <MaritimeSecurityLab language={language} />}
+            {activeLab === 'automotive_can' && <AutomotiveCanLab language={language} />}
+            {activeLab === 'gnss_spoofing' && <GnssSpoofingLab language={language} />}
+            {activeLab === 'drone_hijack' && <DroneHijackMavlinkLab language={language} />}
+            {activeLab === 'telecom_6g' && <Telecom6gOranLab language={language} />}
+            {activeLab === 'smart_city' && <SmartCityUrbanLab language={language} />}
+            {activeLab === 'nexora_master' && <NexoraBranchMasterChallenge />}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
+

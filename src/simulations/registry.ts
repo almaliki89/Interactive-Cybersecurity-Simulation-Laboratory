@@ -2,9 +2,6 @@ import React from 'react';
 import { SimulationId } from '../stores/simulationStore';
 
 // Main Views (Lazy Loaded)
-const DigitalTwinWorkspace = React.lazy(() =>
-  import('../components/digitalTwin/DigitalTwinWorkspace').then((m) => ({ default: m.DigitalTwinWorkspace }))
-);
 const ZorgDashboard = React.lazy(() =>
   import('../components/landing/ZorgDashboard').then((m) => ({ default: m.ZorgDashboard }))
 );
@@ -25,6 +22,9 @@ const LearningPathsView = React.lazy(() =>
 );
 const LessonView = React.lazy(() =>
   import('../components/curriculum/LessonView').then((m) => ({ default: m.LessonView }))
+);
+const ReportsAnalyticsView = React.lazy(() =>
+  import('../components/reports/ReportsAnalyticsView').then((m) => ({ default: m.ReportsAnalyticsView }))
 );
 
 // Interactive Simulation Labs (Lazy Loaded)
@@ -143,14 +143,6 @@ export interface SimulationRegistration {
 }
 
 export const simulationRegistry: Record<SimulationId, SimulationRegistration> = {
-  digital_twin: {
-    id: 'digital_twin',
-    nameAr: 'المؤسسة الرقمية الحية — محاكاة مترابطة',
-    nameEn: 'Living Digital Enterprise — Connected Simulation',
-    domain: 'digital-twin',
-    component: DigitalTwinWorkspace,
-    category: 'core',
-  },
   landing: {
     id: 'landing',
     nameAr: 'الرئيسية والمؤسسة الحية',
@@ -206,6 +198,14 @@ export const simulationRegistry: Record<SimulationId, SimulationRegistration> = 
     nameEn: 'Learning Paths',
     domain: 'paths',
     component: LearningPathsView,
+    category: 'view',
+  },
+  reports: {
+    id: 'reports',
+    nameAr: 'تقارير التقدم والتحليلات',
+    nameEn: 'Reports & Analytics',
+    domain: 'curriculum',
+    component: ReportsAnalyticsView,
     category: 'view',
   },
 

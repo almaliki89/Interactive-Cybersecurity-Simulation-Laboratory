@@ -28,7 +28,11 @@ const primaryNavigation = [
   { id: 'paths', ar: 'المسارات', en: 'Paths', icon: Workflow },
 ] as const;
 
-export const Header: React.FC = () => {
+export interface HeaderProps {
+  onToggleMobileSidebar?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onToggleMobileSidebar }) => {
   const language = useSimulationStore((state) => state.language);
   const setLanguage = useSimulationStore((state) => state.setLanguage);
   const theme = useSimulationStore((state) => state.theme);
@@ -233,9 +237,23 @@ export const Header: React.FC = () => {
                 })}
                 <div className="zorg-mobile-menu-footer">
                   <span><i className={clockStatus === 'running' ? 'is-running' : ''} /> {isAr ? 'بيئة المحاكاة' : 'Simulation workspace'}</span>
-                  <button type="button" onClick={() => { setIsSearchOpen(true); setMobileOpen(false); }}>
-                    <Search size={15} /> {isAr ? 'بحث' : 'Search'}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {onToggleMobileSidebar && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          onToggleMobileSidebar();
+                        }}
+                        aria-label={isAr ? 'القائمة المتقدمة والتقدم' : 'Sidebar & Progress'}
+                      >
+                        <Layers3 size={15} /> {isAr ? 'المختبرات والتقدم' : 'Labs & Progress'}
+                      </button>
+                    )}
+                    <button type="button" onClick={() => { setIsSearchOpen(true); setMobileOpen(false); }}>
+                      <Search size={15} /> {isAr ? 'بحث' : 'Search'}
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

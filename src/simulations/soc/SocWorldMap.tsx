@@ -12,12 +12,9 @@ import {
   Key,
   Radio,
   Clock,
-  Sparkles,
+  Sliders,
   ArrowRight,
   ArrowLeft,
-  Terminal,
-  Database,
-  Lock,
 } from 'lucide-react';
 
 interface SocWorldMapProps {
@@ -27,6 +24,7 @@ interface SocWorldMapProps {
 export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
   const language = useSimulationStore((s) => s.language);
   const isAr = language === 'ar';
+  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
   const labClusters = [
     {
@@ -34,7 +32,6 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
       clusterNameAr: 'منصة إدارة العمليات الأمنية والتحقيق',
       descriptionEn: 'Integrated analyst workstation for alert triage, investigation, and incident response.',
       descriptionAr: 'منصة العمل الموحدة للمحللين لفرز التنبيهات والتحقيق والاحتواء.',
-      color: 'from-cyan-500/20 to-blue-500/10 border-cyan-500/30',
       labs: [
         {
           id: 'workstation',
@@ -43,8 +40,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Unified analyst console for triage, timeline, and forensics correlation',
           subtitleAr: 'واجهة المحلل الموحدة لفرز التنبيهات والخط الزمني للأدلة',
           icon: ShieldAlert,
-          badge: 'Operations Hub',
-          badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+          category: 'Operations Hub',
         },
       ],
     },
@@ -53,7 +49,6 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
       clusterNameAr: 'طبقة تدفق السجلات ومحرك SIEM المركزي',
       descriptionEn: 'Unified cross-world telemetry normalization, enrichment, and safe querying.',
       descriptionAr: 'استيعاب السجلات وتطبيعها وإثراؤها والبحث الآمن في قاعدة SIEM.',
-      color: 'from-blue-500/20 to-cyan-500/10 border-blue-500/30',
       labs: [
         {
           id: 'ingestion',
@@ -62,8 +57,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Windows, Linux, AD, Network & AppSec -> Unified Common Schema',
           subtitleAr: 'تحويل السجلات المتنوعة إلى هيكل بيانات أمني موحد',
           icon: Activity,
-          badge: 'Ingestion Pipeline',
-          badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+          category: 'Ingestion Pipeline',
         },
         {
           id: 'explorer',
@@ -72,8 +66,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Safe structured query syntax: field = val AND field2 > val',
           subtitleAr: 'البحث والاستعلام السريع وتصفية السجلات عبر النطاقات',
           icon: Search,
-          badge: 'Query Engine',
-          badgeColor: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+          category: 'Query Engine',
         },
       ],
     },
@@ -82,7 +75,6 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
       clusterNameAr: 'هندسة الكشف وفرز التنبيهات الأمنية',
       descriptionEn: 'Deterministic threshold, sequence, and single-event rule evaluation.',
       descriptionAr: 'قواعد الاكتشاف الحتمية ومصفوفة فرز وتصنيف التنبيهات.',
-      color: 'from-purple-500/20 to-indigo-500/10 border-purple-500/30',
       labs: [
         {
           id: 'detection_rules',
@@ -91,8 +83,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Thresholds, sliding time windows & sequence evaluation',
           subtitleAr: 'ضبط عتبات التكرار والنوافذ الزمنية ومطابقة التسلسل',
           icon: ShieldAlert,
-          badge: 'Detection Engine',
-          badgeColor: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30',
+          category: 'Detection Engine',
         },
         {
           id: 'alert_triage',
@@ -101,8 +92,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Deterministic scoring: Tier-0 Assets & Privileged Accounts',
           subtitleAr: 'تقييم خطورة التنبيه بناءً على أصول وحسابات المؤسسة',
           icon: ShieldCheck,
-          badge: 'Triage Queue',
-          badgeColor: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
+          category: 'Triage Queue',
         },
         {
           id: 'correlation',
@@ -111,8 +101,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Connect isolated alerts across identity, endpoint & apps',
           subtitleAr: 'ربط التنبيهات المنفصلة في مسار اختراق متكامل',
           icon: Layers,
-          badge: 'Attack Graph',
-          badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+          category: 'Attack Graph',
         },
       ],
     },
@@ -121,7 +110,6 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
       clusterNameAr: 'سجلات النطاقات التخصصية والأنظمة',
       descriptionEn: 'Deep-dive forensic observability into endpoints, network wire, identity, and applications.',
       descriptionAr: 'التحقيق المعمق في سجلات الأجهزة وجدار الحماية ودليل النشاط والتطبيقات.',
-      color: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/30',
       labs: [
         {
           id: 'endpoint_telemetry',
@@ -130,8 +118,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Windows Event 4688, Linux Syslog, and parent-child process trees',
           subtitleAr: 'تتبع شجرة العمليات وتنفيذ الأوامر المشبوهة على الخوادم',
           icon: Server,
-          badge: 'Host Telemetry',
-          badgeColor: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+          category: 'Host Telemetry',
         },
         {
           id: 'network_telemetry',
@@ -140,8 +127,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Firewall ACL drops, port probes, and IP tuple tracking',
           subtitleAr: 'رصد حزم الاتصال الممنوعة وفحص المنافذ في جدار الحماية',
           icon: Shield,
-          badge: 'Wire Telemetry',
-          badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+          category: 'Wire Telemetry',
         },
         {
           id: 'identity_telemetry',
@@ -150,8 +136,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Kerberos AS/TGS requests, Domain Admins group changes',
           subtitleAr: 'مراقبة تذاكر Kerberos وتعديلات المجموعات الإدارية',
           icon: Key,
-          badge: 'Identity Logs',
-          badgeColor: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30',
+          category: 'Identity Logs',
         },
         {
           id: 'app_telemetry',
@@ -160,8 +145,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'BOLA/IDOR denials, rate limits, and SQLi telemetry',
           subtitleAr: 'سجلات انتهاك تفويض الكائنات وتقييد المعدل في تطبيقات الويب',
           icon: Radio,
-          badge: 'AppSec Logs',
-          badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+          category: 'AppSec Logs',
         },
       ],
     },
@@ -170,7 +154,6 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
       clusterNameAr: 'التحقيق الجنائي والاحتواء وهندسة الكشف',
       descriptionEn: 'Threat hunting, chronological timelines, proportional containment, and metric tuning.',
       descriptionAr: 'صيد التهديدات الاستباقي وبناء الخط الزمني وقرارات العزل المتناسبة.',
-      color: 'from-amber-500/20 to-orange-500/10 border-amber-500/30',
       labs: [
         {
           id: 'threat_hunting',
@@ -179,8 +162,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Hypothesis formulation and safe structured query execution',
           subtitleAr: 'صياغة فرضيات التهديد والاستعلام الاستباقي عن السلوكيات المشبوهة',
           icon: Compass,
-          badge: 'Hunting Deck',
-          badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+          category: 'Hunting Deck',
         },
         {
           id: 'timeline',
@@ -189,8 +171,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Reconstruct end-to-end multi-stage attack chronologies',
           subtitleAr: 'إعادة بناء تسلسل أحداث الهجوم زمنياً بدقة متناهية',
           icon: Clock,
-          badge: 'Timeline Engine',
-          badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+          category: 'Timeline Engine',
         },
         {
           id: 'containment',
@@ -199,8 +180,7 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           subtitleEn: 'Proportional defense: Stop threat without business outage',
           subtitleAr: 'إجراءات العزل المتناسبة: إيقاف التهديد مع الحفاظ على خدمات الشركة',
           icon: ShieldCheck,
-          badge: 'IR Playbook',
-          badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+          category: 'IR Playbook',
         },
         {
           id: 'detection_engineering',
@@ -208,129 +188,134 @@ export const SocWorldMap: React.FC<SocWorldMapProps> = ({ onSelectLab }) => {
           titleAr: '13. هندسة الكشف وضبط الدقة والاستدعاء',
           subtitleEn: 'Measure Precision, Recall, True Positives & suppress noise',
           subtitleAr: 'قياس نسب الدقة والاستدعاء والإنذارات الكاذبة للقواعد',
-          icon: Sparkles,
-          badge: 'Rule Tuning',
-          badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+          icon: Sliders,
+          category: 'Rule Tuning',
         },
       ],
     },
   ];
 
+  const pipelineStages = [
+    'Raw Telemetry',
+    'Normalization',
+    'Enrichment',
+    'SIEM Index',
+    'Detection Rules',
+    'Alerts',
+    'Correlation',
+    'Investigation',
+    'Timeline',
+    'Containment',
+    'Detection Tuning',
+  ];
+
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8 select-none font-mono text-xs">
-      {/* Hero Command Center Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/95 to-indigo-950/40 border border-slate-800 p-8 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -z-10 pointer-events-none" />
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold uppercase tracking-wider">
-              <ShieldAlert className="w-3.5 h-3.5 text-yellow-300" />
-              <span>{isAr ? 'العالم 24 — مركز العمليات الأمنية وهندسة الكشف (SOC & SIEM)' : 'World 24 — Defensive Operations Command Center'}</span>
+    <div className="flex-1 overflow-y-auto p-6 zorg-canvas text-[var(--zorg-text-primary)] select-none">
+      <div className="max-w-7xl mx-auto space-y-8">
+        {/* Hero Command Center Header */}
+        <div className="rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-6 md:p-8">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-3xl">
+              <div className="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">
+                {isAr
+                  ? 'العالم ٢٤ · النطاق F (العمليات الأمنية SOC & SIEM) · ZORG'
+                  : 'World 24 · Domain F (SOC & Detection Engineering) · ZORG'}
+              </div>
+              <h1 className="text-2xl lg:text-3xl font-black text-[var(--zorg-text-primary)] tracking-tight">
+                {isAr ? 'منظومة الدفاع السيبراني الشاملة وهندسة الكشف' : 'SOC, SIEM & Detection Engineering Command Center'}
+              </h1>
+              <p className="text-sm text-[var(--zorg-text-secondary)] leading-relaxed">
+                {isAr
+                  ? 'استوعب ملايين السجلات من الشبكة وويندوز ولينكس ودليل النشاط وتطبيقات الويب، واضبط قواعد الاكتشاف الحتمية، وحقق في الهجمات المعقدة مع الحفاظ التام على استمرارية الأعمال.'
+                  : 'The unified defensive nerve center: ingest cross-world telemetry, normalize into a common schema, correlate multi-stage attacks, execute proportional containment, and tune detection precision.'}
+              </p>
             </div>
-            <h1 className="text-3xl lg:text-4xl font-black text-white tracking-tight">
-              {isAr ? 'منظومة الدفاع السيبراني الشاملة وهندسة الكشف' : 'SOC, SIEM & Detection Engineering Command Center'}
-            </h1>
-            <p className="text-sm text-slate-300 leading-relaxed font-sans">
-              {isAr
-                ? 'استوعب ملايين السجلات من الشبكة وويندوز ولينكس ودليل النشاط وتطبيقات الويب، واضبط قواعد الاكتشاف الحتمية، وحقق في الهجمات المعقدة مع الحفاظ التام على استمرارية الأعمال.'
-                : 'The unified defensive nerve center: Ingest cross-world telemetry -> Normalize into common schema -> Correlate multi-stage attacks -> Execute proportional containment -> Tune detection precision & recall.'}
-            </p>
+
+            <button
+              type="button"
+              onClick={() => onSelectLab('challenge')}
+              className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <span>{isAr ? 'بدء التحدي الشامل (Nexora Incident)' : 'Launch SOC Master Challenge'}</span>
+              <ArrowIcon className="w-4 h-4 shrink-0" />
+            </button>
           </div>
 
-          <button
-            onClick={() => onSelectLab('challenge')}
-            className="group px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-purple-600 to-rose-600 hover:from-indigo-400 hover:to-rose-500 text-white font-bold text-sm shadow-xl shadow-indigo-950/50 flex items-center gap-3 transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
-          >
-            <ShieldAlert className="w-5 h-5 text-yellow-300" />
-            <span>{isAr ? 'بدء التحدي الشامل (Nexora Incident)' : 'Launch SOC Master Challenge'}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-
-        {/* Global Defensive Telemetry Pipeline Bar */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80">
-          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">
-            {isAr ? 'مسار العمليات الدفاعية الموحد (Defensive Operations Pipeline)' : 'Defensive Telemetry to Containment Lifecycle'}
-          </div>
-          <div className="flex items-center gap-2 overflow-x-auto py-2 text-xs">
-            {[
-              { name: 'Raw Telemetry', color: 'bg-blue-900/60 text-blue-300 border-blue-700/50' },
-              { name: 'Normalization', color: 'bg-cyan-900/60 text-cyan-300 border-cyan-700/50' },
-              { name: 'Enrichment', color: 'bg-teal-900/60 text-teal-300 border-teal-700/50' },
-              { name: 'SIEM Index', color: 'bg-indigo-900/60 text-indigo-300 border-indigo-700/50' },
-              { name: 'Detection Rules', color: 'bg-purple-900/60 text-purple-300 border-purple-700/50' },
-              { name: 'Alerts', color: 'bg-rose-900/60 text-rose-300 border-rose-700/50' },
-              { name: 'Correlation', color: 'bg-amber-900/60 text-amber-300 border-amber-700/50' },
-              { name: 'Investigation', color: 'bg-blue-950 text-blue-200 border-blue-800' },
-              { name: 'Timeline', color: 'bg-violet-900/60 text-violet-300 border-violet-700/50' },
-              { name: 'Containment', color: 'bg-emerald-900/60 text-emerald-300 border-emerald-700/50' },
-              { name: 'Detection Tuning', color: 'bg-cyan-950 text-cyan-200 border-cyan-800' },
-            ].map((node, i, arr) => (
-              <React.Fragment key={node.name}>
-                <span className={`px-3 py-1.5 rounded-xl border font-bold whitespace-nowrap shadow-sm ${node.color}`}>
-                  {node.name}
-                </span>
-                {i < arr.length - 1 && <span className="text-slate-600 font-bold">→</span>}
-              </React.Fragment>
-            ))}
+          {/* Global Defensive Telemetry Pipeline Bar */}
+          <div className="mt-6 pt-5 border-t border-[var(--zorg-border-subtle)]">
+            <div className="text-xs font-mono font-semibold text-[var(--zorg-text-muted)] mb-2.5">
+              {isAr ? 'مسار العمليات الدفاعية الموحد' : 'Defensive Telemetry to Containment Lifecycle'}
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto py-1 text-xs font-mono" dir="ltr">
+              {pipelineStages.map((stage, i, arr) => (
+                <React.Fragment key={stage}>
+                  <span className="px-2.5 py-1 rounded-md border border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-primary)] font-semibold whitespace-nowrap">
+                    {stage}
+                  </span>
+                  {i < arr.length - 1 && (
+                    <span className="text-[var(--zorg-text-muted)] font-bold" aria-hidden="true">→</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Lab Clusters Grid */}
-      <div className="space-y-8">
-        {labClusters.map((cluster) => (
-          <div key={cluster.clusterNameEn} className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <div>
-                <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />
-                  <span>{isAr ? cluster.clusterNameAr : cluster.clusterNameEn}</span>
+        {/* Lab Clusters Grid */}
+        <div className="space-y-8">
+          {labClusters.map((cluster) => (
+            <div key={cluster.clusterNameEn} className="space-y-4">
+              <div className="pb-2 border-b border-[var(--zorg-border-subtle)]">
+                <h2 className="text-base font-bold text-[var(--zorg-text-primary)]">
+                  {isAr ? cluster.clusterNameAr : cluster.clusterNameEn}
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--zorg-text-muted)] mt-0.5">
                   {isAr ? cluster.descriptionAr : cluster.descriptionEn}
                 </p>
               </div>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {cluster.labs.map((lab) => {
-                const Icon = lab.icon;
-                return (
-                  <button
-                    key={lab.id}
-                    onClick={() => onSelectLab(lab.id)}
-                    className="group text-left p-5 rounded-2xl bg-slate-900/70 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between space-y-4 shadow-lg hover:shadow-indigo-950/20 transform hover:-translate-y-1"
-                  >
-                    <div className="flex items-start justify-between gap-3 w-full">
-                      <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-indigo-400 group-hover:text-indigo-300 group-hover:border-indigo-500/40 transition-colors">
-                        <Icon className="w-5 h-5" />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {cluster.labs.map((lab) => {
+                  const Icon = lab.icon;
+                  return (
+                    <button
+                      type="button"
+                      key={lab.id}
+                      onClick={() => onSelectLab(lab.id)}
+                      className="group text-start p-5 rounded-xl zorg-card border-[var(--zorg-border-subtle)] hover:border-indigo-500/40 transition-colors flex flex-col justify-between space-y-4 cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between gap-3 w-full">
+                        <div className="p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-indigo-600 dark:text-indigo-400">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className="text-[11px] font-mono font-semibold text-[var(--zorg-text-muted)]">
+                          {lab.category}
+                        </span>
                       </div>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${lab.badgeColor}`}>
-                        {lab.badge}
-                      </span>
-                    </div>
 
-                    <div className="space-y-1.5 flex-1">
-                      <h3 className="font-bold text-sm text-slate-100 group-hover:text-indigo-300 transition-colors">
-                        {isAr ? lab.titleAr : lab.titleEn}
-                      </h3>
-                      <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                        {isAr ? lab.subtitleAr : lab.subtitleEn}
-                      </p>
-                    </div>
+                      <div className="space-y-1.5 flex-1">
+                        <h3 className="font-bold text-sm text-[var(--zorg-text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+                          {isAr ? lab.titleAr : lab.titleEn}
+                        </h3>
+                        <p className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed line-clamp-2">
+                          {isAr ? lab.subtitleAr : lab.subtitleEn}
+                        </p>
+                      </div>
 
-                    <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 group-hover:text-indigo-400">
-                      <span>{isAr ? 'فتح المختبر' : 'Launch Lab'}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </button>
-                );
-              })}
+                      <div className="pt-3 border-t border-[var(--zorg-border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--zorg-text-muted)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                        <span>{isAr ? 'فتح المختبر' : 'Launch Lab'}</span>
+                        <ArrowIcon className="w-3.5 h-3.5 shrink-0" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
 };
+

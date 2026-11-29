@@ -6,6 +6,7 @@ import { ForensicsPhaseNavigator } from './ForensicsPhaseNavigator';
 import { ForensicsEvidenceBoard } from './ForensicsEvidenceBoard';
 import { ForensicsEvidenceInspector } from './ForensicsEvidenceInspector';
 import { ForensicsTechnicalDrawer } from './ForensicsTechnicalDrawer';
+import { LabShellBar } from '../../../components/ui/LabShellBar';
 import { PanelBottom, Database, Search, Menu, X } from 'lucide-react';
 
 export const ForensicsCaseWorkspace: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -78,54 +79,74 @@ export const ForensicsCaseWorkspace: React.FC<{ children: React.ReactNode }> = (
   };
 
   return (
-    <div data-testid="forensics-workspace" className="flex-1 flex flex-col h-full overflow-hidden bg-black select-none">
+    <div data-testid="forensics-workspace" className="flex-1 flex flex-col h-full overflow-hidden zorg-canvas select-none">
       {/* 1. Header */}
       <ForensicsCaseHeader />
 
-      {/* 2. Top Toolbar (Controls for Panels & Drawers) */}
-      <div className="h-10 border-b border-slate-900 bg-slate-950 px-4 flex items-center justify-between shrink-0 z-10">
-         <div className="flex items-center gap-2">
-            <button 
+      {/* 2. Unified Toolbar (Controls for Panels & Drawers) */}
+      <LabShellBar
+        title={isAr ? 'أدوات الفحص والأدلة' : 'Forensic Tools'}
+        centerSlot={
+          <div className="flex items-center gap-2">
+            <button
               onClick={toggleMobileNavigator}
               data-testid="toggle-navigator-btn"
-              className={`sm:hidden p-2 rounded-lg transition-colors ${isMobileNavigatorOpen ? 'bg-cyan-500/10 text-cyan-400' : 'bg-slate-900 text-slate-400 hover:text-white'}`}
+              className={`sm:hidden p-2 rounded-lg transition-colors cursor-pointer ${
+                isMobileNavigatorOpen
+                  ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400'
+                  : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
+              }`}
               title={isAr ? 'قائمة المراحل' : 'Toggle Phases'}
               aria-label={isAr ? 'قائمة المراحل' : 'Toggle Phases'}
             >
-               <Menu className="w-3.5 h-3.5" />
+              <Menu className="w-3.5 h-3.5" />
             </button>
-            <button 
+            <button
               onClick={toggleMobileEvidence}
               data-testid="toggle-evidence-btn"
-              className={`p-2 rounded-lg transition-colors ${isMobileEvidenceOpen || isEvidenceBoardVisible ? 'bg-cyan-500/10 text-cyan-400' : 'bg-slate-900 text-slate-400 hover:text-slate-200'}`}
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                isMobileEvidenceOpen || isEvidenceBoardVisible
+                  ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400'
+                  : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
+              }`}
               title={isAr ? 'تبديل لوحة الأدلة' : 'Toggle Evidence Board'}
               aria-label={isAr ? 'تبديل لوحة الأدلة' : 'Toggle Evidence Board'}
             >
-               <Database className="w-3.5 h-3.5" />
+              <Database className="w-3.5 h-3.5" />
             </button>
-            <button 
+            <button
               onClick={toggleMobileInspector}
               data-testid="toggle-inspector-btn"
-              className={`p-2 rounded-lg transition-colors ${isMobileInspectorOpen || isInspectorVisible ? 'bg-cyan-500/10 text-cyan-400' : 'bg-slate-900 text-slate-400 hover:text-slate-200'}`}
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                isMobileInspectorOpen || isInspectorVisible
+                  ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400'
+                  : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
+              }`}
               title={isAr ? 'تبديل المعاين' : 'Toggle Inspector'}
               aria-label={isAr ? 'تبديل المعاين' : 'Toggle Inspector'}
             >
-               <Search className="w-3.5 h-3.5" />
+              <Search className="w-3.5 h-3.5" />
             </button>
-         </div>
-
-         <div className="flex items-center gap-2">
-            <button 
-              onClick={toggleMobileTech}
-              data-testid="toggle-tech-btn"
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors ${isMobileTechOpen ? 'bg-indigo-500/10 text-indigo-400' : 'bg-slate-900 text-slate-400 hover:text-slate-200'}`}
-              aria-label={isAr ? 'البيانات التقنية' : 'TECH_DATA'}
-            >
-               <PanelBottom className="w-3.5 h-3.5" />
-               <span className="text-[10px] font-bold uppercase tracking-widest">{isAr ? 'البيانات التقنية' : 'TECH_DATA'}</span>
-            </button>
-         </div>
-      </div>
+          </div>
+        }
+        rightSlot={
+          <button
+            onClick={toggleMobileTech}
+            data-testid="toggle-tech-btn"
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              isMobileTechOpen
+                ? 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400'
+                : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
+            }`}
+            aria-label={isAr ? 'البيانات التقنية' : 'Technical Telemetry'}
+          >
+            <PanelBottom className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-semibold">
+              {isAr ? 'البيانات التقنية' : 'Technical Data'}
+            </span>
+          </button>
+        }
+      />
 
       {/* 3. Main Body */}
       <div className="flex-1 flex overflow-hidden relative">
@@ -136,11 +157,11 @@ export const ForensicsCaseWorkspace: React.FC<{ children: React.ReactNode }> = (
 
         {/* Mobile Navigator Drawer Overlay */}
         {isMobileNavigatorOpen && (
-          <div data-testid="mobile-navigator-drawer" className="absolute inset-0 z-40 bg-black/80 flex sm:hidden">
-            <div className="w-64 max-w-[calc(100vw-3rem)] bg-slate-950 h-full border-r rtl:border-r-0 rtl:border-l border-slate-800 flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
+          <div data-testid="mobile-navigator-drawer" className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex sm:hidden">
+            <div className="w-64 max-w-[calc(100vw-3rem)] bg-[var(--zorg-bg-surface)] h-full border-e border-[var(--zorg-border-subtle)] flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
               <button 
                 onClick={() => setMobileNavigatorOpen(false)}
-                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-slate-400 hover:text-white"
+                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]"
                 aria-label="Close Navigator"
               >
                 <X className="w-4 h-4" />
@@ -155,19 +176,19 @@ export const ForensicsCaseWorkspace: React.FC<{ children: React.ReactNode }> = (
 
         {/* Left-ish: Evidence Board (Collapsible Desktop / Drawer Mobile) */}
         {isEvidenceBoardVisible && (
-          <div className="w-72 shrink-0 border-r rtl:border-r-0 rtl:border-l border-slate-900 transition-all hidden md:block">
+          <div className="w-72 shrink-0 border-e border-[var(--zorg-border-subtle)] transition-all hidden md:block">
              <ForensicsEvidenceBoard />
           </div>
         )}
 
         {/* Mobile Evidence Drawer Overlay */}
         {isMobileEvidenceOpen && (
-          <div data-testid="mobile-evidence-drawer" className="absolute inset-0 z-40 bg-black/80 flex md:hidden">
-            <div className="w-72 max-w-[calc(100vw-3rem)] bg-slate-950 h-full border-r rtl:border-r-0 rtl:border-l border-slate-800 flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
+          <div data-testid="mobile-evidence-drawer" className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex md:hidden">
+            <div className="w-72 max-w-[calc(100vw-3rem)] bg-[var(--zorg-bg-surface)] h-full border-e border-[var(--zorg-border-subtle)] flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
               <button 
                 onClick={() => setMobileEvidenceOpen(false)}
                 data-testid="close-evidence-drawer-btn"
-                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-slate-400 hover:text-white z-10"
+                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] z-10"
                 aria-label="Close Evidence Board"
               >
                 <X className="w-4 h-4" />
@@ -181,25 +202,25 @@ export const ForensicsCaseWorkspace: React.FC<{ children: React.ReactNode }> = (
         )}
 
         {/* Center: Content Workspace */}
-        <div className="flex-1 min-w-0 flex flex-col bg-slate-950 overflow-hidden relative">
+        <div className="flex-1 min-w-0 flex flex-col bg-[var(--zorg-bg-canvas)] overflow-hidden relative">
            {children}
         </div>
 
         {/* Right: Inspector (Collapsible Desktop) */}
         {isInspectorVisible && (
-          <div className="w-80 shrink-0 hidden lg:block border-l rtl:border-l-0 rtl:border-r border-slate-900">
+          <div className="w-80 shrink-0 hidden lg:block border-s border-[var(--zorg-border-subtle)]">
              <ForensicsEvidenceInspector />
           </div>
         )}
 
         {/* Mobile/Tablet Inspector Drawer Overlay */}
         {isMobileInspectorOpen && (
-          <div data-testid="mobile-inspector-drawer" className="absolute inset-0 z-40 bg-black/80 flex lg:hidden justify-end rtl:justify-start">
+          <div data-testid="mobile-inspector-drawer" className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex lg:hidden justify-end rtl:justify-start">
             <div className="flex-1" onClick={() => setMobileInspectorOpen(false)} />
-            <div className="w-80 max-w-[calc(100vw-3rem)] bg-slate-950 h-full border-l rtl:border-l-0 rtl:border-r border-slate-800 flex flex-col relative animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
+            <div className="w-80 max-w-[calc(100vw-3rem)] bg-[var(--zorg-bg-surface)] h-full border-s border-[var(--zorg-border-subtle)] flex flex-col relative animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
               <button 
                 onClick={() => setMobileInspectorOpen(false)}
-                className="absolute top-3 left-3 rtl:left-auto rtl:right-3 p-1.5 rounded-lg text-slate-400 hover:text-white z-10"
+                className="absolute top-3 left-3 rtl:left-auto rtl:right-3 p-1.5 rounded-lg text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] z-10"
                 aria-label="Close Inspector"
               >
                 <X className="w-4 h-4" />

@@ -126,12 +126,12 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
 
   if (!machine) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-950 text-slate-400">
-        <Server className="w-12 h-12 mb-3 text-cyan-500 animate-pulse" />
-        <div className="text-sm font-bold text-white mb-1">
+      <div className="flex-1 flex flex-col items-center justify-center p-6 bg-[var(--zorg-canvas)] text-[var(--zorg-text-secondary)]">
+        <Server className="w-12 h-12 mb-3 text-[var(--zorg-accent)]" />
+        <div className="text-sm font-bold text-[var(--zorg-text-primary)] mb-1">
           {isAr ? 'جاري تهيئة وحدة التحكم الافتراضية...' : 'Initializing Virtual Machine Console...'}
         </div>
-        <p className="text-xs text-slate-500 max-w-sm text-center">
+        <p className="text-xs text-[var(--zorg-text-muted)] max-w-sm text-center">
           {isAr
             ? 'جاري ربط جلسة Remote Desktop مع نظام التشغيل المستهدف...'
             : 'Establishing Remote Desktop Protocol connection with simulated OS...'}
@@ -141,26 +141,26 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
   }
 
   const containerClasses = isFullscreen
-    ? 'fixed inset-0 z-50 bg-slate-950 flex flex-col'
-    : 'flex-1 flex flex-col h-full bg-slate-950 relative overflow-hidden select-none';
+    ? 'fixed inset-0 z-50 bg-[var(--zorg-canvas)] flex flex-col'
+    : 'flex-1 flex flex-col h-full bg-[var(--zorg-canvas)] relative overflow-hidden select-none';
 
   return (
     <div className={containerClasses} data-testid="vm-console-container">
       {/* ================= Remote Desktop Top Connection Bar (mstsc.exe style) ================= */}
-      <div className="h-10 bg-slate-900/95 border-b border-slate-800 px-3 flex items-center justify-between text-xs select-none backdrop-blur z-30 shrink-0">
+      <div className="min-h-10 bg-[var(--zorg-surface)] border-b border-[var(--zorg-border)] px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-xs select-none z-30 shrink-0">
         {/* Left: Host Identity & Machine Switcher */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)] animate-pulse" />
-            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-white truncate">
-              <span className="text-cyan-400">[RDP]</span>
+          <div className="flex items-center gap-2 min-w-0" dir="ltr">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-[var(--zorg-text-primary)] truncate tabular-nums">
+              <span className="text-[var(--zorg-accent)]">[RDP]</span>
               <span>{machine.hostname}.{machine.domain}</span>
-              <span className="text-slate-500 hidden sm:inline">({machine.ipAddress})</span>
+              <span className="text-[var(--zorg-text-muted)] hidden sm:inline">({machine.ipAddress})</span>
             </div>
           </div>
 
-          {/* Quick Machine Switcher Pills */}
-          <div className="hidden lg:flex items-center gap-1 bg-slate-950/80 p-0.5 rounded-lg border border-slate-800">
+          {/* Quick Machine Switcher */}
+          <div className="hidden lg:flex items-center gap-1 bg-[var(--zorg-canvas)] p-0.5 rounded-lg border border-[var(--zorg-border)]" dir="ltr">
             {availableMachines.map((m) => {
               const isCurrent = m.id === activeMachineId;
               const Icon = m.icon;
@@ -169,13 +169,13 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
                   key={m.id}
                   onClick={() => selectDevice(m.id)}
                   title={isAr ? m.nameAr : m.nameEn}
-                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-medium flex items-center gap-1 transition-all ${
+                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-medium flex items-center gap-1 transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                      ? 'bg-[var(--zorg-accent-soft)] text-[var(--zorg-accent)] border border-[var(--zorg-accent)]/40'
+                      : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-surface-hover)] border border-transparent'
                   }`}
                 >
-                  <Icon className="w-3 h-3 text-cyan-400" />
+                  <Icon className="w-3 h-3 text-[var(--zorg-accent)]" />
                   <span>{m.id}</span>
                 </button>
               );
@@ -190,7 +190,8 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
             <select
               value={activeMachineId}
               onChange={(e) => selectDevice(e.target.value)}
-              className="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-[10px] font-mono text-cyan-300 outline-none"
+              dir="ltr"
+              className="bg-[var(--zorg-canvas)] border border-[var(--zorg-border)] rounded px-2 py-0.5 text-[10px] font-mono text-[var(--zorg-accent)] outline-none"
             >
               {availableMachines.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -200,76 +201,76 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
             </select>
           </div>
 
-          {/* Network Latency Indicator */}
-          <div className="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-slate-400" dir="ltr">
-            <Wifi className="w-3 h-3 text-emerald-400" />
-            <span className="text-emerald-400 font-bold">1ms</span>
-            <span className="text-slate-500">| TLS 1.3</span>
+          {/* Network Latency Telemetry */}
+          <div className="hidden md:flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono text-[var(--zorg-text-muted)] tabular-nums" dir="ltr">
+            <Wifi className="w-3 h-3 text-emerald-500" />
+            <span className="text-emerald-500 font-bold">1ms</span>
+            <span>| TLS 1.3</span>
           </div>
 
           {/* Scenarios Helper Button */}
           <button
             onClick={() => setShowScenarioDrawer(!showScenarioDrawer)}
-            className={`px-2.5 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 transition-colors border ${
+            className={`px-2.5 py-1 rounded text-[11px] font-medium flex items-center gap-1.5 transition-colors border cursor-pointer ${
               showScenarioDrawer
-                ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
-                : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750 hover:text-white'
+                ? 'bg-amber-500/15 text-amber-500 border-amber-500/40'
+                : 'bg-[var(--zorg-surface-elevated)] text-[var(--zorg-text-secondary)] border-[var(--zorg-border)] hover:bg-[var(--zorg-surface-hover)] hover:text-[var(--zorg-text-primary)]'
             }`}
             title={isAr ? 'سيناريوهات المحاكاة الواقعية' : 'Realistic Scenarios Guide'}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span className="hidden sm:inline">{isAr ? 'سيناريوهات الواقع' : 'Reality Scenarios'}</span>
           </button>
 
           {/* Sound Toggle */}
           <button
             onClick={() => setAmbientNoiseMuted(!ambientNoiseMuted)}
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-[var(--zorg-surface-hover)] text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] transition-colors cursor-pointer"
             title={ambientNoiseMuted ? 'Unmute Sound' : 'Mute Sound'}
           >
-            {ambientNoiseMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-cyan-400" />}
+            {ambientNoiseMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[var(--zorg-accent)]" />}
           </button>
 
           {/* Reboot VM Button */}
           <button
             onClick={handleReboot}
             disabled={rebooting}
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-amber-300 transition-colors"
+            className="p-1.5 rounded hover:bg-[var(--zorg-surface-hover)] text-[var(--zorg-text-secondary)] hover:text-amber-500 transition-colors cursor-pointer"
             title={isAr ? 'إعادة تشغيل النظام' : 'Restart Virtual Machine'}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${rebooting ? 'animate-spin text-amber-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${rebooting ? 'animate-spin text-amber-500' : ''}`} />
           </button>
 
           {/* Fullscreen Toggle */}
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-[var(--zorg-surface-hover)] text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] transition-colors cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Console'}
           >
-            {isFullscreen ? <Minimize2 className="w-3.5 h-3.5 text-cyan-400" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            {isFullscreen ? <Minimize2 className="w-3.5 h-3.5 text-[var(--zorg-accent)]" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </button>
 
           {/* Return to 3D Server Room */}
           <button
             onClick={() => setRenderMode('3d-webgl')}
-            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-cyan-300 text-[10px] font-mono font-medium flex items-center gap-1 border border-slate-700 transition-colors"
+            className="px-2 py-1 rounded bg-[var(--zorg-surface-elevated)] hover:bg-[var(--zorg-surface-hover)] text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-accent)] text-[10px] font-mono font-medium flex items-center gap-1 border border-[var(--zorg-border)] transition-colors cursor-pointer"
             title={isAr ? 'العودة لغرفة الخوادم ثلاثية الأبعاد' : 'Back to 3D Server Rack'}
           >
-            <Layers className="w-3 h-3 text-cyan-400" />
+            <Layers className="w-3 h-3 text-[var(--zorg-accent)]" />
             <span className="hidden sm:inline">{isAr ? 'مشهد 3D' : '3D View'}</span>
           </button>
         </div>
       </div>
 
       {/* ================= Main Desktop Operational Viewport ================= */}
-      <div className="flex-1 relative overflow-hidden bg-slate-950 flex flex-col">
+      <div className="flex-1 relative overflow-hidden bg-[var(--zorg-canvas)] flex flex-col">
         {rebooting ? (
           <div className="flex-1 flex flex-col items-center justify-center bg-black text-slate-200 select-none">
             <div className="w-12 h-12 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin mb-4" />
             <div className="text-sm font-mono tracking-widest text-cyan-400 uppercase">
               {isAr ? 'جاري إعادة تشغيل ويندوز...' : 'Restarting Windows...'}
             </div>
-            <div className="text-xs font-mono text-slate-500 mt-1">
+            <div className="text-xs font-mono text-slate-500 mt-1" dir="ltr">
               BIOS POST 0x00 • UEFI Secure Boot Enabled
             </div>
           </div>
@@ -282,25 +283,25 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
         {/* ================= Interactive Scenarios Drawer (Popup) ================= */}
         {showScenarioDrawer && (
           <div
-            className="absolute top-3 right-3 rtl:right-auto rtl:left-3 w-96 max-w-[90vw] bg-slate-900/95 border border-slate-700/80 rounded-2xl shadow-2xl backdrop-blur-xl p-4 z-50 text-xs text-slate-300 space-y-3 font-sans animate-in fade-in slide-in-from-top-2 duration-150"
+            className="absolute top-3 right-3 rtl:right-auto rtl:left-3 w-96 max-w-[90vw] bg-[var(--zorg-surface)] border border-[var(--zorg-border-strong)] rounded-2xl shadow-2xl backdrop-blur-xl p-4 z-50 text-xs text-[var(--zorg-text-secondary)] space-y-3 font-sans animate-in fade-in slide-in-from-top-2 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="flex items-center justify-between border-b border-[var(--zorg-border)] pb-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span className="font-bold text-white text-sm">
+                <Sparkles className="w-4 h-4 text-amber-500" />
+                <span className="font-bold text-[var(--zorg-text-primary)] text-sm">
                   {isAr ? 'سيناريوهات واقعية تفاعلية' : 'Hands-On Reality Scenarios'}
                 </span>
               </div>
               <button
                 onClick={() => setShowScenarioDrawer(false)}
-                className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800"
+                className="text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] p-1 rounded hover:bg-[var(--zorg-surface-hover)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-[var(--zorg-text-muted)] leading-relaxed">
               {isAr
                 ? 'تم تصميم هذا المختبر ليحاكي بيئة الشركات الحقيقية بدقة متناهية (Active Directory، صلاحيات NTFS، سياسات GPO، ومشاركة الملفات SMB).'
                 : 'This simulator strictly mirrors authentic enterprise IT infrastructure (Active Directory, NTFS permissions, GPO enforcement, and SMB network shares).'}
@@ -308,12 +309,12 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
 
             <div className="space-y-2">
               {/* Scenario 1 */}
-              <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/40 transition-colors">
-                <div className="flex items-center gap-2 font-semibold text-cyan-300 mb-1">
-                  <Folder className="w-3.5 h-3.5 text-amber-400" />
+              <div className="p-2.5 rounded-xl bg-[var(--zorg-canvas)] border border-[var(--zorg-border)] hover:border-[var(--zorg-accent)]/40 transition-colors">
+                <div className="flex items-center gap-2 font-semibold text-[var(--zorg-accent)] mb-1">
+                  <Folder className="w-3.5 h-3.5 text-amber-500" />
                   <span>{isAr ? '1. قرص المالية المشترك (Mapped Drive F:)' : '1. Finance Mapped Drive (F:)'}</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[var(--zorg-text-muted)]">
                   {isAr
                     ? 'في جهاز سارة (FIN-WS01)، افتح File Explorer وادخل على القرص (F:) المرتبط بالخادم \\\\FILE01\\Finance عبر بروتوكول SMB الحقيقي.'
                     : 'On FIN-WS01, open File Explorer and access drive (F:) mapped to \\\\FILE01\\Finance via authentic SMB protocol.'}
@@ -321,26 +322,26 @@ export const VirtualMachineConsole: React.FC<VirtualMachineConsoleProps> = ({ la
               </div>
 
               {/* Scenario 2 */}
-              <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/40 transition-colors">
-                <div className="flex items-center gap-2 font-semibold text-emerald-300 mb-1">
-                  <Terminal className="w-3.5 h-3.5 text-slate-200" />
+              <div className="p-2.5 rounded-xl bg-[var(--zorg-canvas)] border border-[var(--zorg-border)] hover:border-[var(--zorg-accent)]/40 transition-colors">
+                <div className="flex items-center gap-2 font-semibold text-emerald-500 mb-1">
+                  <Terminal className="w-3.5 h-3.5 text-[var(--zorg-text-primary)]" />
                   <span>{isAr ? '2. أوامر الفحص والسياسات (CLI)' : '2. Diagnostic Commands (cmd.exe)'}</span>
                 </div>
-                <p className="text-[11px] text-slate-400 font-mono text-[10px]">
-                  • whoami /all (عرض المجموعات والصلاحيات)<br />
-                  • ipconfig /all & ping 10.10.10.10<br />
-                  • gpupdate /force (تحديث سياسات المجموعة)<br />
-                  • klist (فحص تذاكر Kerberos TGT & TGS)
+                <p className="text-[10px] text-[var(--zorg-text-muted)] font-mono" dir="ltr">
+                  • whoami /all (Groups &amp; privileges)<br />
+                  • ipconfig /all &amp; ping 10.10.10.10<br />
+                  • gpupdate /force (Group Policy refresh)<br />
+                  • klist (Kerberos TGT &amp; TGS tickets)
                 </p>
               </div>
 
               {/* Scenario 3 */}
-              <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/40 transition-colors">
-                <div className="flex items-center gap-2 font-semibold text-purple-300 mb-1">
-                  <Server className="w-3.5 h-3.5 text-purple-400" />
+              <div className="p-2.5 rounded-xl bg-[var(--zorg-canvas)] border border-[var(--zorg-border)] hover:border-[var(--zorg-accent)]/40 transition-colors">
+                <div className="flex items-center gap-2 font-semibold text-purple-500 mb-1">
+                  <Server className="w-3.5 h-3.5 text-purple-500" />
                   <span>{isAr ? '3. إدارة النطاق (Active Directory & GPO)' : '3. Domain & Group Policy MMC'}</span>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[var(--zorg-text-muted)]">
                   {isAr
                     ? 'افتح قائمة Start وشغل Active Directory أو Group Policy Management لرؤية المستخدمين والسياسات والتذاكر مباشرة.'
                     : 'Open Start Menu and launch Active Directory or Group Policy Management to inspect domain users, OUs, and security links.'}

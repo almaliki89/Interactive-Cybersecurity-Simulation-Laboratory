@@ -16,6 +16,8 @@ import { SocExplorer } from './SocExplorer';
 import { Soc3DWarRoom } from './Soc3DWarRoom';
 import { SoarPlaybookStudio } from './SoarPlaybookStudio';
 
+import { LabShellBar } from '../../../components/ui/LabShellBar';
+
 import { 
   Activity, 
   Search, 
@@ -36,6 +38,7 @@ import {
 export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackToMap }) => {
   const language = useSimulationStore((s) => s.language);
   const isAr = language === 'ar';
+  const virtualTime = useSimulationStore((s) => s.virtualTime);
   
   const runtimeEvents = useSimulationStore((s) => s.events);
   
@@ -172,97 +175,92 @@ export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackT
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-black select-none">
-      {/* Analyst Toolbar */}
-      <div data-testid="soc-mobile-toolbar" className="h-12 border-b border-slate-900 bg-slate-950 px-4 flex items-center justify-between shrink-0 z-20 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-3 sm:gap-6">
-           <div className="flex items-center gap-2 pr-3 sm:pr-4 border-r rtl:border-r-0 rtl:border-l border-slate-900 shrink-0">
-              {onBackToMap && (
-                <button 
-                  onClick={onBackToMap}
-                  className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white mr-1 sm:mr-2 rtl:mr-0 rtl:ml-1 sm:rtl:ml-2 transition-colors"
-                  title={isAr ? 'العودة للخريطة' : 'Back to Map'}
-                  aria-label={isAr ? 'العودة للخريطة' : 'Back to Map'}
-                >
-                  <Globe className="w-4 h-4" />
-                </button>
-              )}
-              <ShieldAlert className="w-5 h-5 text-cyan-400 shrink-0" />
-              <div className="flex flex-col">
-                 <span className="text-[10px] font-black text-white leading-tight uppercase tracking-wider">OMEGA_SOC</span>
-                 <span className="text-[8px] font-mono text-slate-400 uppercase tracking-widest hidden sm:inline">Workstation V2.0</span>
-              </div>
-           </div>
-
-           <div className="flex items-center gap-1.5 sm:gap-2 pr-3 sm:pr-4 border-r rtl:border-r-0 rtl:border-l border-slate-900 shrink-0">
-              <button 
+    <div className="flex-1 flex flex-col h-full overflow-hidden zorg-canvas select-none">
+      {/* Unified Analyst Toolbar */}
+      <LabShellBar
+        barTestId="soc-mobile-toolbar"
+        title={isAr ? 'عمليات SOC' : 'SOC Operations'}
+        icon={ShieldAlert}
+        onBack={onBackToMap}
+        backLabel={isAr ? 'الخريطة' : 'Map'}
+        backTitle={isAr ? 'العودة للخريطة' : 'Back to Map'}
+        centerSlot={
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 pe-2.5 border-e border-[var(--zorg-border-subtle)] shrink-0">
+              <button
                 onClick={toggleQueue}
                 data-testid="soc-toggle-queue-btn"
-                className={`p-2 min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center transition-colors ${
-                  isMobileQueueOpen || isQueueVisible ? 'bg-cyan-500/10 text-cyan-400' : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                className={`p-2 min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  isMobileQueueOpen || isQueueVisible
+                    ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400'
+                    : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
                 }`}
                 title={isAr ? 'تبديل القائمة' : 'Toggle Queue'}
                 aria-label={isAr ? 'تبديل القائمة' : 'Toggle Queue'}
               >
-                 <PanelLeft className="w-4 h-4" />
+                <PanelLeft className="w-4 h-4" />
               </button>
-              <button 
+              <button
                 onClick={toggleInspector}
                 data-testid="soc-toggle-inspector-btn"
-                className={`p-2 min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center transition-colors ${
-                  isMobileInspectorOpen || isInspectorVisible ? 'bg-cyan-500/10 text-cyan-400' : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                className={`p-2 min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  isMobileInspectorOpen || isInspectorVisible
+                    ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400'
+                    : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]'
                 }`}
                 title={isAr ? 'تبديل المعاين' : 'Toggle Inspector'}
                 aria-label={isAr ? 'تبديل المعاين' : 'Toggle Inspector'}
               >
-                 <PanelRight className="w-4 h-4" />
+                <PanelRight className="w-4 h-4" />
               </button>
-           </div>
+            </div>
 
-           <nav className="flex items-center gap-1 shrink-0">
-              <NavButton 
-                active={activeTab === 'QUEUE'} 
+            <nav className="flex items-center gap-1 shrink-0">
+              <NavButton
+                active={activeTab === 'QUEUE'}
                 onClick={() => setActiveTab('QUEUE')}
                 icon={Layers}
                 label={isAr ? 'التنبيهات' : 'Alert Queue'}
                 count={filteredAlerts.length}
               />
-              <NavButton 
-                active={activeTab === 'INVESTIGATION'} 
+              <NavButton
+                active={activeTab === 'INVESTIGATION'}
                 onClick={() => setActiveTab('INVESTIGATION')}
                 icon={Search}
                 label={isAr ? 'التحقيق' : 'Investigation'}
                 disabled={!selectedAlertId}
               />
-              <NavButton 
-                active={activeTab === 'EXPLORER'} 
+              <NavButton
+                active={activeTab === 'EXPLORER'}
                 onClick={() => setActiveTab('EXPLORER')}
                 icon={Terminal}
                 label={isAr ? 'المستكشف' : 'Explorer'}
               />
-              <NavButton 
-                active={activeTab === 'WAR_ROOM_3D'} 
+              <NavButton
+                active={activeTab === 'WAR_ROOM_3D'}
                 onClick={() => setActiveTab('WAR_ROOM_3D')}
                 icon={Box}
                 label={isAr ? 'غرفة العمليات 3D' : '3D War Room'}
               />
-              <NavButton 
-                active={activeTab === 'PLAYBOOK_STUDIO'} 
+              <NavButton
+                active={activeTab === 'PLAYBOOK_STUDIO'}
                 onClick={() => setActiveTab('PLAYBOOK_STUDIO')}
                 icon={Workflow}
                 label={isAr ? 'أتمتة SOAR' : 'SOAR Studio'}
               />
-           </nav>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-           <div className="flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400">
-              <Clock className="w-3 h-3 text-cyan-400" />
-              <span className="uppercase tracking-widest hidden sm:inline">{isAr ? 'وقت المحاكاة:' : 'VIRTUAL_TIME:'}</span>
-              <span className="text-white font-bold tabular-nums" dir="ltr">{(useSimulationStore.getState().virtualTime / 1000).toFixed(2)}s</span>
-           </div>
-        </div>
-      </div>
+            </nav>
+          </div>
+        }
+        rightSlot={
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-[11px] font-mono text-[var(--zorg-text-muted)] shrink-0">
+            <Clock className="w-3 h-3 text-cyan-500 dark:text-cyan-400" />
+            <span className="hidden sm:inline">{isAr ? 'وقت المحاكاة:' : 'Sim Time:'}</span>
+            <span className="text-[var(--zorg-text-primary)] font-bold tabular-nums" dir="ltr">
+              {(virtualTime / 1000).toFixed(2)}s
+            </span>
+          </div>
+        }
+      />
 
       {/* Filter Strip */}
       <SocFilterBar />
@@ -271,18 +269,18 @@ export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackT
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left Pane: Desktop Alert Queue */}
         {isQueueVisible && (
-          <div data-testid="soc-alert-queue" className="w-80 shrink-0 border-r rtl:border-r-0 rtl:border-l border-slate-900 transition-all hidden lg:block">
+          <div data-testid="soc-alert-queue" className="w-80 shrink-0 border-e border-[var(--zorg-border-subtle)] transition-all hidden lg:block">
              <SocAlertQueue alerts={filteredAlerts} />
           </div>
         )}
 
         {/* Mobile Alert Queue Drawer Overlay */}
         {isMobileQueueOpen && (
-          <div data-testid="soc-mobile-queue-drawer" className="absolute inset-0 z-40 bg-black/80 flex lg:hidden">
-            <div className="w-80 max-w-[calc(100vw-3rem)] bg-slate-950 h-full border-r rtl:border-r-0 rtl:border-l border-slate-800 flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
+          <div data-testid="soc-mobile-queue-drawer" className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex lg:hidden">
+            <div className="w-80 max-w-[calc(100vw-3rem)] bg-[var(--zorg-bg-surface)] h-full border-e border-[var(--zorg-border-subtle)] flex flex-col relative animate-in slide-in-from-left rtl:slide-in-from-right duration-200">
               <button 
                 onClick={() => setMobileQueueOpen(false)}
-                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-slate-400 hover:text-white z-10"
+                className="absolute top-3 right-3 rtl:right-auto rtl:left-3 p-1.5 rounded-lg text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] z-10"
                 aria-label="Close Alert Queue"
               >
                 <X className="w-4 h-4" />
@@ -296,7 +294,7 @@ export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackT
         )}
 
         {/* Center Pane: Dynamic Workspace */}
-        <div data-testid="soc-investigation-pane" className="flex-1 min-w-0 flex flex-col bg-slate-950 border-r rtl:border-r-0 rtl:border-l border-slate-900">
+        <div data-testid="soc-investigation-pane" className="flex-1 min-w-0 flex flex-col bg-[var(--zorg-bg-canvas)] border-e border-[var(--zorg-border-subtle)]">
            {/* Mobile view when QUEUE tab is active and no alert selected */}
            {activeTab === 'QUEUE' && !selectedAlertId && (
              <div className="flex-1 flex flex-col overflow-hidden lg:hidden">
@@ -306,18 +304,18 @@ export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackT
 
            {/* Desktop view when QUEUE tab is active and no alert selected */}
            {activeTab === 'QUEUE' && !selectedAlertId && (
-             <div className="hidden lg:flex flex-1 flex-col items-center justify-center p-8 sm:p-12 text-center bg-slate-950/80">
-                <PanelLeft className="w-12 h-12 text-slate-700 mb-4" />
-                <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+             <div className="hidden lg:flex flex-1 flex-col items-center justify-center p-8 sm:p-12 text-center bg-[var(--zorg-bg-canvas)]">
+                <PanelLeft className="w-12 h-12 text-[var(--zorg-text-muted)] opacity-50 mb-4" />
+                <p className="text-xs font-mono text-[var(--zorg-text-muted)]">
                   {isAr ? 'اختر تنبيهاً من القائمة لبدء التحقيق' : 'Select an alert from the queue to investigate'}
                 </p>
              </div>
            )}
 
            {!selectedAlertId && activeTab === 'INVESTIGATION' && (
-             <div className="flex-1 flex flex-col items-center justify-center p-8 sm:p-12 text-center bg-slate-950/80">
-                <PanelLeft className="w-12 h-12 text-slate-700 mb-4" />
-                <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">{isAr ? 'اختر تنبيهاً من القائمة لبدء التحقيق' : 'Select an alert from the queue to investigate'}</p>
+             <div className="flex-1 flex flex-col items-center justify-center p-8 sm:p-12 text-center bg-[var(--zorg-bg-canvas)]">
+                <PanelLeft className="w-12 h-12 text-[var(--zorg-text-muted)] opacity-50 mb-4" />
+                <p className="text-xs font-mono text-[var(--zorg-text-muted)]">{isAr ? 'اختر تنبيهاً من القائمة لبدء التحقيق' : 'Select an alert from the queue to investigate'}</p>
              </div>
            )}
            
@@ -350,19 +348,19 @@ export const SocWorkstation: React.FC<{ onBackToMap?: () => void }> = ({ onBackT
 
         {/* Right Pane: Desktop Context Inspector */}
         {isInspectorVisible && (
-          <div data-testid="soc-inspector" className="w-80 shrink-0 border-l rtl:border-l-0 rtl:border-r border-slate-900 transition-all hidden lg:block">
+          <div data-testid="soc-inspector" className="w-80 shrink-0 border-s border-[var(--zorg-border-subtle)] transition-all hidden lg:block">
              <SocContextInspector selectedEvent={selectedEvent} />
           </div>
         )}
 
         {/* Mobile Context Inspector Drawer Overlay */}
         {isMobileInspectorOpen && (
-          <div data-testid="soc-mobile-inspector-drawer" className="absolute inset-0 z-40 bg-black/80 flex lg:hidden justify-end rtl:justify-start">
+          <div data-testid="soc-mobile-inspector-drawer" className="absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-xs flex lg:hidden justify-end rtl:justify-start">
             <div className="flex-1" onClick={() => setMobileInspectorOpen(false)} />
-            <div className="w-80 max-w-[calc(100vw-3rem)] bg-slate-950 h-full border-l rtl:border-l-0 rtl:border-r border-slate-800 flex flex-col relative animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
+            <div className="w-80 max-w-[calc(100vw-3rem)] bg-[var(--zorg-bg-surface)] h-full border-s border-[var(--zorg-border-subtle)] flex flex-col relative animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
               <button 
                 onClick={() => setMobileInspectorOpen(false)}
-                className="absolute top-3 left-3 rtl:left-auto rtl:right-3 p-1.5 rounded-lg text-slate-400 hover:text-white z-10"
+                className="absolute top-3 left-3 rtl:left-auto rtl:right-3 p-1.5 rounded-lg text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] z-10"
                 aria-label="Close Context Inspector"
               >
                 <X className="w-4 h-4" />
@@ -394,18 +392,18 @@ const NavButton: React.FC<NavButtonProps> = ({ active, onClick, icon: Icon, labe
   <button
     onClick={onClick}
     disabled={disabled}
-    className={`px-3 py-1.5 rounded-lg flex items-center gap-2 transition-all group ${
-      active 
-        ? 'bg-cyan-500/10 text-cyan-400' 
-        : disabled 
-          ? 'opacity-30 cursor-not-allowed text-slate-600' 
-          : 'text-slate-500 hover:text-slate-300 hover:bg-slate-900'
+    className={`px-2.5 py-1 rounded-md flex items-center gap-1.5 transition-colors group cursor-pointer ${
+      active
+        ? 'bg-cyan-600 text-white shadow-xs'
+        : disabled
+        ? 'opacity-30 cursor-not-allowed text-[var(--zorg-text-muted)]'
+        : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-bg-elevated)]'
     }`}
   >
-    <Icon className={`w-3.5 h-3.5 ${active ? 'text-cyan-400' : 'group-hover:text-slate-400'}`} />
-    <span className="text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">{label}</span>
+    <Icon className={`w-3.5 h-3.5 ${active ? 'text-white' : 'text-[var(--zorg-text-muted)] group-hover:text-[var(--zorg-text-primary)]'}`} />
+    <span className="text-[11px] font-semibold whitespace-nowrap">{label}</span>
     {count !== undefined && count > 0 && (
-      <span className={`px-1 rounded-sm text-[8px] font-mono ${active ? 'bg-cyan-500 text-black' : 'bg-slate-800 text-slate-500'}`}>
+      <span className={`px-1 rounded-sm text-[10px] font-mono tabular-nums ${active ? 'bg-slate-950/30 text-white' : 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-muted)]'}`}>
         {count}
       </span>
     )}

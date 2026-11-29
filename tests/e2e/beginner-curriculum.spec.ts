@@ -34,7 +34,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await expect(page.getByText(/كيف تكمل هذا الدرس؟/i)).toBeVisible();
     await expect(page.getByTestId('lesson-launch-sim-btn')).toBeVisible();
 
-    await page.getByRole('button', { name: /المختبرات/i }).first().click();
+    await page.locator('header').getByRole('button', { name: /^المختبرات$/i }).click();
     await expect(page.getByText(/كيف تختار مختبراً؟/i)).toBeVisible();
   });
 
@@ -252,7 +252,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await page.waitForLoadState('domcontentloaded');
 
     // 1. Header "Start Here" button opens curriculum learning experience
-    const startHereNavBtn = page.getByRole('button', { name: /ابدأ هنا \(المبتدئون\)/i });
+    const startHereNavBtn = page.locator('header').getByRole('button', { name: /ابدأ هنا \(المبتدئون\)/i });
     await expect(startHereNavBtn).toBeVisible({ timeout: 10000 });
     await startHereNavBtn.click();
 

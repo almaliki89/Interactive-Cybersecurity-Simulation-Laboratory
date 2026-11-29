@@ -496,6 +496,122 @@ test.describe('OMEGA Phase 4B — Real Browser Visual QA', () => {
         expect(langBox.x + langBox.width).toBeLessThanOrEqual(VIEWPORTS.smallMobile.width + 5);
       }
     });
+
+    test('Light Theme Command Deck & Sidebar Local Backup Feedback QA at 1440x900', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('header')).toBeVisible({ timeout: 10000 });
+      await switchLanguage(page, 'en');
+
+      // Cycle theme toggle (modern -> dark -> light)
+      const themeBtn = page.getByTestId('theme-toggle-btn');
+      for (let i = 0; i < 3; i++) {
+        const hasLight = await page.evaluate(() => document.documentElement.classList.contains('light'));
+        if (hasLight) break;
+        await themeBtn.click();
+      }
+      await expect(page.locator('html')).toHaveClass(/light/);
+
+      // Trigger real Export download + Import JSON restore roundtrip inside pinned sidebar footer
+      const exportBtn = page.getByTestId('export-progress-btn');
+      await expect(exportBtn).toBeVisible();
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        exportBtn.click(),
+      ]);
+      expect(download.suggestedFilename()).toContain('zorg-progress-');
+      await expect(page.getByTestId('backup-feedback-banner')).toBeVisible();
+
+      const importPayload = JSON.stringify({
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        completedLessons: ['lesson-01-cia-triad'],
+        lessonProgress: {
+          'lesson-01-cia-triad': {
+            isQuizPassed: true,
+            isTaskPassed: true,
+            stage: 'review',
+          },
+        },
+        completedChallenges: ['cia-balance-challenge'],
+      });
+      await page.getByTestId('import-progress-input').setInputFiles({
+        name: 'zorg-progress-test.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(importPayload, 'utf-8'),
+      });
+      await expect(page.getByTestId('backup-feedback-banner')).toContainText(/Restored \(1 lessons · 1 labs\)/);
+      await expect(page.getByText('1/20 Lessons')).toBeVisible();
+
+      await assertNoHorizontalOverflow(page, 'Light Theme Overview EN');
+      await page.screenshot({
+        path: path.join(ARTIFACTS_DIR, 'light-theme-overview.png'),
+        fullPage: false,
+      });
+
+      // Reset localStorage progress cleanly & restore theme back to modern
+      await page.evaluate(() => localStorage.clear());
+
+      // Reset theme back to modern so subsequent tests are clean
+      await themeBtn.click();
+    });
+
+    test('Reports & Analytics View (#reports) & Remaining WorldMap Hubs QA at 1440x900', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await navigateToWorld(page, 'reports');
+      await switchLanguage(page, 'ar');
+
+      await expect(page.getByTestId('reports-analytics-view')).toBeVisible();
+      await expect(page.getByTestId('reports-overall-percent')).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'Reports Analytics Desktop AR');
+      await page.screenshot({
+        path: path.join(ARTIFACTS_DIR, 'reports-desktop-ar.png'),
+        fullPage: false,
+      });
+
+      await switchLanguage(page, 'en');
+      await expect(page.getByText('Progress Analytics & Readiness Transcript')).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'Reports Analytics Desktop EN');
+
+      // Migrated WorldMap Hubs sanity & overflow check + unified LabShellBar
+      for (const [hubId, barId] of [
+        ['linux', 'linux-shell-bar'],
+        ['appsec_api', 'appsec-shell-bar'],
+        ['active_directory', 'ad-shell-bar'],
+        ['windows', 'windows-shell-bar'],
+      ] as const) {
+        await navigateToWorld(page, hubId);
+        await expect(page.locator('header')).toBeVisible();
+        await expect(page.getByTestId(barId)).toBeVisible();
+        await assertNoHorizontalOverflow(page, `WorldMap Hub ${hubId} EN`);
+      }
+
+      await navigateToWorld(page, 'networking_map');
+      await switchLanguage(page, 'ar');
+      await assertNoHorizontalOverflow(page, 'Networking WorldMap AR');
+
+      // Knowledge Graph Desktop & Mobile responsive check
+      await navigateToWorld(page, 'knowledge');
+      await expect(page.getByTestId('global-knowledge-graph')).toBeVisible();
+      await expect(page.getByTestId('knowledge-inspector')).toBeVisible();
+      await assertNoHorizontalOverflow(page, 'Knowledge Graph Desktop AR');
+      await page.screenshot({
+        path: path.join(ARTIFACTS_DIR, 'knowledge-graph-desktop-ar.png'),
+        fullPage: false,
+      });
+
+      await page.setViewportSize(VIEWPORTS.mobile);
+      await assertNoHorizontalOverflow(page, 'Knowledge Graph Mobile AR');
+
+      // Command Palette (Ctrl+K) lesson search & navigation check
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.keyboard.press('Control+k');
+      await expect(page.getByTestId('global-search-modal')).toBeVisible();
+      await page.getByTestId('global-search-input').fill('lesson-01-cia-triad');
+      await expect(page.getByTestId('search-lesson-lesson-01-cia-triad')).toBeVisible();
+      await page.getByTestId('search-lesson-lesson-01-cia-triad').click();
+      await expect(page.getByTestId('global-search-modal')).toBeHidden();
+    });
   });
 
   // 7. OMEGA ULTRA REALITY — ENTERPRISE DIGITAL TWIN CYBER RANGE
@@ -553,6 +669,21 @@ test.describe('OMEGA Phase 4B — Real Browser Visual QA', () => {
 
       // 6. Expect digital-twin-3d-view visible
       await expect(page.getByTestId('digital-twin-3d-view')).toBeVisible();
+
+      // 7. Light Theme Digital Twin QA
+      const themeBtn = page.getByTestId('theme-toggle-btn');
+      for (let i = 0; i < 3; i++) {
+        const hasLight = await page.evaluate(() => document.documentElement.classList.contains('light'));
+        if (hasLight) break;
+        await themeBtn.click();
+      }
+      await expect(page.locator('html')).toHaveClass(/light/);
+      await assertNoHorizontalOverflow(page, 'Digital Twin Desktop Light');
+      await page.screenshot({
+        path: path.join(ARTIFACTS_DIR, 'digital-twin-light.png'),
+        fullPage: false,
+      });
+      await themeBtn.click();
     });
 
     test('Workstation Network Inspector & True DNS / Cable / Switch Failure E2E QA', async ({ page }) => {

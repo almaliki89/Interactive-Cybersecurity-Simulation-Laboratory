@@ -8,19 +8,17 @@ export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId)
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-// Connection Validation
-async function testConnection() {
+// Connection Validation (invoked only when user signs in to sync with Firestore)
+export async function testConnection(): Promise<boolean> {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
+    return true;
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Please check your Firebase configuration.");
+      console.warn('[Firebase] Firestore is offline or unreachable; continuing with localStorage persistence.');
     }
+    return false;
   }
-}
-
-if (typeof window !== 'undefined') {
-  testConnection();
 }
 
 export { signInWithPopup, signOut };

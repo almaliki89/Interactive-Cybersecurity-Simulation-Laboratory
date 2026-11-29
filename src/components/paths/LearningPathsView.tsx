@@ -197,18 +197,18 @@ export const LearningPathsView: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-slate-950 p-6 flex flex-col items-center">
+    <div className="flex-1 overflow-y-auto zorg-canvas p-6 flex flex-col items-center transition-colors duration-200">
       <div className="max-w-5xl w-full mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--zorg-border-subtle)] pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 mb-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-1">
               <Workflow className="w-4 h-4" />
               <span>{isAr ? 'المسارات التخصصية والمهنية وتقييم المهارات' : 'Cybersecurity Specialization Tracks & Skills Audit'}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--zorg-text-primary)] tracking-tight">
               {isAr ? 'مسارات التعلم والتدرج المهني والتقييم المثبت' : 'Interactive Cybersecurity Learning & Verified Mastery'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm text-[var(--zorg-text-secondary)] mt-1 max-w-2xl">
               {isAr
                 ? 'فصل منهجي واضح بين مراحل التعلّم والتدريب والمنافسة، مع تقرير تدقيق يثبت مهاراتك التقنية عملياً داخل المحاكي.'
                 : 'Clear architectural separation between Learning, Training, and Competition, with technical skills verified inside live simulators.'}
@@ -216,14 +216,14 @@ export const LearningPathsView: React.FC = () => {
           </div>
 
           {/* Tab Switcher */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-900 border border-slate-800">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)]">
             <button
               onClick={() => setActiveTab('tracks')}
               data-testid="tab-tracks-btn"
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 activeTab === 'tracks'
-                  ? 'bg-cyan-500 text-slate-950 shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-cyan-600 text-white shadow-xs'
+                  : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)]'
               }`}
             >
               <Workflow className="w-3.5 h-3.5" />
@@ -232,10 +232,10 @@ export const LearningPathsView: React.FC = () => {
             <button
               onClick={() => setActiveTab('skills_report')}
               data-testid="tab-skills-report-btn"
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 activeTab === 'skills_report'
-                  ? 'bg-cyan-500 text-slate-950 shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-cyan-600 text-white shadow-xs'
+                  : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)]'
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -244,10 +244,10 @@ export const LearningPathsView: React.FC = () => {
             <button
               onClick={() => setActiveTab('modes_guide')}
               data-testid="tab-modes-guide-btn"
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                 activeTab === 'modes_guide'
-                  ? 'bg-cyan-500 text-slate-950 shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-cyan-600 text-white shadow-xs'
+                  : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -261,19 +261,19 @@ export const LearningPathsView: React.FC = () => {
       {activeTab === 'tracks' && (
         <>
           {/* Featured Beginner Track Callout */}
-          <div className="max-w-5xl w-full mb-6 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-cyan-950/30 border border-emerald-800/60 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-5xl w-full mb-6 p-6 rounded-2xl zorg-card flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 sm:w-14 h-12 sm:h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-                <Sparkles className="w-6 sm:w-7 h-6 sm:h-7" />
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <Sparkles className="w-6 h-6" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-950 border border-emerald-800 text-emerald-300 mb-1">
+                <div className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 mb-0.5">
                   {isAr ? 'المسار الإلزامي الأول للمبتدئين' : 'Recommended Starting Point for Beginners'}
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-white">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--zorg-text-primary)]">
                   {isAr ? 'مسار التأسيس خطوة بخطوة (11 محطة تعليمية)' : 'Foundations Step-by-Step Curriculum (11 Milestones)'}
                 </h2>
-                <p className="text-xs text-slate-400 max-w-xl mt-1 leading-relaxed">
+                <p className="text-xs text-[var(--zorg-text-secondary)] max-w-xl mt-1 leading-relaxed">
                   {isAr
                     ? 'لا تمتلك خبرة سابقة؟ ابدأ من هنا. مسار مصمم بعناية يقودك من ثالوث الحماية الأساسي وشبكات الحاسوب حتى الميدان السيبراني.'
                     : 'No prior experience? Start here. Carefully crafted sequence guiding you from CIA Triad and networking to cyber range operations.'}
@@ -283,7 +283,7 @@ export const LearningPathsView: React.FC = () => {
             <button
               onClick={() => setActiveSimulation('lesson')}
               data-testid="start-beginner-track-btn"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-950/50 transition-transform active:scale-95"
+              className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{isAr ? 'بدء مسار المبتدئين الآن' : 'Start Beginner Track Now'}</span>
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -297,28 +297,28 @@ export const LearningPathsView: React.FC = () => {
           return (
             <div
               key={path.id}
-              className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition-all space-y-4"
+              className="p-6 rounded-2xl zorg-card hover:border-[var(--zorg-border-strong)] transition-colors space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800 text-cyan-400 flex items-center justify-center shrink-0">
-                    <Icon className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="text-base sm:text-lg font-bold text-white">
+                    <h2 className="text-base sm:text-lg font-bold text-[var(--zorg-text-primary)]">
                       {language === 'ar' ? path.titleAr : path.titleEn}
                     </h2>
-                    <span className="text-xs font-mono text-cyan-400 font-semibold">
+                    <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-semibold">
                       {language === 'ar' ? path.roleAr : path.roleEn}
                     </span>
                   </div>
                 </div>
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs font-mono text-[var(--zorg-text-muted)] tabular-nums">
                   {path.targetWorldIds.length} {language === 'ar' ? 'عوالم مترابطة' : 'Target Worlds'}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
+              <p className="text-xs text-[var(--zorg-text-secondary)] max-w-3xl leading-relaxed">
                 {language === 'ar' ? path.descriptionAr : path.descriptionEn}
               </p>
 
@@ -331,17 +331,17 @@ export const LearningPathsView: React.FC = () => {
                     <div
                       key={wId}
                       onClick={() => handleOpenWorld(wId)}
-                      className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-cyan-500/60 cursor-pointer transition-all flex flex-col justify-between group"
+                      className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)] hover:border-cyan-500/60 cursor-pointer transition-colors flex flex-col justify-between group"
                     >
                       <div>
-                        <span className="text-[10px] font-mono font-bold text-cyan-400 block mb-1">
+                        <span className="text-[11px] font-mono font-semibold text-cyan-600 dark:text-cyan-400 block mb-1 tabular-nums">
                           W{world.id.toString().padStart(2, '0')} · {world.difficulty}
                         </span>
-                        <span className="text-xs font-bold text-white block group-hover:text-cyan-300">
+                        <span className="text-xs font-bold text-[var(--zorg-text-primary)] block group-hover:text-cyan-600 dark:group-hover:text-cyan-300">
                           {language === 'ar' ? world.titleAr : world.titleEn}
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-500 mt-2 font-mono flex items-center gap-1">
+                      <span className="text-[11px] text-[var(--zorg-text-muted)] mt-2 font-mono flex items-center gap-1">
                         <span>{language === 'ar' ? 'فتح المحاكي' : 'Open Lab'}</span>
                         <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                       </span>
@@ -360,21 +360,21 @@ export const LearningPathsView: React.FC = () => {
       {activeTab === 'skills_report' && (
         <div className="max-w-5xl w-full space-y-6">
           {/* Audit Metrics Banner */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-slate-900 via-cyan-950/20 to-slate-900 border border-slate-800 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div className="p-5 sm:p-6 rounded-2xl zorg-card flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
-                <Award className="w-7 h-7" />
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                <Award className="w-6 h-6" />
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-base sm:text-lg font-bold text-white">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-base sm:text-lg font-bold text-[var(--zorg-text-primary)]">
                     {isAr ? 'تقرير تدقيق المهارات السيبرانية المثبتة' : 'Verified Cybersecurity Technical Competency Report'}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-cyan-950 border border-cyan-700 text-cyan-300">
-                    {isAr ? 'مُثبت بمحرك المحاكاة' : 'Sim-Engine Validated'}
+                  <span className="text-[11px] font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+                    · {isAr ? 'مُثبت بمحرك المحاكاة' : 'Sim-Engine Validated'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
+                <p className="text-xs text-[var(--zorg-text-secondary)] max-w-xl leading-relaxed">
                   {isAr
                     ? 'يتم تقييم كل مهارة بناءً على حالة الأنظمة والشبكات والسجلات الفعلية داخل المحاكي، لا بالضغط على أزرار إكمال شكلية.'
                     : 'Each competency is proven through verified live simulation state, rejecting synthetic skips or unverified UI clicks.'}
@@ -383,12 +383,12 @@ export const LearningPathsView: React.FC = () => {
             </div>
 
             {/* Live Progress Metric */}
-            <div className="flex items-center gap-4 px-4 py-2.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-              <div className="text-right rtl:text-left">
-                <div className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+            <div className="flex items-center gap-4 px-4 py-2.5 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)]">
+              <div className="text-end">
+                <div className="text-[11px] font-mono text-[var(--zorg-text-muted)]">
                   {isAr ? 'نسبة الإتقان المثبت' : 'Verified Mastery'}
                 </div>
-                <div className="text-xl font-mono font-extrabold text-cyan-400">
+                <div className="text-xl font-mono font-extrabold text-cyan-600 dark:text-cyan-400 tabular-nums">
                   {Math.round(
                     (TRACK_VERIFIED_SKILLS.filter((s) => completedChallenges.includes(s.challengeId)).length /
                       TRACK_VERIFIED_SKILLS.length) *
@@ -397,12 +397,12 @@ export const LearningPathsView: React.FC = () => {
                   %
                 </div>
               </div>
-              <div className="w-px h-8 bg-slate-800" />
-              <div className="text-left rtl:text-right">
-                <div className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+              <div className="w-px h-8 bg-[var(--zorg-border-subtle)]" />
+              <div className="text-start">
+                <div className="text-[11px] font-mono text-[var(--zorg-text-muted)]">
                   {isAr ? 'المهارات المنجزة' : 'Skills Verified'}
                 </div>
-                <div className="text-sm font-mono font-bold text-emerald-400">
+                <div className="text-sm font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                   {TRACK_VERIFIED_SKILLS.filter((s) => completedChallenges.includes(s.challengeId)).length} /{' '}
                   {TRACK_VERIFIED_SKILLS.length}
                 </div>
@@ -412,7 +412,7 @@ export const LearningPathsView: React.FC = () => {
 
           {/* Detailed Skills List */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
+            <h3 className="text-xs font-mono font-bold text-[var(--zorg-text-muted)]">
               {isAr ? 'مصفوفة الكفاءات التخصصية عبر المسارات الـ 5' : 'Competency Matrix Across 5 Career Tracks'}
             </h3>
 
@@ -422,48 +422,48 @@ export const LearningPathsView: React.FC = () => {
                 return (
                   <div
                     key={skill.id}
-                    className={`p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                    className={`p-4 rounded-xl border transition-colors flex flex-col justify-between ${
                       isVerified
-                        ? 'bg-emerald-950/20 border-emerald-800/60'
-                        : 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
+                        ? 'bg-emerald-500/8 border-emerald-500/35'
+                        : 'bg-[var(--zorg-bg-surface)] border-[var(--zorg-border-subtle)] hover:border-[var(--zorg-border-strong)]'
                     }`}
                   >
                     <div>
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
-                          {skill.trackId.toUpperCase()}
+                      <div className="flex items-center justify-between gap-2 mb-2 text-[11px] font-mono">
+                        <span className="font-semibold text-[var(--zorg-text-muted)] uppercase">
+                          {skill.trackId}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-bold border flex items-center gap-1 ${
+                          className={`font-semibold flex items-center gap-1 ${
                             isVerified
-                              ? 'bg-emerald-950 text-emerald-300 border-emerald-600'
-                              : 'bg-amber-950 text-amber-300 border-amber-600'
+                              ? 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-amber-600 dark:text-amber-400'
                           }`}
                         >
                           {isVerified ? (
                             <>
-                              <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                              <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>{isAr ? 'مكتمل وموثّق تقنياً ✓' : 'Verified Complete ✓'}</span>
                             </>
                           ) : (
                             <>
-                              <Clock className="w-3 h-3 text-amber-400" />
+                              <Clock className="w-3.5 h-3.5" />
                               <span>{isAr ? 'قيد التدريب والتطبيق ⏳' : 'Needs Practice ⏳'}</span>
                             </>
                           )}
                         </span>
                       </div>
 
-                      <h4 className="text-xs sm:text-sm font-bold text-white mb-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--zorg-text-primary)] mb-1">
                         {isAr ? skill.nameAr : skill.nameEn}
                       </h4>
-                      <p className="text-[11px] text-slate-400 leading-relaxed mb-3">
+                      <p className="text-[11px] text-[var(--zorg-text-secondary)] leading-relaxed mb-3">
                         {isAr ? skill.whyItMattersAr : skill.whyItMattersEn}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px] font-mono">
-                      <span className="text-slate-500">
+                    <div className="flex items-center justify-between pt-2 border-t border-[var(--zorg-border-subtle)] text-[11px] font-mono">
+                      <span className="text-[var(--zorg-text-muted)]">
                         {skill.challengeId}
                       </span>
                       <button
@@ -471,10 +471,10 @@ export const LearningPathsView: React.FC = () => {
                           setSelectedWorldId(skill.worldId);
                           setActiveSimulation(skill.simulationId);
                         }}
-                        className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors ${
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                           isVerified
-                            ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white'
-                            : 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-xs'
+                            ? 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] border border-[var(--zorg-border-subtle)]'
+                            : 'bg-cyan-600 hover:bg-cyan-500 text-white'
                         }`}
                       >
                         <span>{isVerified ? (isAr ? 'إعادة الفحص' : 'Re-test') : isAr ? 'تدرب الآن' : 'Train Now'}</span>
@@ -493,10 +493,10 @@ export const LearningPathsView: React.FC = () => {
       {activeTab === 'modes_guide' && (
         <div className="max-w-5xl w-full space-y-6">
           <div className="text-center max-w-2xl mx-auto mb-6">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--zorg-text-primary)] mb-2">
               {isAr ? 'الفصل المعماري بين التعلم والتدريب والمنافسة' : 'Architectural Separation: Learn, Train & Compete'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--zorg-text-secondary)] leading-relaxed">
               {isAr
                 ? 'استلهاماً من أفضل الممارسات المنهجية، توفر منصة ZORG ثلاث بيئات عمل متمايزة تضمن انتقال الطالب بثقة من المفهوم النظري إلى الاحتراف الفعلي.'
                 : 'ZORG enforces distinct pedagogical stages ensuring students transition seamlessly from mental models to competitive rigor.'}
@@ -505,34 +505,34 @@ export const LearningPathsView: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mode 1: Learn */}
-            <div className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-cyan-800/60 transition-all flex flex-col justify-between">
+            <div className="p-6 rounded-2xl zorg-card flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-4">
-                  <BookOpen className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+                  <BookOpen className="w-5 h-5" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-950 border border-cyan-800 text-cyan-300 mb-2">
+                <div className="text-[11px] font-mono font-semibold text-cyan-600 dark:text-cyan-400 mb-1">
                   {isAr ? 'المرحلة 1: بناء النموذج الذهني' : 'Stage 1: Mental Models'}
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">
+                <h3 className="text-base font-bold text-[var(--zorg-text-primary)] mb-2">
                   {isAr ? 'وضع التعلّم والشرح' : 'Learning Mode'}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                <p className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed mb-4">
                   {isAr
                     ? 'شرح المفاهيم المعقدة بتشبيهات بصرية واقعية، تتبع حركة الحزم خطوة بخطوة، مع إزالة أي ضغط زمني أو قيود تقييم.'
                     : 'Deconstruct complex protocols using physical analogies and packet tracing, free from time pressure or test gates.'}
                 </p>
 
-                <ul className="space-y-2 text-xs text-slate-400">
+                <ul className="space-y-2 text-xs text-[var(--zorg-text-secondary)]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 shrink-0" />
                     <span>{isAr ? 'تشبيهات ومفاهيم مبسطة' : 'Intuitive physical analogies'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 shrink-0" />
                     <span>{isAr ? 'معاينة حية وتتبع المسار' : 'Live packet step-by-step tracing'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 shrink-0" />
                     <span>{isAr ? 'أمثلة عملية محلولة بالكامل' : 'End-to-end worked examples'}</span>
                   </li>
                 </ul>
@@ -540,41 +540,41 @@ export const LearningPathsView: React.FC = () => {
 
               <button
                 onClick={() => setActiveSimulation('lesson')}
-                className="mt-6 w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold transition-colors"
+                className="mt-6 w-full py-2 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] hover:border-cyan-500/40 text-cyan-600 dark:text-cyan-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 {isAr ? 'دخول دروس المنهج' : 'Open Curriculum Lessons'}
               </button>
             </div>
 
             {/* Mode 2: Train */}
-            <div className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-amber-800/60 transition-all flex flex-col justify-between">
+            <div className="p-6 rounded-2xl zorg-card flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                  <Target className="w-5 h-5" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-950 border border-amber-800 text-amber-300 mb-2">
+                <div className="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 mb-1">
                   {isAr ? 'المرحلة 2: التدريب الموجه' : 'Stage 2: Guided Practice'}
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">
+                <h3 className="text-base font-bold text-[var(--zorg-text-primary)] mb-2">
                   {isAr ? 'وضع التدريب والممارسة' : 'Guided Training Mode'}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                <p className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed mb-4">
                   {isAr
                     ? 'مهام عملية تدريجية مع تلميحات ذكية وشرح تعليمي لأسباب الخطأ، لتدريبك على عزل المشاكل واكتشاف التهديدات.'
                     : 'Hands-on guided labs with progressive hints, diagnostic telemetry runbooks, and educational error explanations.'}
                 </p>
 
-                <ul className="space-y-2 text-xs text-slate-400">
+                <ul className="space-y-2 text-xs text-[var(--zorg-text-secondary)]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
                     <span>{isAr ? 'قوائم مهام عملية قابلة للتتبع' : 'Trackable hands-on step checklist'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
                     <span>{isAr ? 'تلميحات تدريجية عند التعثر' : 'Progressive hints upon errors'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
                     <span>{isAr ? 'دليل إصلاح الأخطاء (Runbooks)' : 'Troubleshooting diagnostic runbooks'}</span>
                   </li>
                 </ul>
@@ -582,41 +582,41 @@ export const LearningPathsView: React.FC = () => {
 
               <button
                 onClick={() => setActiveSimulation('explorer')}
-                className="mt-6 w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold transition-colors"
+                className="mt-6 w-full py-2 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] hover:border-amber-500/40 text-amber-600 dark:text-amber-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 {isAr ? 'استكشاف المختبرات الحية' : 'Explore Interactive Labs'}
               </button>
             </div>
 
             {/* Mode 3: Compete */}
-            <div className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-emerald-800/60 transition-all flex flex-col justify-between">
+            <div className="p-6 rounded-2xl zorg-card flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
-                  <Sparkles className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                  <Sparkles className="w-5 h-5" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-950 border border-emerald-800 text-emerald-300 mb-2">
+                <div className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
                   {isAr ? 'المرحلة 3: التحقق الصارم' : 'Stage 3: Independent Proof'}
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">
+                <h3 className="text-base font-bold text-[var(--zorg-text-primary)] mb-2">
                   {isAr ? 'وضع المنافسة والاختبار (CTF)' : 'Competition & Exam Mode'}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                <p className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed mb-4">
                   {isAr
                     ? 'تحديات مستقلة خالية من التلميحات، يتم التحقق منها عبر محرك المحاكاة الفعلي وتجزئة SHA-256 لمنع التلاعب.'
                     : 'Zero-hint independent challenges verified directly by the live simulation engine and SHA-256 evidence hashing.'}
                 </p>
 
-                <ul className="space-y-2 text-xs text-slate-400">
+                <ul className="space-y-2 text-xs text-[var(--zorg-text-secondary)]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
                     <span>{isAr ? 'تحقق حقيقي من حالة المحاكاة' : 'Real simulation state verification'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
                     <span>{isAr ? 'حساب تجزئة الأدلة SHA-256' : 'SHA-256 cryptographic proof'}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
                     <span>{isAr ? 'منع التجاوزات الشكلية تماماً' : 'Zero synthetic bypass mechanisms'}</span>
                   </li>
                 </ul>
@@ -624,7 +624,7 @@ export const LearningPathsView: React.FC = () => {
 
               <button
                 onClick={() => setActiveSimulation('range')}
-                className="mt-6 w-full py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-bold transition-transform active:scale-95"
+                className="mt-6 w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 {isAr ? 'دخول الميدان السيبراني (World 60)' : 'Enter Cyber Range (World 60)'}
               </button>

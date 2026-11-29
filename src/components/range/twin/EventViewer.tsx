@@ -133,34 +133,34 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
   const getLevelIcon = (level: string) => {
     switch (level.toLowerCase()) {
       case 'error':
-        return <XCircle className="w-3.5 h-3.5 text-rose-400" />;
+        return <XCircle className="w-3.5 h-3.5 text-[var(--zorg-accent-rose)]" />;
       case 'warning':
-        return <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />;
+        return <AlertTriangle className="w-3.5 h-3.5 text-[var(--zorg-accent-amber)]" />;
       case 'audit failure':
-        return <XCircle className="w-3.5 h-3.5 text-rose-400" />;
+        return <XCircle className="w-3.5 h-3.5 text-[var(--zorg-accent-rose)]" />;
       default:
-        return <Info className="w-3.5 h-3.5 text-cyan-400" />;
+        return <Info className="w-3.5 h-3.5 text-[var(--zorg-accent-cyan)]" />;
     }
   };
 
   return (
-    <div data-testid="event-viewer" className="flex flex-col h-full bg-slate-900 text-slate-200 font-sans select-none text-xs">
+    <div data-testid="event-viewer" className="flex flex-col h-full bg-[var(--zorg-bg-surface)] text-[var(--zorg-text-primary)] font-sans select-none text-xs">
       {/* Top Menu / Toolbar */}
-      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-800 border-b border-slate-700 text-xs">
-        <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-cyan-400" />
-          <span className="font-semibold text-white">Event Viewer (Local) — {machine.hostname}</span>
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[var(--zorg-bg-elevated)] border-b border-[var(--zorg-border-subtle)] text-xs gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <FileText className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
+          <span className="font-semibold text-[var(--zorg-text-primary)] truncate">Event Viewer (Local) — {machine.hostname}</span>
         </div>
 
         {/* Filter input */}
-        <div className="flex items-center bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs text-slate-300 w-48">
-          <Search className="w-3 h-3 text-slate-500 mr-1.5 shrink-0" />
+        <div className="flex items-center bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] rounded px-2 py-0.5 text-xs text-[var(--zorg-text-primary)] w-48 shrink-0">
+          <Search className="w-3 h-3 text-[var(--zorg-text-muted)] mr-1.5 shrink-0" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Filter Event ID, text..."
-            className="w-full bg-transparent outline-none text-[11px]"
+            className="w-full bg-transparent outline-none text-[11px] text-[var(--zorg-text-primary)] placeholder:text-[var(--zorg-text-muted)]"
           />
         </div>
       </div>
@@ -168,16 +168,17 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
       {/* Main Split: Navigation Tree & Event View */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Tree Pane */}
-        <div className="w-56 bg-slate-950 border-r border-slate-800 p-2 space-y-1 overflow-y-auto shrink-0 font-mono text-[11px]">
-          <div className="text-[10px] uppercase font-bold text-slate-500 px-2 py-1">Console Root</div>
+        <div className="w-56 bg-[var(--zorg-bg-elevated)] border-r border-[var(--zorg-border-subtle)] p-2 space-y-1 overflow-y-auto shrink-0 font-mono text-[11px]">
+          <div className="text-[10px] font-bold text-[var(--zorg-text-muted)] px-2 py-1">Console Root</div>
 
           <div className="space-y-0.5">
             <button
+              type="button"
               onClick={() => setIsTreeExpanded(!isTreeExpanded)}
-              className="w-full flex items-center gap-1.5 px-2 py-1 rounded hover:bg-slate-800/80 text-left text-slate-300 font-semibold"
+              className="w-full flex items-center gap-1.5 px-2 py-1 rounded hover:bg-[var(--zorg-bg-surface)] text-left text-[var(--zorg-text-primary)] font-semibold"
             >
-              {isTreeExpanded ? <ChevronDown className="w-3 h-3 text-cyan-400" /> : <ChevronRight className="w-3 h-3 text-slate-500" />}
-              <FolderTree className="w-3.5 h-3.5 text-amber-400" />
+              {isTreeExpanded ? <ChevronDown className="w-3 h-3 text-[var(--zorg-accent-cyan)]" /> : <ChevronRight className="w-3 h-3 text-[var(--zorg-text-muted)]" />}
+              <FolderTree className="w-3.5 h-3.5 text-[var(--zorg-accent-amber)]" />
               <span>Windows Logs</span>
             </button>
 
@@ -185,6 +186,7 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
               <div className="pl-5 space-y-0.5">
                 {(['Security', 'System', 'Application'] as const).map((channel) => (
                   <button
+                    type="button"
                     key={channel}
                     onClick={() => {
                       setSelectedChannel(channel);
@@ -192,19 +194,19 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
                     }}
                     className={`w-full flex items-center justify-between px-2 py-1 rounded text-left transition-colors ${
                       selectedChannel === channel
-                        ? 'bg-cyan-950 text-cyan-300 font-bold border border-cyan-800/60'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-850'
+                        ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-bold border border-[var(--zorg-border-strong)]'
+                        : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-bg-surface)]'
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
                       {channel === 'Security' ? (
-                        <Shield className="w-3 h-3 text-cyan-400" />
+                        <Shield className="w-3 h-3 text-[var(--zorg-accent-cyan)]" />
                       ) : (
-                        <FileText className="w-3 h-3 text-slate-400" />
+                        <FileText className="w-3 h-3 text-[var(--zorg-text-muted)]" />
                       )}
                       <span>{channel}</span>
                     </div>
-                    <span className="text-[9px] text-slate-500">
+                    <span className="text-[10px] text-[var(--zorg-text-muted)] tabular-nums">
                       {combinedLogs.filter((l) => l.channel === channel).length}
                     </span>
                   </button>
@@ -215,11 +217,11 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
         </div>
 
         {/* Right Pane: Logs Table & General Details */}
-        <div className="flex-1 flex flex-col overflow-hidden bg-slate-900">
+        <div className="flex-1 flex flex-col overflow-hidden bg-[var(--zorg-bg-surface)]">
           {/* Events Table */}
-          <div className="flex-1 overflow-y-auto border-b border-slate-800">
-            <table className="w-full text-left text-[11px] border-collapse font-mono">
-              <thead className="bg-slate-950 text-slate-400 sticky top-0 border-b border-slate-800 text-[10px]">
+          <div className="flex-1 overflow-y-auto border-b border-[var(--zorg-border-subtle)]">
+            <table className="w-full text-left text-[11px] border-collapse font-mono tabular-nums">
+              <thead className="bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-secondary)] sticky top-0 border-b border-[var(--zorg-border-subtle)] text-[10px]">
                 <tr>
                   <th className="py-1.5 px-2.5 w-16">Level</th>
                   <th className="py-1.5 px-2.5 w-24">Event ID</th>
@@ -228,7 +230,7 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
                   <th className="py-1.5 px-2.5">Summary Message</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-[var(--zorg-border-subtle)]">
                 {filteredLogs.map((log) => {
                   const isSelected = selectedEvent?.id === log.id;
                   return (
@@ -237,8 +239,8 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
                       onClick={() => setSelectedEventId(log.id)}
                       className={`cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-cyan-950/60 text-cyan-200'
-                          : 'hover:bg-slate-800/60 text-slate-300'
+                          ? 'bg-[var(--zorg-bg-elevated)] text-[var(--zorg-accent-cyan)]'
+                          : 'hover:bg-[var(--zorg-bg-elevated)]/60 text-[var(--zorg-text-primary)]'
                       }`}
                     >
                       <td className="py-1 px-2.5">
@@ -247,12 +249,12 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
                           <span className="text-[10px]">{log.level}</span>
                         </div>
                       </td>
-                      <td className="py-1 px-2.5 font-bold text-white">{log.eventId}</td>
+                      <td className="py-1 px-2.5 font-bold text-[var(--zorg-text-primary)]">{log.eventId}</td>
                       <td className="py-1 px-2.5 truncate max-w-[170px]" title={log.provider}>
                         {log.provider}
                       </td>
-                      <td className="py-1 px-2.5 text-slate-400 truncate">{log.task || 'None'}</td>
-                      <td className="py-1 px-2.5 truncate text-slate-300 max-w-[280px]">
+                      <td className="py-1 px-2.5 text-[var(--zorg-text-secondary)] truncate">{log.task || 'None'}</td>
+                      <td className="py-1 px-2.5 truncate text-[var(--zorg-text-secondary)] max-w-[280px]">
                         {log.data?.message || 'Event emitted by system subsystem.'}
                       </td>
                     </tr>
@@ -260,7 +262,7 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
                 })}
                 {filteredLogs.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-slate-500 font-mono">
+                    <td colSpan={5} className="py-8 text-center text-[var(--zorg-text-muted)] font-mono">
                       No event logs found matching current filter.
                     </td>
                   </tr>
@@ -270,35 +272,35 @@ export const EventViewer: React.FC<EventViewerProps> = ({ machine }) => {
           </div>
 
           {/* Bottom Details Box */}
-          <div className="h-44 bg-slate-950 p-3 overflow-y-auto border-t border-slate-800 font-sans text-xs">
+          <div className="h-44 bg-[var(--zorg-bg-elevated)] p-3 overflow-y-auto border-t border-[var(--zorg-border-subtle)] font-sans text-xs">
             {selectedEvent ? (
               <div className="space-y-2">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                <div className="flex items-center justify-between border-b border-[var(--zorg-border-subtle)] pb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-white">Event {selectedEvent.eventId}, {selectedEvent.provider}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">
+                    <span className="font-bold text-[var(--zorg-text-primary)]">Event {selectedEvent.eventId}, {selectedEvent.provider}</span>
+                    <span className="text-[10px] text-[var(--zorg-text-muted)] font-mono">
                       {selectedEvent.channel}
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-500 font-mono">
+                  <div className="text-[10px] text-[var(--zorg-text-muted)] font-mono">
                     Computer: {selectedEvent.computer}
                   </div>
                 </div>
 
-                <div className="text-slate-300 leading-relaxed font-mono text-[11px] bg-slate-900/60 p-2 rounded border border-slate-800 whitespace-pre-wrap">
+                <div className="text-[var(--zorg-text-primary)] leading-relaxed font-mono text-[11px] bg-[var(--zorg-bg-surface)] p-2 rounded border border-[var(--zorg-border-subtle)] whitespace-pre-wrap">
                   {selectedEvent.data?.message || 'The operating system recorded this diagnostic telemetry event.'}
                 </div>
 
                 {/* Additional Event Properties */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-mono text-slate-400">
-                  <div>User: <strong className="text-slate-200">{selectedEvent.user || 'SYSTEM'}</strong></div>
-                  <div>Virtual Time: <strong className="text-cyan-400">T+{selectedEvent.virtualTime}s</strong></div>
-                  <div>Task: <strong className="text-slate-200">{selectedEvent.task || 'General'}</strong></div>
-                  <div>Level: <strong className="text-slate-200">{selectedEvent.level}</strong></div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-mono text-[var(--zorg-text-secondary)] tabular-nums">
+                  <div>User: <strong className="text-[var(--zorg-text-primary)]">{selectedEvent.user || 'SYSTEM'}</strong></div>
+                  <div>Virtual Time: <strong className="text-[var(--zorg-accent-cyan)]">T+{selectedEvent.virtualTime}s</strong></div>
+                  <div>Task: <strong className="text-[var(--zorg-text-primary)]">{selectedEvent.task || 'General'}</strong></div>
+                  <div>Level: <strong className="text-[var(--zorg-text-primary)]">{selectedEvent.level}</strong></div>
                 </div>
               </div>
             ) : (
-              <div className="text-center text-slate-500 py-6 font-mono text-xs">
+              <div className="text-center text-[var(--zorg-text-muted)] py-6 font-mono text-xs">
                 Select an event from the list above to view details and telemetry properties.
               </div>
             )}

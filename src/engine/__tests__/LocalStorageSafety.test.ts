@@ -165,4 +165,95 @@ describe('LocalStorage Safety & Storage Recovery Engine Suite', () => {
       }
     });
   });
+
+  describe('Local Progress Backup (Export & Import JSON Snapshot)', () => {
+    it('exports a clean JSON snapshot and restores verified progress accurately', () => {
+      localStorage.setItem('omega_language', 'en');
+      localStorage.setItem('omega_theme', 'dark');
+      localStorage.setItem(
+        'omega_onboarding_progress',
+        JSON.stringify({ firewallInspected: true, policyAltered: true })
+      );
+      localStorage.setItem(
+        'omega_completed_challenges',
+        JSON.stringify(['orientation-guided-challenge', 'firewall-rule-mastery'])
+      );
+      localStorage.setItem(
+        'omega_completed_lessons',
+        JSON.stringify(['lesson-00-orientation', 'lesson-01-cia-triad'])
+      );
+      localStorage.setItem(
+        'omega_lesson_progress',
+        JSON.stringify({
+          'lesson-00-orientation': { currentStage: 6, furthestUnlockedStage: 6, isQuizPassed: true, isTaskPassed: true },
+          'lesson-01-cia-triad': { currentStage: 6, furthestUnlockedStage: 6, isQuizPassed: true, isTaskPassed: true },
+        })
+      );
+      localStorage.setItem('omega_active_lesson_id', 'lesson-01-cia-triad');
+
+      useSimulationStore.getState().reloadFromStorage();
+      const exportedJson = useSimulationStore.getState().exportProgressSnapshot();
+
+      // Clear localStorage completely and reload to clean slate
+      localStorage.clear();
+      useSimulationStore.getState().reloadFromStorage();
+      expect(useSimulationStore.getState().completedLessons).toEqual([]);
+      expect(useSimulationStore.getState().completedChallenges).toEqual([]);
+
+      // Restore from exported JSON snapshot
+      const result = useSimulationStore.getState().importProgressSnapshot(exportedJson);
+      expect(result.ok).toBe(true);
+      expect(result.restoredLessons).toBe(2);
+      expect(result.restoredChallenges).toBe(2);
+
+      const restored = useSimulationStore.getState();
+      expect(restored.language).toBe('en');
+      expect(restored.theme).toBe('dark');
+      expect(restored.activeLessonId).toBe('lesson-01-cia-triad');
+      expect(restored.completedLessons).toEqual(['lesson-00-orientation', 'lesson-01-cia-triad']);
+      expect(restored.completedChallenges).toEqual(['orientation-guided-challenge', 'firewall-rule-mastery']);
+    });
+
+    it('rejects malformed JSON or unrelated schemas without modifying current progress', () => {
+      localStorage.setItem('omega_completed_challenges', JSON.stringify(['cia-balance-challenge']));
+      useSimulationStore.getState().reloadFromStorage();
+
+      const badJsonResult = useSimulationStore.getState().importProgressSnapshot('{broken-json');
+      expect(badJsonResult.ok).toBe(false);
+      expect(badJsonResult.reason).toBe('invalid_json');
+
+      const badSchemaResult = useSimulationStore.getState().importProgressSnapshot(JSON.stringify({ unrelated: 123 }));
+      expect(badSchemaResult.ok).toBe(false);
+      expect(badSchemaResult.reason).toBe('invalid_schema');
+
+      // Existing progress remains untouched
+      expect(useSimulationStore.getState().completedChallenges).toEqual(['cia-balance-challenge']);
+    });
+
+    it('sanitizes forged lesson/challenge entries inside imported backup JSON', () => {
+      const tamperedBackup = JSON.stringify({
+        version: 1,
+        language: 'fr',
+        theme: 'invalid-theme',
+        completedChallenges: ['orientation-guided-challenge', 'fake-challenge', 'firewall-rule-mastery'],
+        completedLessons: ['lesson-01-cia-triad', 'lesson-05-cryptography'],
+        lessonProgress: {
+          'lesson-01-cia-triad': { isQuizPassed: false, isTaskPassed: false, furthestUnlockedStage: 6 },
+          'lesson-05-cryptography': { isQuizPassed: true, isTaskPassed: true, furthestUnlockedStage: 6 },
+        },
+        onboardingProgress: { firewallInspected: false, policyAltered: false },
+      });
+
+      const result = useSimulationStore.getState().importProgressSnapshot(tamperedBackup);
+      expect(result.ok).toBe(true);
+      expect(result.restoredLessons).toBe(0);
+      expect(result.restoredChallenges).toBe(1);
+
+      const state = useSimulationStore.getState();
+      expect(state.language).toBe('ar');
+      expect(state.theme).toBe('modern');
+      expect(state.completedLessons).toEqual([]);
+      expect(state.completedChallenges).toEqual(['firewall-rule-mastery']);
+    });
+  });
 });

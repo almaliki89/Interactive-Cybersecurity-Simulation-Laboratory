@@ -9,7 +9,6 @@ import {
   Terminal,
   Activity,
   Key,
-  Layers,
   ArrowRight,
   CheckCircle2,
   Compass,
@@ -25,7 +24,7 @@ interface ConceptNode {
   dependencies: string[];
   x: number;
   y: number;
-  icon: any;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const CONCEPTS: ConceptNode[] = [
@@ -37,7 +36,7 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Fundamentals',
     defaultDesc: 'Packets, routing, ports, and stateful perimeter enforcement.',
     dependencies: [],
-    x: 18,
+    x: 16,
     y: 45,
     icon: Network,
   },
@@ -49,8 +48,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Networking',
     defaultDesc: 'SYN, SYN-ACK, ACK sequence numbers, packet loss, and retransmissions.',
     dependencies: ['networking_basics'],
-    x: 40,
-    y: 25,
+    x: 38,
+    y: 22,
     icon: ArrowRight,
   },
   {
@@ -61,8 +60,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Networking',
     defaultDesc: 'Root servers, TLDs, Authoritative servers, caching & TTLs.',
     dependencies: ['networking_basics'],
-    x: 40,
-    y: 65,
+    x: 38,
+    y: 55,
     icon: Globe,
   },
   {
@@ -73,8 +72,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Perimeter Defense',
     defaultDesc: 'Ordered ACL evaluation, stateful inspection, ALLOW/DENY/DROP policies.',
     dependencies: ['networking_basics'],
-    x: 40,
-    y: 85,
+    x: 38,
+    y: 84,
     icon: Shield,
   },
   {
@@ -85,8 +84,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Web Security',
     defaultDesc: 'Browser -> Web Server -> Worker App -> Database query pipeline.',
     dependencies: ['tcp_handshake', 'dns_resolution'],
-    x: 65,
-    y: 25,
+    x: 62,
+    y: 22,
     icon: Globe,
   },
   {
@@ -97,8 +96,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Cryptography & Web',
     defaultDesc: 'Certificates, CA validation, Diffie-Hellman keys, and encrypted streams.',
     dependencies: ['http_flow'],
-    x: 85,
-    y: 25,
+    x: 84,
+    y: 22,
     icon: Lock,
   },
   {
@@ -109,8 +108,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'Cryptography',
     defaultDesc: 'Cryptographic hash functions, bit change diffusion, and collisions.',
     dependencies: ['networking_basics'],
-    x: 65,
-    y: 65,
+    x: 62,
+    y: 58,
     icon: Key,
   },
   {
@@ -121,8 +120,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'System Hardening',
     defaultDesc: 'User, group, other permissions (rwx), octal notation, and access checks.',
     dependencies: ['networking_basics'],
-    x: 65,
-    y: 85,
+    x: 62,
+    y: 84,
     icon: Terminal,
   },
   {
@@ -133,8 +132,8 @@ const CONCEPTS: ConceptNode[] = [
     category: 'SOC & Blue Team',
     defaultDesc: 'Log ingestion, sliding window correlation rules, and brute-force detection.',
     dependencies: ['firewall_rules', 'linux_perms'],
-    x: 85,
-    y: 75,
+    x: 84,
+    y: 74,
     icon: Activity,
   },
 ];
@@ -147,113 +146,117 @@ export const KnowledgeMap: React.FC = () => {
   const completedChallenges = useSimulationStore((s) => s.completedChallenges);
 
   return (
-    <div className="flex-1 h-full bg-slate-950 flex flex-col p-6 overflow-y-auto select-none">
+    <div className="flex-1 h-full zorg-canvas text-[var(--zorg-text-primary)] flex flex-col p-4 sm:p-6 overflow-y-auto select-none">
       {/* Header */}
-      <div className="max-w-4xl mx-auto w-full mb-6">
-        <div className="flex items-center gap-2 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-1">
+      <div className="max-w-5xl mx-auto w-full mb-5">
+        <div className="flex items-center gap-2 text-[var(--zorg-accent-cyan)] text-xs font-semibold mb-1">
           <Compass className="w-4 h-4" />
           <span>{t.knowledgeMap.subtitle}</span>
         </div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-bold text-[var(--zorg-text-primary)] tracking-tight">
           {t.knowledgeMap.title}
         </h1>
-        <p className="text-sm text-slate-400 mt-1">
+        <p className="text-sm text-[var(--zorg-text-secondary)] mt-1">
           {t.knowledgeMap.desc}
         </p>
       </div>
 
       {/* Visual Graph Viewport */}
-      <div className="max-w-5xl mx-auto w-full flex-1 min-h-[560px] relative bg-slate-900/40 border border-slate-800 rounded-2xl p-4 overflow-hidden">
-        {/* SVG Dependency Lines */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none">
-          <defs>
-            <marker
-              id="arrow"
-              viewBox="0 0 10 10"
-              refX="6"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(56, 189, 248, 0.5)" />
-            </marker>
-          </defs>
-
-          {CONCEPTS.flatMap((target) =>
-            target.dependencies.map((sourceId) => {
-              const source = CONCEPTS.find((c) => c.id === sourceId);
-              if (!source) return null;
-
-              return (
-                <line
-                  key={`${source.id}->${target.id}`}
-                  x1={`${source.x}%`}
-                  y1={`${source.y}%`}
-                  x2={`${target.x}%`}
-                  y2={`${target.y}%`}
-                  stroke="rgba(56, 189, 248, 0.3)"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                  markerEnd="url(#arrow)"
-                />
-              );
-            })
-          )}
-        </svg>
-
-        {/* Nodes */}
-        {CONCEPTS.map((concept) => {
-          const Icon = concept.icon;
-          const isDone = completedChallenges.includes(concept.id);
-
-          const nodeData = (t.knowledgeMap.nodes as any)?.[concept.titleKey];
-          const nodeTitle = nodeData?.title || concept.defaultTitle;
-          const nodeCategory = nodeData?.category || concept.category;
-          const nodeDesc = nodeData?.desc || concept.defaultDesc;
-
-          return (
-            <div
-              key={concept.id}
-              style={{ left: `${concept.x}%`, top: `${concept.y}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
-            >
-              <div
-                onClick={() => setActiveSimulation(concept.simulationId)}
-                className="w-56 p-3.5 rounded-xl bg-slate-950/95 border border-slate-800 hover:border-cyan-400 cursor-pointer shadow-lg hover:shadow-cyan-500/10 hover:-translate-y-1 transition-all group"
+      <div className="max-w-5xl mx-auto w-full flex-1 overflow-x-auto rounded-2xl border border-[var(--zorg-border-subtle)] zorg-surface">
+        <div className="relative min-w-[780px] lg:min-w-0 w-full min-h-[580px] h-full p-4 overflow-hidden">
+          {/* SVG Dependency Lines */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none">
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="6"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
               >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
-                    {nodeCategory}
-                  </span>
-                  {isDone ? (
-                    <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                    </span>
-                  ) : (
-                    <span className="text-[10px] text-slate-500 group-hover:text-cyan-300 transition-colors">
-                      {t.knowledgeMap.launchLab} →
-                    </span>
-                  )}
-                </div>
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--zorg-accent-cyan)" opacity="0.6" />
+              </marker>
+            </defs>
 
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 text-cyan-400 group-hover:border-cyan-500/50">
-                    <Icon className="w-4 h-4" />
+            {CONCEPTS.flatMap((target) =>
+              target.dependencies.map((sourceId) => {
+                const source = CONCEPTS.find((c) => c.id === sourceId);
+                if (!source) return null;
+
+                return (
+                  <line
+                    key={`${source.id}->${target.id}`}
+                    x1={`${source.x}%`}
+                    y1={`${source.y}%`}
+                    x2={`${target.x}%`}
+                    y2={`${target.y}%`}
+                    stroke="var(--zorg-accent-cyan)"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                    opacity="0.4"
+                    markerEnd="url(#arrow)"
+                  />
+                );
+              })
+            )}
+          </svg>
+
+          {/* Nodes */}
+          {CONCEPTS.map((concept) => {
+            const Icon = concept.icon;
+            const isDone = completedChallenges.includes(concept.id);
+
+            const nodeData = (t.knowledgeMap.nodes as Record<string, { title?: string; category?: string; desc?: string }> | undefined)?.[concept.titleKey];
+            const nodeTitle = nodeData?.title || concept.defaultTitle;
+            const nodeCategory = nodeData?.category || concept.category;
+            const nodeDesc = nodeData?.desc || concept.defaultDesc;
+
+            return (
+              <div
+                key={concept.id}
+                style={{ left: `${concept.x}%`, top: `${concept.y}%` }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveSimulation(concept.simulationId)}
+                  className="w-52 p-3.5 rounded-xl zorg-card hover:border-cyan-500/60 cursor-pointer shadow-sm hover:-translate-y-0.5 transition-all group text-start"
+                >
+                  <div className="flex items-center justify-between mb-2 gap-2">
+                    <span className="text-[11px] font-mono text-[var(--zorg-accent-cyan)] font-semibold truncate">
+                      {nodeCategory}
+                    </span>
+                    {isDone ? (
+                      <span className="flex items-center gap-1 text-[11px] text-emerald-500 font-medium shrink-0">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-[var(--zorg-text-muted)] group-hover:text-[var(--zorg-accent-cyan)] transition-colors shrink-0">
+                        {t.knowledgeMap.launchLab}
+                      </span>
+                    )}
                   </div>
-                  <div>
-                    <h3 className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors leading-tight">
-                      {nodeTitle}
-                    </h3>
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                      {nodeDesc}
-                    </p>
+
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-center shrink-0 text-[var(--zorg-accent-cyan)] group-hover:border-cyan-500/50">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-bold text-[var(--zorg-text-primary)] group-hover:text-[var(--zorg-accent-cyan)] transition-colors leading-tight">
+                        {nodeTitle}
+                      </h3>
+                      <p className="text-[11px] text-[var(--zorg-text-secondary)] mt-1 line-clamp-2 leading-relaxed">
+                        {nodeDesc}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </button>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -85,7 +85,7 @@ export const HuntQueryEditor: React.FC<HuntQueryEditorProps> = ({ language }) =>
         {editorMode === 'ADVANCED' ? (
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-[11px] text-slate-400">
-              <span className="font-mono">{isAr ? 'استعلام OMEGA HQL الآمن:' : 'Safe Threat Hunting Query (HQL):'}</span>
+              <span className="font-mono">{isAr ? 'استعلام الصيد الآمن (ZORG HQL):' : 'Safe Threat Hunting Query (HQL):'}</span>
               <span className="text-slate-500 font-mono text-[10px]">
                 {isAr ? 'يدعم: = , != , CONTAINS , IN , BETWEEN , AND , OR' : 'Supports: =, !=, CONTAINS, IN, BETWEEN, AND, OR'}
               </span>

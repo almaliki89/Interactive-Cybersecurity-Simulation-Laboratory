@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Challenge, ChallengeObjective } from '../../types/simulation';
+import { Challenge } from '../../types/simulation';
 import {
   useSimulationStore,
   registerChallengeValidator,
@@ -11,11 +11,8 @@ import {
   Circle,
   HelpCircle,
   Trophy,
-  Award,
-  ChevronRight,
   ShieldCheck,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -74,27 +71,26 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
   };
 
   return (
-    <div className="w-80 lg:w-88 h-full border-r rtl:border-r-0 rtl:border-l border-slate-800 bg-slate-950/95 flex flex-col text-slate-300 select-none overflow-hidden z-20">
+    <div className="w-80 lg:w-88 h-full border-e border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-surface)] flex flex-col text-[var(--zorg-text-secondary)] select-none overflow-hidden z-20">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-800 bg-slate-900/40 shrink-0">
-        <div className="flex items-center justify-between mb-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-            {challenge.category}
-          </span>
+      <div className="px-4 py-3 border-b border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-elevated)] shrink-0">
+        <div className="flex items-center gap-2 text-[11px] font-mono text-[var(--zorg-text-muted)] mb-1">
+          <span>{challenge.category}</span>
+          <span aria-hidden="true">·</span>
           <span
-            className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
+            className={`font-semibold ${
               challenge.difficulty === 'Beginner'
-                ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                ? 'text-emerald-600 dark:text-emerald-400'
                 : challenge.difficulty === 'Intermediate'
-                ? 'bg-cyan-950 text-cyan-300 border border-cyan-800'
-                : 'bg-rose-950 text-rose-300 border border-rose-800'
+                ? 'text-[var(--zorg-accent-cyan)]'
+                : 'text-rose-600 dark:text-rose-400'
             }`}
           >
             {challenge.difficulty}
           </span>
         </div>
-        <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-          {isMastered && <Trophy className="w-4 h-4 text-amber-400 shrink-0" />}
+        <h2 className="text-sm font-bold text-[var(--zorg-text-primary)] flex items-center gap-1.5">
+          {isMastered && <Trophy className="w-4 h-4 text-amber-500 shrink-0" />}
           <span>{challenge.title}</span>
         </h2>
       </div>
@@ -102,43 +98,43 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
       {/* Body */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {/* Mission Statement */}
-        <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider block mb-1">
+        <div className="p-3 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)]">
+          <span className="text-[11px] font-mono font-semibold text-[var(--zorg-accent-cyan)] block mb-1">
             {t.challenges.missionObjective}
           </span>
-          <p className="text-xs text-slate-200 leading-relaxed font-medium">
+          <p className="text-xs text-[var(--zorg-text-primary)] leading-relaxed font-medium">
             {challenge.mission}
           </p>
         </div>
 
         {/* Concept Context / Explanation */}
-        <div className="text-xs text-slate-400 leading-relaxed">
+        <div className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed">
           {challenge.initialExplanation}
         </div>
 
         {/* Criteria / Objectives Checklist */}
         <div className="space-y-2">
-          <span className="text-xs font-semibold text-slate-300 block">
+          <span className="text-xs font-semibold text-[var(--zorg-text-primary)] block">
             {t.challenges.requirements}
           </span>
           <div className="space-y-1.5">
-            {challenge.objectives.map((obj, i) => (
+            {challenge.objectives.map((obj) => (
               <div
                 key={obj.id}
                 className={`p-2.5 rounded-lg border text-xs flex items-start gap-2.5 transition-colors ${
                   obj.isCompleted || isMastered
-                    ? 'bg-emerald-950/20 border-emerald-800/80 text-emerald-200'
-                    : 'bg-slate-900/40 border-slate-800 text-slate-300'
+                    ? 'bg-emerald-500/10 border-emerald-500/35 text-[var(--zorg-text-primary)]'
+                    : 'bg-[var(--zorg-bg-elevated)] border-[var(--zorg-border-subtle)] text-[var(--zorg-text-secondary)]'
                 }`}
               >
                 {obj.isCompleted || isMastered ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 ) : (
-                  <Circle className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <Circle className="w-4 h-4 text-[var(--zorg-text-muted)] shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <span className="font-semibold block text-white">{obj.title}</span>
-                  <span className="text-[11px] text-slate-400 leading-normal block mt-0.5">
+                  <span className="font-semibold block text-[var(--zorg-text-primary)]">{obj.title}</span>
+                  <span className="text-[11px] text-[var(--zorg-text-muted)] leading-normal block mt-0.5">
                     {obj.description}
                   </span>
                 </div>
@@ -153,14 +149,14 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
             data-testid="challenge-result-banner"
             className={`p-3 rounded-lg border text-xs flex items-start gap-2 ${
               validationResult.success
-                ? 'bg-emerald-950/40 border-emerald-700 text-emerald-200'
-                : 'bg-rose-950/40 border-rose-800 text-rose-300'
+                ? 'bg-emerald-500/12 border-emerald-500/40 text-emerald-700 dark:text-emerald-200'
+                : 'bg-rose-500/12 border-rose-500/40 text-rose-700 dark:text-rose-200'
             }`}
           >
             {validationResult.success ? (
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
             )}
             <div>
               <span className="font-bold block">
@@ -173,14 +169,15 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
 
         {/* Hints accordion */}
         {challenge.hints && challenge.hints.length > 0 && (
-          <div className="pt-2 border-t border-slate-800/80">
+          <div className="pt-2 border-t border-[var(--zorg-border-subtle)]">
             <button
+              type="button"
               onClick={() =>
                 setShowHintIndex((prev) => (prev >= challenge.hints.length - 1 ? -1 : prev + 1))
               }
-              className="text-xs text-slate-400 hover:text-cyan-400 flex items-center gap-1.5 font-medium transition-colors"
+              className="text-xs text-[var(--zorg-text-muted)] hover:text-[var(--zorg-accent-cyan)] flex items-center gap-1.5 font-medium transition-colors cursor-pointer"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
+              <HelpCircle className="w-3.5 h-3.5 text-[var(--zorg-accent-cyan)]" />
               <span>
                 {showHintIndex >= 0
                   ? `${t.challenges.hint} ${showHintIndex + 1}/${challenge.hints.length}`
@@ -189,7 +186,7 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
             </button>
 
             {showHintIndex >= 0 && (
-              <div className="mt-2 p-2.5 rounded bg-slate-900 border border-slate-800 text-xs text-amber-200/90 leading-relaxed font-mono">
+              <div className="mt-2 p-2.5 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-xs text-amber-700 dark:text-amber-300 leading-relaxed font-mono">
                 {challenge.hints[showHintIndex]}
               </div>
             )}
@@ -198,14 +195,15 @@ export const ChallengePanel: React.FC<ChallengePanelProps> = ({
       </div>
 
       {/* Footer / Validate Action */}
-      <div className="p-3 border-t border-slate-800 bg-slate-900/40 shrink-0">
+      <div className="p-3 border-t border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-elevated)] shrink-0">
         <button
+          type="button"
           onClick={handleRunValidation}
           data-testid="challenge-validate-btn"
-          className={`w-full py-2.5 px-3 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-sm ${
+          className={`w-full py-2.5 px-3 rounded-lg font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-xs cursor-pointer ${
             isMastered
               ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
-              : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+              : 'bg-cyan-600 hover:bg-cyan-500 text-white'
           }`}
         >
           {isMastered ? (

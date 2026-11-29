@@ -291,39 +291,39 @@ export const LessonView: React.FC = () => {
   ];
 
   return (
-    <div className="flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-950 text-slate-100 select-none font-sans">
+    <div className="flex-1 flex flex-col lg:flex-row overflow-hidden zorg-canvas select-none font-sans transition-colors duration-200">
       {/* Mobile Drawer Overlay */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/70 z-40 lg:hidden backdrop-blur-xs"
+          className="fixed inset-0 bg-slate-950/75 z-40 lg:hidden backdrop-blur-xs"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar: All 10 Milestones & Progression Map */}
       <aside
-        className={`fixed lg:static top-12 bottom-0 left-0 rtl:left-auto rtl:right-0 z-50 w-80 lg:w-84 bg-slate-900/95 border-r rtl:border-r-0 rtl:border-l border-slate-800 flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:static top-12 bottom-0 start-0 z-50 w-80 lg:w-84 bg-[var(--zorg-bg-surface)] border-e border-[var(--zorg-border-subtle)] flex flex-col transition-transform duration-200 ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0 rtl:translate-x-full rtl:lg:translate-x-0'
         }`}
       >
         {/* Sidebar Header */}
-        <div className="p-4 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between">
+        <div className="p-4 border-b border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-cyan-950 border border-cyan-800/80 text-cyan-400 flex items-center justify-center font-bold">
+            <div className="w-8 h-8 rounded-lg bg-cyan-500/12 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">
               <Compass className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-xs font-bold text-white tracking-wide">
+              <h2 className="text-xs font-bold text-[var(--zorg-text-primary)] tracking-wide">
                 {isAr ? 'مسار التعلم التدرجي الشامل' : 'Progressive Learning Path'}
               </h2>
-              <span className="text-[10px] text-cyan-400 font-mono">
+              <span className="text-[11px] text-cyan-600 dark:text-cyan-400 font-mono">
                 {isAr ? '11 مستوًى من الصفر إلى الاحتراف' : '11 Levels (Level 0 to Level 10)'}
               </span>
             </div>
           </div>
           <button
             onClick={() => setIsSidebarOpen(false)}
-            className="lg:hidden p-1 text-slate-400 hover:text-white"
+            className="lg:hidden p-1 text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]"
             aria-label="Close menu"
           >
             <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
@@ -331,16 +331,16 @@ export const LessonView: React.FC = () => {
         </div>
 
         {/* Overall Curriculum Progress Bar */}
-        <div className="px-4 py-3 bg-slate-950/40 border-b border-slate-800/60">
+        <div className="px-4 py-3 bg-[var(--zorg-bg-canvas)] border-b border-[var(--zorg-border-subtle)]">
           <div className="flex items-center justify-between text-[11px] mb-1.5 font-mono">
-            <span className="text-slate-400">
+            <span className="text-[var(--zorg-text-muted)]">
               {isAr ? 'نسبة التقدم الكلي' : 'Total Progress'}
             </span>
-            <span className="font-bold text-cyan-400">
+            <span className="font-bold text-cyan-600 dark:text-cyan-400 tabular-nums">
               {progressPercent}% ({completedCount}/{totalLessonsCount})
             </span>
           </div>
-          <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-[var(--zorg-bg-elevated)] overflow-hidden border border-[var(--zorg-border-subtle)]">
             <div
               className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300 rounded-full"
               style={{ width: `${progressPercent}%` }}
@@ -359,12 +359,12 @@ export const LessonView: React.FC = () => {
             return (
               <div
                 key={level.id}
-                className={`rounded-xl border transition-all ${
+                className={`rounded-xl border transition-colors ${
                   isLevelActive
-                    ? 'bg-cyan-500/10 border-cyan-500/40 shadow-md shadow-cyan-950/40'
+                    ? 'bg-cyan-500/8 border-cyan-500/40'
                     : isLevelDone
-                    ? 'bg-slate-950/40 border-emerald-900/40 hover:border-emerald-700/60'
-                    : 'bg-slate-950/20 border-slate-800/60 hover:border-slate-700'
+                    ? 'bg-emerald-500/6 border-emerald-500/30 hover:border-emerald-500/50'
+                    : 'bg-[var(--zorg-bg-canvas)] border-[var(--zorg-border-subtle)] hover:border-[var(--zorg-border-strong)]'
                 }`}
               >
                 {/* Level Main Header */}
@@ -372,10 +372,10 @@ export const LessonView: React.FC = () => {
                   <div
                     className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                       isLevelActive
-                        ? 'bg-cyan-500 text-slate-950 shadow-sm font-bold'
+                        ? 'bg-cyan-600 text-white font-bold'
                         : isLevelDone
-                        ? 'bg-emerald-950 border border-emerald-800 text-emerald-400'
-                        : 'bg-slate-900 border border-slate-800 text-slate-500'
+                        ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-muted)]'
                     }`}
                   >
                     {isLevelDone ? (
@@ -388,19 +388,19 @@ export const LessonView: React.FC = () => {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
                       <span
-                        className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                          isLevelActive ? 'text-cyan-400' : 'text-slate-500'
+                        className={`text-[10px] font-mono font-bold ${
+                          isLevelActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-[var(--zorg-text-muted)]'
                         }`}
                       >
                         {isAr ? `المستوى ${level.levelNumber}` : `Level ${level.levelNumber}`}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-[var(--zorg-text-muted)] tabular-nums">
                         ~{level.estimatedMinutes}m
                       </span>
                     </div>
                     <h3
                       className={`text-xs font-bold leading-snug line-clamp-2 ${
-                        isLevelActive ? 'text-white' : 'text-slate-300'
+                        isLevelActive ? 'text-[var(--zorg-text-primary)]' : 'text-[var(--zorg-text-secondary)]'
                       }`}
                     >
                       {isAr ? level.titleAr : level.titleEn}
@@ -409,7 +409,7 @@ export const LessonView: React.FC = () => {
                 </div>
 
                 {/* Sub-Lessons List under this Level */}
-                <div className="px-3 pb-2.5 pt-0 space-y-1 border-t border-slate-800/50 mt-1">
+                <div className="px-3 pb-2.5 pt-1 space-y-1 border-t border-[var(--zorg-border-subtle)] mt-1">
                   {levelLessonIds.map((lid) => {
                     const lessonObj = CURRICULUM_LESSONS[lid];
                     if (!lessonObj) return null;
@@ -420,18 +420,18 @@ export const LessonView: React.FC = () => {
                       <button
                         key={lid}
                         onClick={() => handleChangeLesson(lid)}
-                        className={`w-full text-left rtl:text-right px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors ${
+                        className={`w-full text-start px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between transition-colors cursor-pointer ${
                           isLessonSelected
-                            ? 'bg-cyan-500/20 text-cyan-200 font-bold border border-cyan-500/30'
+                            ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-200 font-bold border border-cyan-500/30'
                             : isLessonFinished
-                            ? 'text-emerald-400/90 hover:bg-slate-800/50'
-                            : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
+                            ? 'text-emerald-600 dark:text-emerald-400 hover:bg-[var(--zorg-bg-elevated)]'
+                            : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-bg-elevated)]'
                         }`}
                       >
                         <span className="line-clamp-1 flex-1">
                           {isAr ? lessonObj.titleAr : lessonObj.titleEn}
                         </span>
-                        {isLessonFinished && <Check className="w-3 h-3 text-emerald-400 shrink-0 ml-1 rtl:mr-1" />}
+                        {isLessonFinished && <Check className="w-3 h-3 text-emerald-500 shrink-0 ms-1" />}
                       </button>
                     );
                   })}
@@ -443,39 +443,43 @@ export const LessonView: React.FC = () => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col overflow-y-auto">
+      <main className="flex-1 flex flex-col overflow-y-auto zorg-canvas">
         {/* Top Sticky Header */}
-        <div className="p-4 sm:p-5 bg-slate-900/60 border-b border-slate-800 backdrop-blur-md sticky top-0 z-20">
+        <div className="p-4 sm:p-5 bg-[var(--zorg-bg-surface)] border-b border-[var(--zorg-border-subtle)] sticky top-0 z-20">
           <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsSidebarOpen(true)}
-                className="lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+                className="lg:hidden p-2 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)]"
                 aria-label="Open milestones drawer"
               >
                 <Layers className="w-4 h-4" />
               </button>
-              <div className="w-10 h-10 rounded-2xl bg-cyan-950/80 border border-cyan-800 text-cyan-400 flex items-center justify-center shrink-0 shadow-inner">
+              <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
                 <MilestoneIcon className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <div className="flex items-center gap-2 mb-0.5 text-[11px] font-mono">
+                  <span className="font-semibold text-cyan-600 dark:text-cyan-400">
                     {isAr
                       ? `المستوى ${currentMilestone.id} من 10`
                       : `Level ${currentMilestone.id} of 10`}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-[var(--zorg-text-muted)]" aria-hidden="true">·</span>
+                  <span className="text-[var(--zorg-text-muted)] tabular-nums">
                     ~{currentLesson.estimatedMinutes} {isAr ? 'دقيقة' : 'mins'}
                   </span>
                   {isLessonAlreadyCompleted && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-800">
-                      <Check className="w-3 h-3" />
-                      <span>{isAr ? 'مكتمل سابقاً' : 'Completed'}</span>
-                    </span>
+                    <>
+                      <span className="text-[var(--zorg-text-muted)]" aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                        <Check className="w-3 h-3" />
+                        <span>{isAr ? 'مكتمل سابقاً' : 'Completed'}</span>
+                      </span>
+                    </>
                   )}
                 </div>
-                <h1 className="text-base sm:text-xl font-extrabold text-white leading-tight">
+                <h1 className="text-base sm:text-xl font-extrabold text-[var(--zorg-text-primary)] leading-tight">
                   {isAr ? currentLesson.titleAr : currentLesson.titleEn}
                 </h1>
               </div>
@@ -486,7 +490,7 @@ export const LessonView: React.FC = () => {
               <button
                 onClick={handleLaunchSimulation}
                 data-testid="lesson-launch-sim-btn"
-                className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-cyan-900/30 transition-transform active:scale-95"
+                className="px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>
@@ -494,14 +498,14 @@ export const LessonView: React.FC = () => {
                     ? 'فتح المحاكي التفاعلي للدرس'
                     : 'Open Live Interactive Lab'}
                 </span>
-                <ExternalLink className="w-3 h-3 opacity-70" />
+                <ExternalLink className="w-3 h-3 opacity-80" />
               </button>
             </div>
           </div>
 
           {/* 7-Stage Horizontal Navigation Tabs */}
           <div className="max-w-4xl mx-auto mt-4 overflow-x-auto pb-1 custom-scrollbar">
-            <div className="flex items-center gap-1.5 min-w-max border-b border-slate-800/80 pb-1">
+            <div className="flex items-center gap-1.5 min-w-max border-b border-[var(--zorg-border-subtle)] pb-1">
               {stagesList.map((stage) => {
                 const isActive = activeStage === stage.id;
                 const isUnlocked = isLessonAlreadyCompleted || (stage.id <= furthestUnlockedStage && (stage.id === 0 || isPredecessorCompleted));
@@ -515,19 +519,19 @@ export const LessonView: React.FC = () => {
                         setActiveStage(stage.id);
                       }
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap flex items-center gap-1.5 ${
                       isActive
-                        ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-xs'
+                        ? 'bg-cyan-600 text-white'
                         : isUnlocked
-                        ? 'text-slate-400 hover:text-white hover:bg-slate-800/40 cursor-pointer'
-                        : 'text-slate-600 border border-transparent opacity-50 cursor-not-allowed'
+                        ? 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-bg-elevated)] cursor-pointer'
+                        : 'text-[var(--zorg-text-muted)] border border-transparent opacity-45 cursor-not-allowed'
                     }`}
                     title={!isUnlocked ? (isAr ? 'هذه المرحلة مقفلة حالياً حتى إكمال المراحل السابقة' : 'Stage locked until previous stages completed') : undefined}
                   >
                     <span>{isAr ? stage.labelAr : stage.labelEn}</span>
-                    {!isUnlocked && <Lock className="w-2.5 h-2.5 text-slate-500 shrink-0" />}
+                    {!isUnlocked && <Lock className="w-2.5 h-2.5 text-[var(--zorg-text-muted)] shrink-0" />}
                     {isUnlocked && stage.isMet && stage.id >= 3 && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+                      <Check className={`w-3 h-3 ${isActive ? 'text-white' : 'text-emerald-500'} shrink-0`} />
                     )}
                   </button>
                 );

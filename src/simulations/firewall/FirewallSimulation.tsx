@@ -84,9 +84,24 @@ export const FirewallSimulation: React.FC = () => {
     globalSimulationRuntime.rules.setRules(rules);
   }, [rules]);
 
-  // Sync rule hits from Runtime
+  // Sync rule hits from Runtime without triggering redundant re-renders on every clock tick
   useEffect(() => {
-    setRules(globalSimulationRuntime.rules.getRules());
+    const latest = globalSimulationRuntime.rules.getRules();
+    setRules((prev) => {
+      if (
+        prev.length === latest.length &&
+        prev.every(
+          (r, i) =>
+            r.id === latest[i].id &&
+            r.hitCount === latest[i].hitCount &&
+            r.enabled === latest[i].enabled &&
+            r.order === latest[i].order
+        )
+      ) {
+        return prev;
+      }
+      return latest;
+    });
   }, [packets, virtualTime]);
 
   // Nodes definition

@@ -52,44 +52,44 @@ export const ForensicsWorldMap: React.FC<{ onSelectLab: (labId: string) => void 
   const isAr = language === 'ar';
 
   return (
-    <div className="flex-1 p-6 bg-slate-950 text-slate-100 flex flex-col gap-6 overflow-y-auto select-none">
-      <div className="flex flex-col gap-1 border-b border-slate-800 pb-4">
-        <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-          <FileSearch className="w-4 h-4" />
-          <span>{isAr ? 'عالم التحقيق الجنائي والاستجابة للحوادث — OMEGA V12' : 'Incident Response & Digital Forensics World — OMEGA V12'}</span>
+    <div className="flex-1 p-5 sm:p-6 zorg-canvas flex flex-col gap-5 overflow-y-auto select-none">
+      <div className="flex flex-col gap-1 border-b border-[var(--zorg-border-subtle)] pb-4">
+        <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 text-xs font-semibold">
+          <FileSearch className="w-4 h-4 shrink-0" />
+          <span>{isAr ? 'مختبر التحقيق الجنائي والاستجابة للحوادث' : 'Incident Response & Digital Forensics Lab'}</span>
         </div>
-        <h1 className="text-2xl font-black text-white">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--zorg-text-primary)]">
           {isAr ? 'خريطة التحقيق الجنائي الرقمي وسلسلة التعلم الجوهري' : 'Digital Forensics World Map & Primary Learning Chain'}
         </h1>
-        <p className="text-xs text-slate-400 max-w-3xl">
+        <p className="text-xs text-[var(--zorg-text-secondary)] max-w-3xl leading-relaxed">
           {isAr
             ? 'مسار متكامل يبدأ من استقبال حادثة SOC، مروراً بحفظ الأدلة والتطايرية، التحقيق بالذاكرة والقرص والسجلات، بناء الخط الزمني، تحديد السبب الجذر، وحتى التعافي وتطبيق الدروس المستفادة.'
             : 'A comprehensive, evidence-grounded investigation pipeline from SOC incident triage to volatile RAM preservation, disk/log forensics, timeline reconstruction, root cause analysis, containment, and recovery.'}
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5">
         {FORENSICS_LABS.map((lab) => {
           const Icon = lab.icon;
           return (
             <div
               key={lab.id}
               onClick={() => onSelectLab(lab.id)}
-              className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/60 hover:bg-slate-800/80 cursor-pointer transition-all duration-200 flex flex-col justify-between group shadow-lg"
+              className="p-4 rounded-xl zorg-card hover:border-cyan-500/50 cursor-pointer transition-colors flex flex-col justify-between group"
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="p-2.5 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-400 group-hover:text-cyan-300 group-hover:border-cyan-400 transition-colors">
-                  <Icon className="w-5 h-5" />
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 transition-colors">
+                  <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 font-mono">
+                <span className="text-[11px] text-[var(--zorg-text-muted)] font-mono truncate">
                   {lab.cluster}
                 </span>
               </div>
               <div>
-                <h3 className="text-sm font-bold text-slate-200 group-hover:text-white transition-colors mb-1">
+                <h3 className="text-sm font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors mb-1">
                   {isAr ? lab.titleAr : lab.titleEn}
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[var(--zorg-text-secondary)] leading-relaxed">
                   {isAr ? `تطوير مهارات ${lab.titleAr}` : `Explore ${lab.titleEn} mechanics and evidence`}
                 </p>
               </div>

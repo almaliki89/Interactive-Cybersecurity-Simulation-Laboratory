@@ -15,7 +15,6 @@ import type { LessonProgressState } from '../types/curriculum';
 import { CURRICULUM_LEVELS, CURRICULUM_LESSONS } from '../data/curriculumData';
 
 export type SimulationId =
-  | 'digital_twin'
   | 'landing'
   | 'lesson'
   | 'tcp'
@@ -33,6 +32,7 @@ export type SimulationId =
   | 'range'
   | 'glossary'
   | 'paths'
+  | 'reports'
   | 'cia_triad'
   | 'system_internals'
   | 'subnet_routing'
@@ -181,6 +181,27 @@ interface SimulationStoreState {
   unregisterChallengeValidator: (challengeId: string) => void;
   logTelemetry: (simulationId: string, action: string, details?: any) => void;
   reloadFromStorage: () => void;
+  exportProgressSnapshot: () => string;
+  importProgressSnapshot: (rawJson: string) => ImportProgressResult;
+}
+
+export interface ImportProgressResult {
+  ok: boolean;
+  reason?: 'invalid_json' | 'invalid_schema';
+  restoredLessons: number;
+  restoredChallenges: number;
+}
+
+export interface ZorgProgressBackupSnapshot {
+  version: 1;
+  exportedAt: string;
+  language: Language;
+  theme: PlatformTheme;
+  activeLessonId: string;
+  completedLessons: string[];
+  lessonProgress: Record<string, LessonProgressState>;
+  completedChallenges: string[];
+  onboardingProgress: OnboardingRequirements;
 }
 
 export interface ChallengeVerificationResult {
@@ -1182,6 +1203,131 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => {
       onboardingProgress: storedOnboardingProgress,
       onboardingStep: restoredStep,
     });
+  },
+
+  exportProgressSnapshot: () => {
+    const state = get();
+    const snapshot: ZorgProgressBackupSnapshot = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      language: state.language,
+      theme: state.theme,
+      activeLessonId: state.activeLessonId,
+      completedLessons: state.completedLessons,
+      lessonProgress: state.lessonProgress,
+      completedChallenges: state.completedChallenges,
+      onboardingProgress: state.onboardingProgress,
+    };
+    return JSON.stringify(snapshot, null, 2);
+  },
+
+  importProgressSnapshot: (rawJson) => {
+    if (typeof rawJson !== 'string' || !rawJson.trim()) {
+      return { ok: false, reason: 'invalid_json', restoredLessons: 0, restoredChallenges: 0 };
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch {
+      return { ok: false, reason: 'invalid_json', restoredLessons: 0, restoredChallenges: 0 };
+    }
+
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { ok: false, reason: 'invalid_schema', restoredLessons: 0, restoredChallenges: 0 };
+    }
+
+    const record = parsed as Record<string, unknown>;
+    const hasKnownKey =
+      record.version === 1 ||
+      'completedLessons' in record ||
+      'lessonProgress' in record ||
+      'completedChallenges' in record ||
+      'onboardingProgress' in record ||
+      'activeLessonId' in record;
+
+    if (!hasKnownKey) {
+      return { ok: false, reason: 'invalid_schema', restoredLessons: 0, restoredChallenges: 0 };
+    }
+
+    const current = get();
+    const nextLang =
+      typeof record.language === 'string' ? safeParseLanguage(record.language) : current.language;
+    const nextTheme =
+      typeof record.theme === 'string' ? safeParseTheme(record.theme) : current.theme;
+
+    const nextOnboarding = safeParseOnboardingProgress(
+      record.onboardingProgress && typeof record.onboardingProgress === 'object'
+        ? JSON.stringify(record.onboardingProgress)
+        : null
+    );
+
+    const rawCompletedChallenges = safeParseCompletedChallenges(
+      record.completedChallenges !== undefined ? JSON.stringify(record.completedChallenges) : null,
+      VALID_CHALLENGE_IDS
+    );
+    const verifiedCompletedChallenges = rawCompletedChallenges.filter((cId) => {
+      if (cId === 'orientation-guided-challenge') {
+        return nextOnboarding.firewallInspected === true && nextOnboarding.policyAltered === true;
+      }
+      return true;
+    });
+
+    const rawCompletedLessons = safeParseCompletedLessons(
+      record.completedLessons !== undefined ? JSON.stringify(record.completedLessons) : null,
+      VALID_CURRICULUM_LESSON_IDS
+    );
+    const sanitizedLessons = sanitizeCompletedLessonsSequence(rawCompletedLessons);
+    const parsedProgress = safeParseLessonProgress(
+      record.lessonProgress !== undefined ? JSON.stringify(record.lessonProgress) : null,
+      sanitizedLessons
+    );
+    const verifiedCompletedLessons = sanitizeCompletedLessonsSequence(
+      sanitizedLessons.filter((lId) => {
+        const prog = parsedProgress[lId];
+        return prog && prog.isQuizPassed === true && prog.isTaskPassed === true;
+      })
+    );
+
+    const nextActiveLesson = safeParseActiveLessonId(
+      typeof record.activeLessonId === 'string' ? record.activeLessonId : null
+    );
+
+    let restoredStep = 1;
+    if (nextOnboarding.firewallInspected) restoredStep = 2;
+    if (nextOnboarding.firewallInspected && nextOnboarding.policyAltered) restoredStep = 3;
+
+    setStoredItem('omega_language', nextLang);
+    setStoredItem('omega_theme', nextTheme);
+    setStoredItem('omega_onboarding_progress', JSON.stringify(nextOnboarding));
+    setStoredItem('omega_completed_challenges', JSON.stringify(verifiedCompletedChallenges));
+    setStoredItem('omega_completed_lessons', JSON.stringify(verifiedCompletedLessons));
+    setStoredItem('omega_lesson_progress', JSON.stringify(parsedProgress));
+    setStoredItem('omega_active_lesson_id', nextActiveLesson);
+
+    if (typeof document !== 'undefined') {
+      document.documentElement.dir = nextLang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = nextLang;
+      document.documentElement.classList.remove('light', 'dark', 'modern');
+      document.documentElement.classList.add(nextTheme);
+    }
+
+    set({
+      language: nextLang,
+      theme: nextTheme,
+      completedChallenges: verifiedCompletedChallenges,
+      completedLessons: verifiedCompletedLessons,
+      activeLessonId: nextActiveLesson,
+      lessonProgress: parsedProgress,
+      onboardingProgress: nextOnboarding,
+      onboardingStep: restoredStep,
+    });
+
+    return {
+      ok: true,
+      restoredLessons: verifiedCompletedLessons.length,
+      restoredChallenges: verifiedCompletedChallenges.length,
+    };
   },
 };
 });

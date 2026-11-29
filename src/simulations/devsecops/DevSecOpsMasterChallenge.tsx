@@ -419,7 +419,7 @@ export const DevSecOpsMasterChallenge: React.FC = () => {
                 <h3 className="text-lg font-black text-white">
                   {evaluation.isPassed
                     ? isAr
-                      ? 'تهانينا! لقد حققت السيطرة الكاملة وحصلت على اعتماد OMEGA لخطوط التجميع وسلاسل التوريد!'
+                      ? 'تهانينا! لقد حققت السيطرة الكاملة وحصلت على اعتماد ZORG لخطوط التجميع وسلاسل التوريد!'
                       : 'Congratulations! You achieved Total Mastery over DevSecOps & Supply Chain Defense!'
                     : isAr
                     ? 'التحدي غير مكتمل! خط البناء لا يزال محظوراً أو تفتقد لمتطلبات النزاهة.'

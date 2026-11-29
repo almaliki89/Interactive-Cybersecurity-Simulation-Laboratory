@@ -282,36 +282,40 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-900 text-slate-200 font-sans select-none" data-testid="file-explorer">
+    <div dir="ltr" className="flex flex-col h-full bg-[var(--zorg-bg-surface)] text-[var(--zorg-text-primary)] font-sans select-none text-left tabular-nums" data-testid="file-explorer">
       {/* Top Toolbar */}
-      <div className="flex items-center justify-between px-3 py-2 bg-slate-800/90 border-b border-slate-700/80 gap-2">
-        <div className="flex items-center gap-1">
+      <div className="flex items-center justify-between px-3 py-2 bg-[var(--zorg-bg-elevated)] border-b border-[var(--zorg-border-subtle)] gap-2">
+        <div className="flex items-center gap-1 shrink-0">
           <button
+            type="button"
             onClick={goBack}
             disabled={historyIndex <= 0}
-            className="p-1.5 rounded hover:bg-slate-700 disabled:opacity-30 disabled:hover:bg-transparent text-slate-300"
+            className="p-1.5 rounded hover:bg-[var(--zorg-bg-surface)] disabled:opacity-30 disabled:hover:bg-transparent text-[var(--zorg-text-secondary)]"
             title="Back"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={goForward}
             disabled={historyIndex >= history.length - 1}
-            className="p-1.5 rounded hover:bg-slate-700 disabled:opacity-30 disabled:hover:bg-transparent text-slate-300"
+            className="p-1.5 rounded hover:bg-[var(--zorg-bg-surface)] disabled:opacity-30 disabled:hover:bg-transparent text-[var(--zorg-text-secondary)]"
             title="Forward"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={goUp}
-            className="p-1.5 rounded hover:bg-slate-700 text-slate-300"
+            className="p-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-[var(--zorg-text-secondary)]"
             title="Up to Parent Directory"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={() => setRefreshTrigger((p) => p + 1)}
-            className="p-1.5 rounded hover:bg-slate-700 text-slate-300"
+            className="p-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-[var(--zorg-text-secondary)]"
             title="Refresh"
           >
             <RefreshCw className="w-4 h-4" />
@@ -319,8 +323,8 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
         </div>
 
         {/* Address Breadcrumb Bar */}
-        <div className="flex-1 flex items-center bg-slate-950/80 border border-slate-700 rounded px-2.5 py-1 text-xs">
-          <HardDrive className="w-3.5 h-3.5 text-cyan-400 mr-1.5" />
+        <div className="flex-1 flex items-center bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] rounded px-2.5 py-1 text-xs min-w-0">
+          <HardDrive className="w-3.5 h-3.5 text-[var(--zorg-accent-cyan)] mr-1.5 shrink-0" />
           <input
             type="text"
             data-testid="file-explorer-path"
@@ -331,49 +335,52 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
                 navigateTo(pathInput);
               }
             }}
-            className="w-full bg-transparent outline-none text-slate-200 font-mono text-xs"
+            className="w-full bg-transparent outline-none text-[var(--zorg-text-primary)] font-mono text-xs"
           />
         </div>
 
         {/* Search Bar */}
-        <div className="flex items-center bg-slate-950/80 border border-slate-700 rounded px-2.5 py-1 text-xs w-48">
-          <Search className="w-3.5 h-3.5 text-slate-400 mr-1.5" />
+        <div className="flex items-center bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] rounded px-2.5 py-1 text-xs w-44 shrink-0">
+          <Search className="w-3.5 h-3.5 text-[var(--zorg-text-muted)] mr-1.5 shrink-0" />
           <input
             type="text"
             placeholder="Search folder..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-transparent outline-none text-slate-200 text-xs"
+            className="w-full bg-transparent outline-none text-[var(--zorg-text-primary)] placeholder:text-[var(--zorg-text-muted)] text-xs"
           />
         </div>
       </div>
 
       {/* Action Ribbons */}
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-800/50 border-b border-slate-800 text-xs">
+      <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--zorg-bg-elevated)]/60 border-b border-[var(--zorg-border-subtle)] text-xs">
         <button
+          type="button"
           data-testid="btn-new-file"
           onClick={() => setIsCreatingFile(true)}
           disabled={isNetworkShare || isRecycleBinView}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-700/60 hover:bg-slate-700 text-slate-200 disabled:opacity-40"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--zorg-bg-surface)] hover:bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-primary)] disabled:opacity-40"
         >
-          <Plus className="w-3.5 h-3.5 text-emerald-400" />
+          <Plus className="w-3.5 h-3.5 text-[var(--zorg-accent-emerald)]" />
           New Text Document
         </button>
         <button
+          type="button"
           onClick={() => setIsCreatingFolder(true)}
           disabled={isNetworkShare || isRecycleBinView}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-700/60 hover:bg-slate-700 text-slate-200 disabled:opacity-40"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--zorg-bg-surface)] hover:bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-primary)] disabled:opacity-40"
         >
-          <Plus className="w-3.5 h-3.5 text-amber-400" />
+          <Plus className="w-3.5 h-3.5 text-[var(--zorg-accent-amber)]" />
           New Folder
         </button>
         {selectedFile && !isRecycleBinView && (
           <button
+            type="button"
             data-testid="btn-delete-file"
             onClick={handleDeleteSelected}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/40 text-rose-200 ml-auto"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[var(--zorg-bg-surface)] hover:bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-accent-rose)] text-[var(--zorg-accent-rose)] ml-auto"
           >
-            <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+            <Trash2 className="w-3.5 h-3.5" />
             Delete
           </button>
         )}
@@ -381,25 +388,27 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
 
       {/* Modals for Create File / Folder */}
       {isCreatingFile && (
-        <div className="flex items-center gap-2 px-3 py-2 bg-emerald-950/30 border-b border-emerald-800/40 text-xs">
-          <span className="text-emerald-300">File Name:</span>
+        <div className="flex items-center gap-2 px-3 py-2 bg-[var(--zorg-bg-elevated)] border-b border-[var(--zorg-accent-emerald)] text-xs">
+          <span className="text-[var(--zorg-accent-emerald)] font-semibold">File Name:</span>
           <input
             type="text"
             placeholder="NewDocument.txt"
             value={newFileName}
             onChange={(e) => setNewFileName(e.target.value)}
-            className="bg-slate-950 border border-emerald-600/50 rounded px-2 py-0.5 text-emerald-100 outline-none"
+            className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-accent-emerald)] rounded px-2 py-0.5 text-[var(--zorg-text-primary)] outline-none"
             autoFocus
           />
           <button
+            type="button"
             onClick={handleCreateFile}
-            className="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-medium"
+            className="px-2 py-0.5 bg-[var(--zorg-accent-emerald)] text-white rounded font-medium"
           >
             Create
           </button>
           <button
+            type="button"
             onClick={() => setIsCreatingFile(false)}
-            className="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded"
+            className="px-2 py-0.5 bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-secondary)] rounded"
           >
             Cancel
           </button>
@@ -407,25 +416,27 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
       )}
 
       {isCreatingFolder && (
-        <div className="flex items-center gap-2 px-3 py-2 bg-amber-950/30 border-b border-amber-800/40 text-xs">
-          <span className="text-amber-300">Folder Name:</span>
+        <div className="flex items-center gap-2 px-3 py-2 bg-[var(--zorg-bg-elevated)] border-b border-[var(--zorg-accent-amber)] text-xs">
+          <span className="text-[var(--zorg-accent-amber)] font-semibold">Folder Name:</span>
           <input
             type="text"
             placeholder="New Folder"
             value={newFolderName}
             onChange={(e) => setNewFolderName(e.target.value)}
-            className="bg-slate-950 border border-amber-600/50 rounded px-2 py-0.5 text-amber-100 outline-none"
+            className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-accent-amber)] rounded px-2 py-0.5 text-[var(--zorg-text-primary)] outline-none"
             autoFocus
           />
           <button
+            type="button"
             onClick={handleCreateFolder}
-            className="px-2 py-0.5 bg-amber-600 hover:bg-amber-500 text-white rounded font-medium"
+            className="px-2 py-0.5 bg-[var(--zorg-accent-amber)] text-white rounded font-medium"
           >
             Create
           </button>
           <button
+            type="button"
             onClick={() => setIsCreatingFolder(false)}
-            className="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded"
+            className="px-2 py-0.5 bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] text-[var(--zorg-text-secondary)] rounded"
           >
             Cancel
           </button>
@@ -435,102 +446,111 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
       {/* Main Split Body */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Navigation Tree */}
-        <div className="w-44 bg-slate-950/60 border-r border-slate-800 flex flex-col p-2 space-y-1 text-xs overflow-y-auto shrink-0">
-          <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase px-2 py-1">
+        <div className="w-44 bg-[var(--zorg-bg-elevated)] border-r border-[var(--zorg-border-subtle)] flex flex-col p-2 space-y-1 text-xs overflow-y-auto shrink-0">
+          <div className="text-[10px] font-semibold text-[var(--zorg-text-muted)] px-2 py-1">
             Quick Access
           </div>
           {activeSession.userName && (
             <>
               <button
+                type="button"
                 onClick={() => navigateTo(`C:\\Users\\${activeSession.userName?.toLowerCase()}\\Desktop`)}
-                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.includes('Desktop') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.includes('Desktop') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
               >
-                <Folder className="w-4 h-4 text-cyan-400" />
+                <Folder className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
                 Desktop
               </button>
               <button
+                type="button"
                 onClick={() => navigateTo(`C:\\Users\\${activeSession.userName?.toLowerCase()}\\Documents`)}
-                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.includes('Documents') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.includes('Documents') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
               >
-                <Folder className="w-4 h-4 text-cyan-400" />
+                <Folder className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
                 Documents
               </button>
               <button
+                type="button"
                 onClick={() => navigateTo(`C:\\Users\\${activeSession.userName?.toLowerCase()}\\Downloads`)}
-                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.includes('Downloads') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+                className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.includes('Downloads') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
               >
-                <Folder className="w-4 h-4 text-cyan-400" />
+                <Folder className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
                 Downloads
               </button>
             </>
           )}
 
-          <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase px-2 py-1 pt-3">
+          <div className="text-[10px] font-semibold text-[var(--zorg-text-muted)] px-2 py-1 pt-3">
             This PC
           </div>
           {desktop.fileSystem.getDrives().map((drive) => (
             <button
+              type="button"
               key={drive.letter}
               onClick={() => navigateTo(`${drive.letter}:\\`)}
-              className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.startsWith(`${drive.letter}:`) ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+              className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.startsWith(`${drive.letter}:`) ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
             >
-              <HardDrive className="w-4 h-4 text-slate-400" />
+              <HardDrive className="w-4 h-4 text-[var(--zorg-text-muted)] shrink-0" />
               {drive.label} ({drive.letter}:)
             </button>
           ))}
 
           {desktop.getMappedDrives().length > 0 && (
             <>
-              <div className="text-[10px] font-semibold tracking-wider text-amber-400 uppercase px-2 py-1 pt-3">
+              <div className="text-[10px] font-semibold text-[var(--zorg-accent-amber)] px-2 py-1 pt-3">
                 Mapped Network Drives
               </div>
               {desktop.getMappedDrives().map((drive) => (
                 <button
+                  type="button"
                   key={drive.driveLetter}
                   data-testid={`mapped-drive-${drive.driveLetter.replace(':', '')}`}
                   onClick={() => navigateTo(drive.remotePath)}
-                  className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.startsWith(drive.remotePath) ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+                  className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.startsWith(drive.remotePath) ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
                 >
-                  <Network className="w-4 h-4 text-emerald-400" />
+                  <Network className="w-4 h-4 text-[var(--zorg-accent-emerald)] shrink-0" />
                   {drive.label || drive.remotePath} ({drive.driveLetter})
                 </button>
               ))}
             </>
           )}
 
-          <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase px-2 py-1 pt-3">
+          <div className="text-[10px] font-semibold text-[var(--zorg-text-muted)] px-2 py-1 pt-3">
             Network Shares
           </div>
           <button
+            type="button"
             onClick={() => navigateTo('\\\\FILE01\\Finance')}
-            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.startsWith('\\\\FILE01\\Finance') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.startsWith('\\\\FILE01\\Finance') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
           >
-            <Network className="w-4 h-4 text-emerald-400" />
+            <Network className="w-4 h-4 text-[var(--zorg-accent-emerald)] shrink-0" />
             {"\\\\FILE01\\Finance"}
           </button>
           <button
+            type="button"
             onClick={() => navigateTo('\\\\FILE01\\HR')}
-            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.startsWith('\\\\FILE01\\HR') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.startsWith('\\\\FILE01\\HR') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
           >
-            <Network className="w-4 h-4 text-blue-400" />
+            <Network className="w-4 h-4 text-[var(--zorg-accent-cyan)] shrink-0" />
             {"\\\\FILE01\\HR"}
           </button>
           <button
+            type="button"
             onClick={() => navigateTo('\\\\FILE01\\IT')}
-            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${currentPath.startsWith('\\\\FILE01\\IT') ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${currentPath.startsWith('\\\\FILE01\\IT') ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
           >
-            <Network className="w-4 h-4 text-purple-400" />
+            <Network className="w-4 h-4 text-[var(--zorg-accent-indigo)] shrink-0" />
             {"\\\\FILE01\\IT"}
           </button>
 
-          <div className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase px-2 py-1 pt-3">
+          <div className="text-[10px] font-semibold text-[var(--zorg-text-muted)] px-2 py-1 pt-3">
             System
           </div>
           <button
+            type="button"
             onClick={() => navigateTo('Recycle Bin')}
-            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-800 text-left ${isRecycleBinView ? 'bg-cyan-950/60 text-cyan-300 font-medium' : 'text-slate-300'}`}
+            className={`flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[var(--zorg-bg-surface)] text-left ${isRecycleBinView ? 'bg-[var(--zorg-bg-surface)] text-[var(--zorg-accent-cyan)] font-medium border border-[var(--zorg-border-strong)]' : 'text-[var(--zorg-text-secondary)]'}`}
           >
-            <Trash2 className="w-4 h-4 text-rose-400" />
+            <Trash2 className="w-4 h-4 text-[var(--zorg-accent-rose)] shrink-0" />
             Recycle Bin
           </button>
         </div>
@@ -552,29 +572,29 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
                 data-testid="file-access-result"
                 data-state={shareAccessResult.state}
                 data-reason={shareAccessResult.reason}
-                className={`m-3 p-3 rounded flex items-start gap-2.5 text-xs ${
+                className={`m-3 p-3 rounded flex items-start gap-2.5 text-xs bg-[var(--zorg-bg-elevated)] border ${
                   shareAccessResult.state === 'unavailable'
-                    ? 'bg-amber-950/40 border border-amber-800/60 text-amber-200'
-                    : 'bg-rose-950/40 border border-rose-800/60 text-rose-200'
+                    ? 'border-[var(--zorg-accent-amber)] text-[var(--zorg-text-primary)]'
+                    : 'border-[var(--zorg-accent-rose)] text-[var(--zorg-text-primary)]'
                 }`}
               >
                 <AlertTriangle
                   className={`w-5 h-5 shrink-0 mt-0.5 ${
-                    shareAccessResult.state === 'unavailable' ? 'text-amber-400' : 'text-rose-400'
+                    shareAccessResult.state === 'unavailable' ? 'text-[var(--zorg-accent-amber)]' : 'text-[var(--zorg-accent-rose)]'
                   }`}
                 />
                 <div>
                   <div
                     className={`font-semibold ${
-                      shareAccessResult.state === 'unavailable' ? 'text-amber-300' : 'text-rose-300'
+                      shareAccessResult.state === 'unavailable' ? 'text-[var(--zorg-accent-amber)]' : 'text-[var(--zorg-accent-rose)]'
                     }`}
                   >
                     {shareAccessResult.state === 'unavailable'
                       ? 'Network Share Unavailable'
                       : 'Network Share Access Denied'}
                   </div>
-                  <div className="mt-0.5 text-slate-300">{shareAccessResult.details}</div>
-                  <div className="mt-1.5 text-[11px] text-slate-400">
+                  <div className="mt-0.5 text-[var(--zorg-text-primary)]">{shareAccessResult.details}</div>
+                  <div className="mt-1.5 text-[11px] text-[var(--zorg-text-secondary)]">
                     {shareAccessResult.state === 'unavailable'
                       ? `LanmanServer service is stopped on '${currentPath.slice(2).split('\\')[0] || 'FILE01'}'. Start the service via Services Console to resume share operations.`
                       : 'Kerberos authentication and NTFS authorization failed. Verify that your logged-in user possesses valid TGT/TGS tickets and the required Security Group memberships.'}
@@ -587,11 +607,11 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
           {/* Recycle Bin View */}
           {isRecycleBinView ? (
             <div className="flex-1 p-3 overflow-y-auto">
-              <div className="text-xs text-slate-400 mb-2 font-medium">
+              <div className="text-xs text-[var(--zorg-text-secondary)] mb-2 font-medium">
                 Recycle Bin ({recycleBinItems.length} items)
               </div>
               {recycleBinItems.length === 0 ? (
-                <div className="text-xs text-slate-500 italic py-6 text-center">
+                <div className="text-xs text-[var(--zorg-text-muted)] py-6 text-center">
                   Recycle Bin is empty.
                 </div>
               ) : (
@@ -599,21 +619,22 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
                   {recycleBinItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-2 rounded bg-slate-800/40 border border-slate-700/50 hover:bg-slate-800/80 text-xs"
+                      className="flex items-center justify-between p-2 rounded bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] hover:border-[var(--zorg-border-strong)] text-xs"
                     >
                       <div className="flex items-center gap-2">
-                        <File className="w-4 h-4 text-slate-400" />
+                        <File className="w-4 h-4 text-[var(--zorg-text-muted)]" />
                         <div>
-                          <div className="font-medium text-slate-200">{item.originalName}</div>
-                          <div className="text-[10px] text-slate-400 font-mono">{item.originalPath}</div>
+                          <div className="font-medium text-[var(--zorg-text-primary)]">{item.originalName}</div>
+                          <div className="text-[10px] text-[var(--zorg-text-muted)] font-mono">{item.originalPath}</div>
                         </div>
                       </div>
                       <button
+                        type="button"
                         data-testid="btn-restore-file"
                         onClick={() => handleRestoreRecycleItem(item.id)}
-                        className="flex items-center gap-1 px-2 py-1 bg-cyan-900/40 hover:bg-cyan-800/50 border border-cyan-700/50 rounded text-cyan-200 text-xs"
+                        className="flex items-center gap-1 px-2 py-1 bg-[var(--zorg-bg-surface)] hover:bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-accent-cyan)] rounded text-[var(--zorg-accent-cyan)] text-xs font-medium"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
+                        <RotateCcw className="w-3.5 h-3.5" />
                         Restore
                       </button>
                     </div>
@@ -625,14 +646,14 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
             /* Normal Directory Listing */
             <div className="flex-1 p-2 overflow-y-auto">
               {/* Header row */}
-              <div className="grid grid-cols-12 px-2 py-1 text-[11px] font-semibold text-slate-400 border-b border-slate-800">
+              <div className="grid grid-cols-12 px-2 py-1 text-[11px] font-semibold text-[var(--zorg-text-muted)] border-b border-[var(--zorg-border-subtle)]">
                 <div className="col-span-6">Name</div>
                 <div className="col-span-3">Type</div>
                 <div className="col-span-3 text-right">Size</div>
               </div>
 
               {filteredItems.length === 0 && !isShareAccessError && (
-                <div className="text-xs text-slate-500 italic py-8 text-center">
+                <div className="text-xs text-[var(--zorg-text-muted)] py-8 text-center">
                   This folder is empty.
                 </div>
               )}
@@ -646,16 +667,20 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
                       data-testid={`file-row-${item.id}`}
                       onClick={() => handleItemClick(item)}
                       onDoubleClick={() => handleItemDoubleClick(item)}
-                      className={`grid grid-cols-12 items-center px-2 py-1.5 rounded cursor-pointer text-xs transition-colors ${isSelected ? 'bg-cyan-950/70 border border-cyan-600/60 text-cyan-100' : 'hover:bg-slate-800/60 text-slate-200'}`}
+                      className={`grid grid-cols-12 items-center px-2 py-1.5 rounded cursor-pointer text-xs transition-colors ${
+                        isSelected
+                          ? 'bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-accent-cyan)] text-[var(--zorg-text-primary)]'
+                          : 'hover:bg-[var(--zorg-bg-elevated)] text-[var(--zorg-text-primary)]'
+                      }`}
                     >
                       <div className="col-span-6 flex items-center gap-2 min-w-0">
                         {getFileIcon(item)}
                         <span className="truncate font-medium">{item.name}</span>
                       </div>
-                      <div className="col-span-3 text-slate-400 text-[11px]">
+                      <div className="col-span-3 text-[var(--zorg-text-muted)] text-[11px]">
                         {item.type === 'DIRECTORY' ? 'File folder' : `${item.extension.toUpperCase()} File`}
                       </div>
-                      <div className="col-span-3 text-right text-slate-400 text-[11px] font-mono">
+                      <div className="col-span-3 text-right text-[var(--zorg-text-muted)] text-[11px] font-mono">
                         {item.type === 'DIRECTORY' ? '' : `${(item.sizeBytes / 1024).toFixed(1)} KB`}
                       </div>
                     </div>
@@ -668,34 +693,38 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
 
         {/* Right Details & Preview Pane */}
         {selectedFile && (
-          <div className="w-72 bg-slate-950/80 border-l border-slate-800 p-3 flex flex-col text-xs overflow-y-auto">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-800">
+          <div className="w-72 bg-[var(--zorg-bg-elevated)] border-l border-[var(--zorg-border-subtle)] p-3 flex flex-col text-xs overflow-y-auto shrink-0">
+            <div className="flex items-center gap-2 pb-2 border-b border-[var(--zorg-border-subtle)]">
               {getFileIcon(selectedFile)}
-              <div className="truncate font-semibold text-slate-200">{selectedFile.name}</div>
+              <div className="truncate font-semibold text-[var(--zorg-text-primary)]">{selectedFile.name}</div>
             </div>
 
-            <div className="py-2 space-y-1 text-[11px] text-slate-400 border-b border-slate-800 font-mono">
-              <div><span className="text-slate-500 font-sans">Path:</span> {selectedFile.fullPath}</div>
-              <div><span className="text-slate-500 font-sans">Owner:</span> {selectedFile.ownerName}</div>
-              <div><span className="text-slate-500 font-sans">Size:</span> {selectedFile.sizeBytes.toLocaleString()} bytes</div>
-              <div><span className="text-slate-500 font-sans">Type:</span> {selectedFile.contentType}</div>
+            <div className="py-2 space-y-1 text-[11px] text-[var(--zorg-text-secondary)] border-b border-[var(--zorg-border-subtle)] font-mono">
+              <div><span className="text-[var(--zorg-text-muted)] font-sans">Path:</span> {selectedFile.fullPath}</div>
+              <div><span className="text-[var(--zorg-text-muted)] font-sans">Owner:</span> {selectedFile.ownerName}</div>
+              <div><span className="text-[var(--zorg-text-muted)] font-sans">Size:</span> {selectedFile.sizeBytes.toLocaleString()} bytes</div>
+              <div><span className="text-[var(--zorg-text-muted)] font-sans">Type:</span> {selectedFile.contentType}</div>
             </div>
 
             {/* NTFS ACL Preview */}
-            <div className="py-2 border-b border-slate-800">
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-300 mb-1">
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="py-2 border-b border-[var(--zorg-border-subtle)]">
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-[var(--zorg-text-primary)] mb-1">
+                <Shield className="w-3.5 h-3.5 text-[var(--zorg-accent-cyan)]" />
                 NTFS Permissions
               </div>
               {(() => {
                 const acl = desktop.aclEngine.getAcl(selectedFile.aclId);
-                if (!acl) return <div className="text-[10px] text-slate-500">Default permissions</div>;
+                if (!acl) return <div className="text-[10px] text-[var(--zorg-text-muted)]">Default permissions</div>;
                 return (
                   <div className="space-y-1">
                     {acl.aces.slice(0, 4).map((ace) => (
                       <div
                         key={ace.id}
-                        className={`text-[10px] px-1.5 py-0.5 rounded border ${ace.permissionType === 'DENY' ? 'bg-rose-950/30 border-rose-800/40 text-rose-300' : 'bg-emerald-950/30 border-emerald-800/40 text-emerald-300'}`}
+                        className={`text-[10px] px-1.5 py-0.5 rounded border bg-[var(--zorg-bg-surface)] ${
+                          ace.permissionType === 'DENY'
+                            ? 'border-[var(--zorg-accent-rose)] text-[var(--zorg-accent-rose)]'
+                            : 'border-[var(--zorg-accent-emerald)] text-[var(--zorg-accent-emerald)]'
+                        }`}
                       >
                         <span className="font-semibold">{ace.principalName}:</span> {ace.permissionType} {ace.rights.join(', ')}
                       </div>
@@ -707,13 +736,13 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
 
             {/* Content Preview */}
             <div className="pt-2 flex-1 flex flex-col">
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-300 mb-1.5">
-                <Eye className="w-3.5 h-3.5 text-amber-400" />
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-[var(--zorg-text-primary)] mb-1.5">
+                <Eye className="w-3.5 h-3.5 text-[var(--zorg-accent-amber)]" />
                 Preview
               </div>
               <div
                 data-testid="file-preview-content"
-                className="flex-1 bg-slate-900 border border-slate-800 rounded p-2 text-[11px] font-mono text-slate-300 whitespace-pre-wrap overflow-y-auto max-h-48"
+                className="flex-1 bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] rounded p-2 text-[11px] font-mono text-[var(--zorg-text-primary)] whitespace-pre-wrap overflow-y-auto max-h-48"
               >
                 {selectedFile.contentPreview || '[No text preview available for binary file]'}
               </div>
@@ -723,7 +752,7 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="flex items-center justify-between px-3 py-1 bg-slate-950 border-t border-slate-800 text-[11px] text-slate-400">
+      <div className="flex items-center justify-between px-3 py-1 bg-[var(--zorg-bg-elevated)] border-t border-[var(--zorg-border-subtle)] text-[11px] text-[var(--zorg-text-muted)]">
         <div>{filteredItems.length} item(s)</div>
         <div className="font-mono">{selectedFile ? `${selectedFile.sizeBytes} bytes` : ''}</div>
       </div>

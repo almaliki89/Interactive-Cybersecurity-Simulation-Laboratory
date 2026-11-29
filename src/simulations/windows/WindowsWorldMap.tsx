@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   Lock,
   Workflow,
-  Sparkles,
   Info,
 } from 'lucide-react';
 
@@ -152,64 +151,60 @@ export const WindowsWorldMap: React.FC<WindowsWorldMapProps> = ({ onSelectLab })
   ];
 
   return (
-    <div className="max-w-7xl mx-auto p-4 sm:p-6 select-none space-y-6">
+    <div className="max-w-7xl mx-auto p-4 sm:p-6 select-none space-y-6 text-[var(--zorg-text-primary)]">
       {/* Top Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/20 p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/80 border border-indigo-600/40 text-indigo-400 text-xs font-mono font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{isAr ? 'عمارة أمن أنظمة ويندوز والهوية (OMEGA V8)' : 'Windows Security Architecture & Identity (OMEGA V8)'}</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {isAr ? 'خارطة منظومة ويندوز الأمنية التفاعلية' : 'Interactive Windows Security Map Hub'}
-            </h1>
-            <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-              {isAr
-                ? 'استكشف العلاقات الحية بين الهوية، رموز الأمان (Access Tokens)، صلاحيات NTFS، مستويات التكامل (MIC)، جدار الحماية، وسجلات التدقيق.'
-                : 'Explore the living relationships between Identity, Access Tokens, NTFS ACLs, Mandatory Integrity Control (MIC), Firewall rules, and Security Event Logs.'}
-            </p>
+      <div className="rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
+          <div className="text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+            <span>{isAr ? 'عمارة أمن أنظمة ويندوز والهوية · ZORG' : 'Windows Security Architecture & Identity · ZORG'}</span>
           </div>
-
-          <button
-            onClick={() => onSelectLab('challenge')}
-            className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg shadow-emerald-950/50 transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
-          >
-            <ShieldAlert className="w-4 h-4" />
-            <span>{isAr ? 'خوض تحدي التحصين الرئيسي' : 'Launch Master Hardening Challenge'}</span>
-            <Arrow className="w-4 h-4" />
-          </button>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--zorg-text-primary)] tracking-tight">
+            {isAr ? 'خارطة منظومة ويندوز الأمنية التفاعلية' : 'Interactive Windows Security Map Hub'}
+          </h1>
+          <p className="text-sm text-[var(--zorg-text-secondary)] max-w-2xl leading-relaxed">
+            {isAr
+              ? 'استكشف العلاقات الحية بين الهوية، رموز الأمان (Access Tokens)، صلاحيات NTFS، مستويات التكامل (MIC)، جدار الحماية، وسجلات التدقيق.'
+              : 'Explore the living relationships between Identity, Access Tokens, NTFS ACLs, Mandatory Integrity Control (MIC), Firewall rules, and Security Event Logs.'}
+          </p>
         </div>
+
+        <button
+          onClick={() => onSelectLab('challenge')}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <ShieldAlert className="w-4 h-4 shrink-0" />
+          <span>{isAr ? 'خوض تحدي التحصين الرئيسي' : 'Launch Master Hardening Challenge'}</span>
+          <Arrow className="w-4 h-4 shrink-0" />
+        </button>
       </div>
 
       {/* Conceptual Relationship Pipeline */}
-      <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 sm:p-5">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-indigo-400 mb-3">
-          <Workflow className="w-4 h-4" />
+      <div className="rounded-2xl bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-4 sm:p-5">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 mb-3">
+          <Workflow className="w-4 h-4 shrink-0" />
           <span>{isAr ? 'مسار اتخاذ القرارات الأمنية في ويندوز (Windows Security Decision Flow)' : 'Windows Security Decision Flow'}</span>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-          <div className="p-3 rounded-xl bg-slate-950 border border-blue-900/40">
-            <span className="text-[10px] font-mono text-blue-400 uppercase block mb-1">1. Authentication</span>
-            <div className="text-xs font-bold text-slate-200">{isAr ? 'المستخدم وكلمة المرور' : 'User Credential'}</div>
-            <div className="text-[11px] text-slate-400 mt-1">LSA / SAM / Kerberos</div>
+          <div className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)]">
+            <span className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 uppercase block mb-1">1. Authentication</span>
+            <div className="text-xs font-bold text-[var(--zorg-text-primary)]">{isAr ? 'المستخدم وكلمة المرور' : 'User Credential'}</div>
+            <div className="text-[11px] text-[var(--zorg-text-muted)] mt-1">LSA / SAM / Kerberos</div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-950 border border-amber-900/40">
-            <span className="text-[10px] font-mono text-amber-400 uppercase block mb-1">2. Token Generation</span>
-            <div className="text-xs font-bold text-slate-200">{isAr ? 'رمز الأمان (Token)' : 'Security Token'}</div>
-            <div className="text-[11px] text-slate-400 mt-1">User SID + Groups + Privileges</div>
+          <div className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)]">
+            <span className="text-[10px] font-mono text-amber-600 dark:text-amber-400 uppercase block mb-1">2. Token Generation</span>
+            <div className="text-xs font-bold text-[var(--zorg-text-primary)]">{isAr ? 'رمز الأمان (Token)' : 'Security Token'}</div>
+            <div className="text-[11px] text-[var(--zorg-text-muted)] mt-1">User SID + Groups + Privileges</div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-950 border border-emerald-900/40">
-            <span className="text-[10px] font-mono text-emerald-400 uppercase block mb-1">3. Authorization</span>
-            <div className="text-xs font-bold text-slate-200">{isAr ? 'فحص قائمة DACL' : 'DACL Evaluation'}</div>
-            <div className="text-[11px] text-slate-400 mt-1">Explicit Deny &gt; Allow</div>
+          <div className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)]">
+            <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 uppercase block mb-1">3. Authorization</span>
+            <div className="text-xs font-bold text-[var(--zorg-text-primary)]">{isAr ? 'فحص قائمة DACL' : 'DACL Evaluation'}</div>
+            <div className="text-[11px] text-[var(--zorg-text-muted)] mt-1">Explicit Deny &gt; Allow</div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-950 border border-orange-900/40">
-            <span className="text-[10px] font-mono text-orange-400 uppercase block mb-1">4. Audit &amp; Event</span>
-            <div className="text-xs font-bold text-slate-200">{isAr ? 'سجل الأحداث' : 'Event Logging'}</div>
-            <div className="text-[11px] text-slate-400 mt-1">Event IDs: 4624 / 4688 / 7045</div>
+          <div className="p-3 rounded-xl bg-[var(--zorg-bg-canvas)] border border-[var(--zorg-border-subtle)]">
+            <span className="text-[10px] font-mono text-orange-600 dark:text-orange-400 uppercase block mb-1">4. Audit &amp; Event</span>
+            <div className="text-xs font-bold text-[var(--zorg-text-primary)]">{isAr ? 'سجل الأحداث' : 'Event Logging'}</div>
+            <div className="text-[11px] text-[var(--zorg-text-muted)] mt-1">Event IDs: 4624 / 4688 / 7045</div>
           </div>
         </div>
       </div>
@@ -222,34 +217,34 @@ export const WindowsWorldMap: React.FC<WindowsWorldMapProps> = ({ onSelectLab })
             <div
               key={c.id}
               onClick={() => onSelectLab(c.id)}
-              className="group relative rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer shadow-lg hover:shadow-indigo-950/30"
+              className="group rounded-xl zorg-card border border-[var(--zorg-border-subtle)] hover:border-cyan-500/40 p-5 flex flex-col justify-between transition-colors cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-md`}>
+                  <div className="w-10 h-10 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300">
+                  <span className="text-[11px] font-mono text-[var(--zorg-text-muted)]">
                     {c.badge}
                   </span>
                 </div>
 
-                <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider mb-1">
+                <div className="text-[11px] font-mono text-[var(--zorg-text-muted)] mb-1">
                   {isAr ? c.categoryAr : c.categoryEn}
                 </div>
-                <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
+                <h3 className="text-base font-bold text-[var(--zorg-text-primary)] group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-2">
                   {isAr ? c.titleAr : c.titleEn}
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed line-clamp-3 mb-4">
+                <p className="text-xs text-[var(--zorg-text-secondary)] leading-relaxed line-clamp-3 mb-4">
                   {isAr ? c.descAr : c.descEn}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-white">
-                <span className="text-[11px] font-mono text-slate-400">
+              <div className="pt-3 border-t border-[var(--zorg-border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--zorg-text-muted)] group-hover:text-cyan-600 dark:group-hover:text-cyan-400">
+                <span className="text-[11px] font-mono">
                   {isAr ? 'فتح المختبر' : 'Enter Lab'}
                 </span>
-                <div className="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center group-hover:bg-indigo-600 transition-colors text-slate-300 group-hover:text-white">
+                <div className="w-6 h-6 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] flex items-center justify-center transition-colors">
                   <Arrow className="w-3.5 h-3.5" />
                 </div>
               </div>

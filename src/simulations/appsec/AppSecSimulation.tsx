@@ -19,24 +19,8 @@ import { SecureArchitectureLab } from './SecureArchitectureLab';
 import { AppSecMasterChallenge } from './AppSecMasterChallenge';
 import { GraphQLApiLab } from './GraphQLApiLab';
 import { WasmSecurityLab } from './WasmSecurityLab';
-import {
-  Compass,
-  Globe,
-  Key,
-  Lock,
-  Sliders,
-  Database,
-  FileCode,
-  ShieldCheck,
-  Radio,
-  FileCheck,
-  Shield,
-  Activity,
-  Server,
-  Layers,
-  ShieldAlert,
-  Code,
-} from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { LabShellBar } from '../../components/ui/LabShellBar';
 
 export const AppSecSimulation: React.FC = () => {
   const language = useSimulationStore((s) => s.language);
@@ -45,52 +29,43 @@ export const AppSecSimulation: React.FC = () => {
   const [activeView, setActiveView] = useState<string>('map');
 
   const navItems = [
-    { id: 'map', nameEn: 'World Map', nameAr: 'خارطة المنظومة', icon: Compass },
-    { id: 'http_lifecycle', nameEn: 'HTTP Lifecycle', nameAr: 'دورة حياة HTTP', icon: Globe },
-    { id: 'sessions', nameEn: 'Sessions', nameAr: 'الجلسات والكوكيز', icon: Key },
-    { id: 'access_control', nameEn: 'Access Control', nameAr: 'التحكم بالوصول', icon: Lock },
-    { id: 'validation', nameEn: 'Validation', nameAr: 'تدقيق المدخلات', icon: Sliders },
-    { id: 'sqli', nameEn: 'SQL Injection', nameAr: 'حقن SQL', icon: Database },
-    { id: 'xss', nameEn: 'XSS Defense', nameAr: 'حماية XSS', icon: FileCode },
-    { id: 'csrf', nameEn: 'CSRF Defense', nameAr: 'حماية CSRF', icon: ShieldCheck },
-    { id: 'api_security', nameEn: 'API Security', nameAr: 'أمن API', icon: Radio },
-    { id: 'graphql', nameEn: 'GraphQL Security', nameAr: 'أمن GraphQL', icon: Code },
-    { id: 'wasm', nameEn: 'Wasm Security', nameAr: 'أمن WebAssembly', icon: FileCode },
-    { id: 'jwt', nameEn: 'JWT Tokens', nameAr: 'رموز JWT', icon: Key },
-    { id: 'cors', nameEn: 'CORS Policy', nameAr: 'سياسات CORS', icon: Globe },
-    { id: 'file_upload', nameEn: 'File Upload', nameAr: 'رفع الملفات', icon: FileCheck },
-    { id: 'headers', nameEn: 'Security Headers', nameAr: 'الترويسات الأمنية', icon: Shield },
-    { id: 'rate_limiting', nameEn: 'Rate Limiting', nameAr: 'تقييد المعدل', icon: Activity },
-    { id: 'app_logging', nameEn: 'App Logging', nameAr: 'سجلات التطبيق', icon: Server },
-    { id: 'architecture', nameEn: 'Architecture', nameAr: 'البنية المعمارية', icon: Layers },
-    { id: 'challenge', nameEn: 'Master Challenge', nameAr: 'التحدي الشامل', icon: ShieldAlert },
+    { id: 'map', nameEn: 'World Map', nameAr: 'خارطة المنظومة' },
+    { id: 'http_lifecycle', nameEn: 'HTTP Lifecycle', nameAr: 'دورة حياة HTTP' },
+    { id: 'sessions', nameEn: 'Sessions', nameAr: 'الجلسات والكوكيز' },
+    { id: 'access_control', nameEn: 'Access Control', nameAr: 'التحكم بالوصول' },
+    { id: 'validation', nameEn: 'Validation', nameAr: 'تدقيق المدخلات' },
+    { id: 'sqli', nameEn: 'SQL Injection', nameAr: 'حقن SQL' },
+    { id: 'xss', nameEn: 'XSS Defense', nameAr: 'حماية XSS' },
+    { id: 'csrf', nameEn: 'CSRF Defense', nameAr: 'حماية CSRF' },
+    { id: 'api_security', nameEn: 'API Security', nameAr: 'أمن API' },
+    { id: 'graphql', nameEn: 'GraphQL Security', nameAr: 'أمن GraphQL' },
+    { id: 'wasm', nameEn: 'Wasm Security', nameAr: 'أمن WebAssembly' },
+    { id: 'jwt', nameEn: 'JWT Tokens', nameAr: 'رموز JWT' },
+    { id: 'cors', nameEn: 'CORS Policy', nameAr: 'سياسات CORS' },
+    { id: 'file_upload', nameEn: 'File Upload', nameAr: 'رفع الملفات' },
+    { id: 'headers', nameEn: 'Security Headers', nameAr: 'الترويسات الأمنية' },
+    { id: 'rate_limiting', nameEn: 'Rate Limiting', nameAr: 'تقييد المعدل' },
+    { id: 'app_logging', nameEn: 'App Logging', nameAr: 'سجلات التطبيق' },
+    { id: 'architecture', nameEn: 'Architecture', nameAr: 'البنية المعمارية' },
+    { id: 'challenge', nameEn: 'Master Challenge', nameAr: 'التحدي الشامل' },
   ];
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-950 text-slate-100 overflow-hidden">
-      {/* Navigation Bar */}
-      <div className="border-b border-slate-800 bg-slate-900/80 px-4 py-2 flex items-center justify-between gap-4 overflow-x-auto select-none shrink-0 z-20 backdrop-blur-md no-scrollbar">
-        <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveView(item.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold whitespace-nowrap transition-all ${
-                  isActive
-                    ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                    : 'bg-slate-950/60 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{isAr ? item.nameAr : item.nameEn}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <div className="flex-1 flex flex-col h-full zorg-canvas text-[var(--zorg-text-primary)] overflow-hidden select-none">
+      <LabShellBar
+        barTestId="appsec-shell-bar"
+        title={isAr ? 'مختبر أمن التطبيقات والواجهات (AppSec)' : 'Application & API Security Lab'}
+        icon={ShieldCheck}
+        onBack={activeView !== 'map' ? () => setActiveView('map') : undefined}
+        backLabel={isAr ? 'الخريطة' : 'Map'}
+        backTestId="appsec-back-to-map-btn"
+        tabs={navItems.map((item) => ({
+          id: item.id,
+          label: isAr ? item.nameAr : item.nameEn,
+        }))}
+        activeTabId={activeView}
+        onSelectTab={setActiveView}
+      />
 
       {/* Main Container Views */}
       <div className="flex-1 overflow-y-auto">

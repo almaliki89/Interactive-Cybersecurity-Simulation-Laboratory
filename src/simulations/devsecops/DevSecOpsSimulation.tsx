@@ -89,7 +89,7 @@ export const DevSecOpsSimulation: React.FC = () => {
       domainName={isAr ? 'عالم DevSecOps' : 'DevSecOps World'}
       onBackToHub={() => setActiveTab('map')}
     >
-      <div className="flex-1 flex flex-col h-full bg-slate-950 overflow-hidden select-none">
+      <div className="flex-1 flex flex-col h-full zorg-canvas overflow-hidden select-none">
         <div className="flex-1 overflow-hidden flex flex-col">{renderActiveLab()}</div>
       </div>
     </Workspace>
