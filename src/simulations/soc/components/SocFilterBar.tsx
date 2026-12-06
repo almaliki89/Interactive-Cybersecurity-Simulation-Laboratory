@@ -17,7 +17,7 @@ export const SocFilterBar: React.FC = () => {
     <div className="h-10 border-b border-slate-900 bg-slate-950 px-4 flex items-center gap-4 shrink-0 z-10 overflow-x-auto no-scrollbar">
       <div className="flex items-center gap-2 shrink-0">
         <Filter className="w-3.5 h-3.5 text-slate-500" />
-        <span className="text-[10px] font-mono font-black text-slate-500 uppercase tracking-widest hidden sm:inline">
+        <span className="text-[10px] font-mono font-black text-slate-400 uppercase tracking-widest hidden sm:inline">
           {isAr ? 'تصفية' : 'FILTERS'}
         </span>
       </div>

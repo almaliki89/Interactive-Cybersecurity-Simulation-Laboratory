@@ -10,3 +10,7 @@ coverage/
 playwright-report/
 test-results/
 .aistudio/
+
+# Local tooling artefacts
+.mlai/browser/
+.mlai/learned/

@@ -303,16 +303,16 @@ export const EnterpriseSidebar: React.FC<EnterpriseSidebarProps> = ({
           onClick={() => handleSelectNav('landing')}
           className="flex items-center gap-3 group text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1 cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-sm shrink-0">
-            <Shield className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 rounded-[10px] bg-[var(--atlas-signal-soft)] border border-[color-mix(in_srgb,var(--atlas-signal)_35%,transparent)] flex items-center justify-center shrink-0">
+            <Shield className="w-4 h-4 text-[var(--atlas-signal)]" />
           </div>
           {!collapsed && (
             <div className="flex flex-col min-w-0">
-              <span className="text-base font-black tracking-tight text-[var(--zorg-text-primary)] leading-none whitespace-nowrap">
+              <span className="text-sm font-extrabold tracking-[0.22em] text-[var(--zorg-text-primary)] leading-none whitespace-nowrap">
                 ZORG
               </span>
-              <span className="text-[10px] font-mono text-[var(--zorg-text-muted)] leading-none mt-1 truncate">
-                {isAr ? 'مختبر الأمن السيبراني' : 'Cyber Simulation Lab'}
+              <span className="atlas-side-overline leading-none mt-1.5 truncate">
+                {isAr ? 'أطلس الميدان' : 'Field Atlas'}
               </span>
             </div>
           )}
@@ -339,7 +339,7 @@ export const EnterpriseSidebar: React.FC<EnterpriseSidebarProps> = ({
                 <button
                   onClick={() => toggleGroup(key)}
                   aria-expanded={isGroupExpanded}
-                  className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 text-[9px] font-semibold text-[var(--zorg-text-muted)] hover:text-[var(--zorg-text-primary)] transition-colors cursor-pointer atlas-side-overline"
                 >
                   <span className="truncate">{isAr ? group.titleAr : group.titleEn}</span>
                   <ChevronDown
@@ -361,20 +361,20 @@ export const EnterpriseSidebar: React.FC<EnterpriseSidebarProps> = ({
                         key={item.id}
                         onClick={() => handleSelectNav(item.id)}
                         title={collapsed ? (isAr ? item.labelAr : item.labelEn) : undefined}
-                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors group relative text-start cursor-pointer ${
+                        className={`atlas-side-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors group relative text-start cursor-pointer ${
                           isActive
-                            ? 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 font-semibold border border-cyan-500/25'
+                            ? 'is-active'
                             : item.isSpecial
-                            ? 'text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/10'
+                            ? 'is-special hover:bg-[var(--zorg-bg-elevated)]'
                             : 'text-[var(--zorg-text-secondary)] hover:text-[var(--zorg-text-primary)] hover:bg-[var(--zorg-bg-elevated)] border border-transparent'
                         } ${collapsed ? 'justify-center px-0 h-10' : ''}`}
                       >
                         <div
                           className={`w-4 h-4 flex items-center justify-center shrink-0 transition-colors ${
                             isActive
-                              ? 'text-cyan-500 dark:text-cyan-400'
+                              ? 'text-[var(--atlas-signal)]'
                               : item.isSpecial
-                              ? 'text-emerald-500 dark:text-emerald-400'
+                              ? 'text-[var(--atlas-signal)]'
                               : 'text-[var(--zorg-text-muted)] group-hover:text-[var(--zorg-text-primary)]'
                           }`}
                         >
@@ -387,7 +387,7 @@ export const EnterpriseSidebar: React.FC<EnterpriseSidebarProps> = ({
                               {isAr ? item.labelAr : item.labelEn}
                             </span>
                             {item.badge && (
-                              <span className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
+                              <span className="text-[11px] font-mono font-semibold text-[var(--atlas-signal)] tabular-nums shrink-0">
                                 {item.badge}
                               </span>
                             )}
@@ -409,17 +409,17 @@ export const EnterpriseSidebar: React.FC<EnterpriseSidebarProps> = ({
           <div className="p-3 rounded-lg bg-[var(--zorg-bg-elevated)] border border-[var(--zorg-border-subtle)] space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-[var(--zorg-text-primary)]">
               <span className="flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
+                <Award className="w-3.5 h-3.5 text-[var(--atlas-signal)]" />
                 <span>{isAr ? 'التقدم في المنهج' : 'Academy Progress'}</span>
               </span>
-              <span className="font-mono text-cyan-600 dark:text-cyan-400 font-bold tabular-nums">
+              <span className="font-mono text-[var(--atlas-signal)] font-bold tabular-nums">
                 {progressPercent}%
               </span>
             </div>
 
             <div className="h-1.5 w-full bg-[var(--zorg-bg-canvas)] rounded-full overflow-hidden border border-[var(--zorg-border-subtle)]">
               <div
-                className="h-full bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full transition-all duration-500"
+                className="h-full bg-[var(--atlas-signal)] rounded-full transition-all duration-500"
                 style={{ width: `${Math.max(4, progressPercent)}%` }}
               />
             </div>

@@ -76,7 +76,7 @@ export const Timeline: React.FC<TimelineProps> = ({ onRestart, onStep }) => {
   const recentEvents = events.slice(0, 5);
 
   return (
-    <div className="h-14 border-t border-slate-800 bg-slate-950/95 px-4 flex items-center justify-between text-slate-300 shrink-0 z-20">
+    <div className="min-h-14 border-t border-slate-800 bg-slate-950/95 px-2 sm:px-4 py-1 flex flex-wrap items-center justify-between gap-y-1 text-slate-300 shrink-0 z-20">
       {/* Left: Playback Controls */}
       <div className="flex items-center gap-2">
         {/* Restart Button */}
@@ -102,12 +102,12 @@ export const Timeline: React.FC<TimelineProps> = ({ onRestart, onStep }) => {
           {clockStatus === 'running' ? (
             <>
               <Pause className="w-3.5 h-3.5 fill-current" />
-              <span>{t.timeline.pause}</span>
+              <span className="hidden sm:inline">{t.timeline.pause}</span>
             </>
           ) : (
             <>
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{t.timeline.play}</span>
+              <span className="hidden sm:inline">{t.timeline.play}</span>
             </>
           )}
         </button>

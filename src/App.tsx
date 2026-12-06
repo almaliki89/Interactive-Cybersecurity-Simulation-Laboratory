@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { Header } from './components/ui/Header';
 import { EnterpriseSidebar } from './components/navigation/EnterpriseSidebar';
-import { useSimulationStore, SimulationId } from './stores/simulationStore';
+import { useSimulationStore, isSimulationId, simulationIdFromHash } from './stores/simulationStore';
 import { GlobalSearchModal } from './components/search/GlobalSearchModal';
 import { getRegisteredSimulation, simulationRegistry } from './simulations/registry';
 import { globalSimulationRuntime } from './engine/runtime/SimulationRuntime';
@@ -128,11 +128,15 @@ export default function App() {
   // Deep linking via hash
   useEffect(() => {
     const handleHash = () => {
-      const hash = window.location.hash.replace('#', '') as SimulationId;
-      if (hash && simulationRegistry[hash as keyof typeof simulationRegistry]) {
-        if (useSimulationStore.getState().activeSimulationId !== hash) {
-          setActiveSimulation(hash);
-        }
+      const hash = window.location.hash;
+      if (!hash || hash === '#') return;
+      if (!isSimulationId(hash.replace(/^#\/?/, ''))) {
+        window.location.hash = 'landing';
+        return;
+      }
+      const id = simulationIdFromHash(hash);
+      if (useSimulationStore.getState().activeSimulationId !== id) {
+        setActiveSimulation(id);
       }
     };
 
@@ -182,7 +186,7 @@ export default function App() {
   const ActiveComponent = activeRegistration.component;
 
   return (
-    <div className="h-screen overflow-hidden flex zorg-canvas selection:bg-cyan-500/20 selection:text-cyan-200 transition-colors duration-200">
+    <div className="h-screen overflow-hidden flex zorg-canvas atlas-app selection:bg-[var(--atlas-signal-soft)] selection:text-[var(--atlas-signal)] transition-colors duration-200">
       <EnterpriseSidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => {
@@ -211,8 +215,8 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="flex-1 flex items-center justify-center zorg-canvas">
-                  <div className="flex items-center gap-2 text-xs font-mono text-cyan-500 dark:text-cyan-400">
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+                  <div className="flex items-center gap-2 text-xs font-mono text-[var(--atlas-signal)]">
+                    <span className="w-2 h-2 rounded-full bg-[var(--atlas-signal)] animate-ping" />
                     <span>{language === 'ar' ? 'جارٍ تهيئة بيئة المحاكاة...' : 'Initializing Lab Environment...'}</span>
                   </div>
                 </div>

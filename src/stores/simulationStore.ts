@@ -74,6 +74,76 @@ export type SimulationId =
   | 'cloud_trail'
   | 'national_cyber_range';
 
+const SIMULATION_IDS: Record<SimulationId, true> = {
+  landing: true,
+  lesson: true,
+  tcp: true,
+  dns: true,
+  firewall: true,
+  http: true,
+  tls: true,
+  linux: true,
+  windows: true,
+  crypto: true,
+  siem: true,
+  soc: true,
+  knowledge: true,
+  explorer: true,
+  range: true,
+  glossary: true,
+  paths: true,
+  reports: true,
+  cia_triad: true,
+  system_internals: true,
+  subnet_routing: true,
+  active_directory: true,
+  appsec_api: true,
+  cloud_containers: true,
+  threat_hunting: true,
+  zero_trust: true,
+  networking_map: true,
+  arp: true,
+  ipv4: true,
+  subnetting: true,
+  routing: true,
+  switching: true,
+  vlan: true,
+  dhcp: true,
+  nat: true,
+  udp: true,
+  ports_services: true,
+  nexora_master: true,
+  forensics: true,
+  cloud: true,
+  containers: true,
+  devsecops: true,
+  chain_of_custody: true,
+  volatility: true,
+  registry: true,
+  incident_response: true,
+  reporting: true,
+  sql_injection: true,
+  xss: true,
+  sast: true,
+  secrets_scan: true,
+  sca: true,
+  sbom: true,
+  cloud_iam: true,
+  kubernetes: true,
+  mitre_attack: true,
+  cloud_trail: true,
+  national_cyber_range: true,
+};
+
+export function isSimulationId(value: string): value is SimulationId {
+  return Object.prototype.hasOwnProperty.call(SIMULATION_IDS, value);
+}
+
+export function simulationIdFromHash(hash: string): SimulationId {
+  const id = hash.replace(/^#\/?/, '');
+  return id && isSimulationId(id) ? id : 'landing';
+}
+
 export interface SelectedEntity {
   type: 'node' | 'packet' | 'rule' | 'log' | 'event' | 'connection' | 'world' | 'concept';
   id: string;
@@ -612,7 +682,7 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => {
   return {
     language: safeParseLanguage(getStoredItem('omega_language')),
     theme: safeParseTheme(getStoredItem('omega_theme')),
-    activeSimulationId: (typeof window !== 'undefined' && window.location.hash.replace('#', '')) ? (window.location.hash.replace('#', '') as SimulationId) : 'landing',
+    activeSimulationId: typeof window !== 'undefined' ? simulationIdFromHash(window.location.hash) : 'landing',
     selectedMacroDomainId: null,
     selectedWorldId: null,
     mode: 'guided',
@@ -1133,7 +1203,7 @@ export const useSimulationStore = create<SimulationStoreState>((set, get) => {
     // For this applet, we'll try to keep the store as the orchestrator.
     try {
       const { db, auth } = await import('../lib/firebase');
-      if (auth.currentUser) {
+      if (auth?.currentUser) {
         const { collection, addDoc, serverTimestamp } = await import('firebase/firestore');
         await addDoc(collection(db, 'telemetry'), {
           uid: auth.currentUser.uid,

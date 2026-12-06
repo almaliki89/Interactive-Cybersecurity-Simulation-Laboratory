@@ -45,7 +45,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({
   const setWhatChanged = useSimulationStore((s) => s.setWhatChanged);
   const selectedEntity = useSimulationStore((s) => s.selectedEntity);
 
-  const [leftOpen, setLeftOpen] = useState(!!challenge);
+  const [leftOpen, setLeftOpen] = useState(!!challenge && typeof window !== 'undefined' && window.innerWidth >= 1024);
   const [rightOpen, setRightOpen] = useState(!!selectedEntity);
 
   const selectedEntityId = selectedEntity?.id;
@@ -58,7 +58,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({
   }, [selectedEntityId]);
 
   React.useEffect(() => {
-    if (challengeId) {
+    if (challengeId && typeof window !== 'undefined' && window.innerWidth >= 1024) {
       setLeftOpen(true);
     }
   }, [challengeId]);
@@ -110,6 +110,10 @@ export const Workspace: React.FC<WorkspaceProps> = ({
             {challenge && (
               <button
                 onClick={() => setLeftOpen((prev) => !prev)}
+                aria-label={isAr ? 'الأهداف والمتطلبات' : 'Objectives and requirements'}
+                aria-expanded={leftOpen}
+                aria-controls="workspace-objectives-panel"
+                data-testid="workspace-objectives-toggle"
                 className={`h-7 px-2.5 rounded-lg border transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer ${
                   leftOpen
                     ? 'bg-cyan-500/12 border-cyan-500/40 text-cyan-500 dark:text-cyan-300'
@@ -123,6 +127,10 @@ export const Workspace: React.FC<WorkspaceProps> = ({
 
             <button
               onClick={() => setRightOpen((prev) => !prev)}
+              aria-label={isAr ? 'المعاين السياقي' : 'Context inspector'}
+              aria-expanded={rightOpen}
+              aria-controls="workspace-inspector-panel"
+              data-testid="workspace-inspector-toggle"
               className={`h-7 px-2.5 rounded-lg border transition-colors flex items-center gap-1.5 text-xs font-semibold cursor-pointer ${
                 rightOpen
                   ? 'bg-cyan-500/12 border-cyan-500/40 text-cyan-500 dark:text-cyan-300'
@@ -206,8 +214,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({
       <div className="flex-1 flex overflow-hidden relative">
         {challenge && leftOpen && (
           <>
-            <div className="fixed inset-0 bg-black/60 z-10 lg:hidden" onClick={() => setLeftOpen(false)} />
-            <div className="absolute left-0 rtl:left-auto rtl:right-0 lg:static lg:inset-auto z-20 h-full bg-[var(--zorg-bg-surface)] border-e border-[var(--zorg-border-subtle)] shadow-2xl lg:shadow-none w-80 max-w-[calc(100vw-3rem)] shrink-0">
+            <div className="fixed inset-0 bg-black/60 z-30 lg:hidden" onClick={() => setLeftOpen(false)} />
+            <div id="workspace-objectives-panel" className="absolute left-0 rtl:left-auto rtl:right-0 lg:static lg:inset-auto z-40 lg:z-20 h-full bg-[var(--zorg-bg-surface)] border-e border-[var(--zorg-border-subtle)] shadow-2xl lg:shadow-none w-80 max-w-[calc(100vw-3rem)] shrink-0">
               <div className="flex items-center justify-between p-2.5 border-b border-[var(--zorg-border-subtle)] lg:hidden">
                 <span className="text-xs font-bold text-[var(--zorg-text-primary)]">
                   {isAr ? 'الأهداف والمتطلبات' : 'Challenge Objectives'}
@@ -239,8 +247,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({
         {/* Right Inspector Drawer */}
         {rightOpen && (
           <>
-            <div className="fixed inset-0 bg-black/60 z-10 lg:hidden" onClick={() => setRightOpen(false)} />
-            <div className="absolute right-0 rtl:right-auto rtl:left-0 lg:static z-20 h-full bg-[var(--zorg-bg-surface)] border-s border-[var(--zorg-border-subtle)] shadow-2xl lg:shadow-none w-80 max-w-[calc(100vw-3rem)] shrink-0">
+            <div className="fixed inset-0 bg-black/60 z-30 lg:hidden" onClick={() => setRightOpen(false)} />
+            <div id="workspace-inspector-panel" className="absolute right-0 rtl:right-auto rtl:left-0 lg:static z-40 lg:z-20 h-full bg-[var(--zorg-bg-surface)] border-s border-[var(--zorg-border-subtle)] shadow-2xl lg:shadow-none w-80 max-w-[calc(100vw-3rem)] shrink-0">
               <div className="flex items-center justify-between p-2.5 border-b border-[var(--zorg-border-subtle)] lg:hidden">
                 <span className="text-xs font-bold text-[var(--zorg-text-primary)]">
                   {isAr ? 'فاحص المكونات' : 'Object Inspector'}

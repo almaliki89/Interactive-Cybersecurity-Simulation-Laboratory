@@ -9,6 +9,8 @@ import {
   safeParseCompletedChallenges,
   safeParseLessonProgress,
   clearChallengeValidators,
+  isSimulationId,
+  simulationIdFromHash,
 } from '../simulationStore';
 import {
   validateCiaControls,
@@ -110,16 +112,13 @@ describe('SimulationStore Integrity & Gating (OMEGA MAX)', () => {
       const store = useSimulationStore.getState();
       useSimulationStore.setState({ activeSimulationId: 'cia_triad' });
 
-      // @ts-ignore
+      const invalidId = (value: unknown) => value as string;
+
       store.completeChallenge('', { success: true });
-      // @ts-ignore
       store.completeChallenge('    ', { success: true });
-      // @ts-ignore
-      store.completeChallenge(null, { success: true });
-      // @ts-ignore
-      store.completeChallenge(undefined, { success: true });
-      // @ts-ignore
-      store.completeChallenge(12345, { success: true });
+      store.completeChallenge(invalidId(null), { success: true });
+      store.completeChallenge(invalidId(undefined), { success: true });
+      store.completeChallenge(invalidId(12345), { success: true });
 
       expect(useSimulationStore.getState().completedChallenges).toHaveLength(0);
     });
@@ -694,6 +693,23 @@ describe('SimulationStore Integrity & Gating (OMEGA MAX)', () => {
       }));
       store.completeChallenge('linux-hardening', { success: true, score: 100 });
       expect(useSimulationStore.getState().completedChallenges).toContain('linux-hardening');
+    });
+
+    it('resolves deep links only for registered simulations and falls back to landing', () => {
+      expect(simulationIdFromHash('#/linux')).toBe('linux');
+      expect(simulationIdFromHash('#active_directory')).toBe('active_directory');
+      expect(simulationIdFromHash('')).toBe('landing');
+      expect(simulationIdFromHash('#')).toBe('landing');
+
+      // Filesystem-looking and unknown hashes must never leave the app on a dead view.
+      expect(simulationIdFromHash('#/bin')).toBe('landing');
+      expect(simulationIdFromHash('#/etc/shadow')).toBe('landing');
+      expect(simulationIdFromHash('#not-a-simulation')).toBe('landing');
+
+      expect(isSimulationId('linux')).toBe(true);
+      expect(isSimulationId('bin')).toBe(false);
+      expect(isSimulationId('__proto__')).toBe(false);
+      expect(isSimulationId('toString')).toBe(false);
     });
   });
 });

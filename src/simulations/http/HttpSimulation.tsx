@@ -338,10 +338,10 @@ export const HttpSimulation: React.FC = () => {
     >
       {/* Response Drawer Overlay */}
       {responseStatus && (
-        <div className="absolute top-4 right-6 rtl:right-auto rtl:left-6 z-20 pointer-events-auto">
-          <div className="w-72 bg-slate-950/95 border border-slate-800 p-3 rounded-xl shadow-2xl space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-400">{t.http.responseBody}</span>
+        <div className="absolute top-14 right-6 rtl:right-auto rtl:left-6 z-20 pointer-events-auto">
+          <div className="w-72 max-w-[calc(100vw-3rem)] bg-slate-950/95 border border-slate-800 p-3 rounded-xl shadow-2xl space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
+              <span className="font-semibold text-slate-400 min-w-0 break-words">{t.http.responseBody}</span>
               <span
                 className={`font-mono font-bold px-2 py-0.5 rounded text-[10px] ${
                   responseStatus === 200

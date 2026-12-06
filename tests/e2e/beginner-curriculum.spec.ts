@@ -19,7 +19,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
 
   test('new visitors can open the usage guide and follow the recommended route', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText(/مستخدم جديد؟ اتبع هذه الخطوات الثلاث/i)).toBeVisible();
+    await expect(page.getByText(/ثلاث خطوات، لا أكثر/i)).toBeVisible();
 
     const guideButton = page.getByTestId('zorg-user-guide-btn');
     await expect(guideButton).toBeVisible();
@@ -44,7 +44,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await page.waitForLoadState('domcontentloaded');
 
     // The primary action on landing hero is the Beginner Track
-    const heroBeginnerBtn = page.getByRole('button', { name: /ابدأ (التعلّم )?من الصفر/i }).first();
+    const heroBeginnerBtn = page.getByTestId('hero-resume-learning-btn');
     await expect(heroBeginnerBtn).toBeVisible({ timeout: 15000 });
     await heroBeginnerBtn.click();
 
@@ -336,7 +336,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await page.waitForLoadState('domcontentloaded');
 
     // Verify initial onboarding strip is on Step 1
-    const step1Prompt = page.getByText(/خطوة 1: انقر على جدار الحماية/i);
+    const step1Prompt = page.getByText(/اختر جدار الحماية المحيطي/i);
     await expect(step1Prompt).toBeVisible({ timeout: 10000 });
 
     // 2. NEGATIVE CHECK: Attempting to click "Block All" before inspecting the firewall node
@@ -353,7 +353,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     expect(completedChallengesInitial).not.toContain('orientation-guided-challenge');
 
     // Reset policy back to strict for legitimate test
-    const strictBtn = page.getByRole('button', { name: /صارم \(443\/53\)/i });
+    const strictBtn = page.getByRole('button', { name: /صارم 443\/53/i });
     await strictBtn.click();
 
     // 3. POSITIVE STEP 1: Click the Edge Firewall Node
@@ -362,7 +362,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await firewallNode.click();
 
     // Step should advance to Step 2
-    const step2Prompt = page.getByText(/خطوة 2: غير سياسة الجدار/i);
+    const step2Prompt = page.getByText(/غيّر سياسة الجدار/i);
     await expect(step2Prompt).toBeVisible({ timeout: 5000 });
 
     // Verify entity inspector strip is visible
@@ -372,7 +372,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await blockAllBtn.click();
 
     // Step should advance to Step 3 and display the success prompt
-    const step3Prompt = page.getByText(/رائع! لقد غيرت سلوك الدفاع المحيطي/i);
+    const step3Prompt = page.getByText(/تغيّر سلوك الدفاع المحيطي/i);
     await expect(step3Prompt).toBeVisible({ timeout: 5000 });
 
     const enterUniverseBtn = page.getByRole('button', { name: /ابدأ رحلة التعلم في العوالم/i });
@@ -394,7 +394,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await page.reload();
     await page.waitForLoadState('domcontentloaded');
 
-    await expect(page.getByText(/رائع! لقد غيرت سلوك الدفاع المحيطي/i)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/تغيّر سلوك الدفاع المحيطي/i)).toBeVisible({ timeout: 10000 });
     const completedAfterReload = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('omega_completed_challenges') || '[]')
     );
@@ -410,7 +410,7 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await page.waitForLoadState('domcontentloaded');
 
     // After reload, forged challenge must be sanitized from store state and step reset to 1
-    await expect(page.getByText(/خطوة 1: انقر على جدار الحماية/i)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/اختر جدار الحماية المحيطي/i)).toBeVisible({ timeout: 10000 });
     const completedAfterTamper = await page.evaluate(() =>
       (window as any).useSimulationStore?.getState().completedChallenges || []
     );

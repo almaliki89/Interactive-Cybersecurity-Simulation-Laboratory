@@ -399,9 +399,13 @@ export const FilesystemExplorer: React.FC<FilesystemExplorerProps> = ({ onBackTo
               ) : (
                 <FileCode className="w-5 h-5 text-cyan-400" />
               )}
-              <span className="text-base font-bold font-mono text-white truncate">
+              <code
+                dir="ltr"
+                data-fs-path={selectedEntry.path}
+                className="text-base font-bold font-mono text-white truncate"
+              >
                 {selectedEntry.path}
-              </span>
+              </code>
             </div>
             <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-amber-400">
               {selectedEntry.size}

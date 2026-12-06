@@ -11,6 +11,7 @@ service cloud.firestore {
     function isSignedIn() { return request.auth != null; }
     function isVerified() { return isSignedIn() && request.auth.token.email_verified == true; }
     function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function userExists(userId) { return exists(/databases/$(database)/documents/users/$(userId)); }
     function incoming() { return request.resource.data; }
     function existing() { return resource.data; }
 
@@ -37,6 +38,7 @@ service cloud.firestore {
 
     function isValidTelemetry(data) {
       return data.keys().hasAll(['uid', 'simulationId', 'action', 'timestamp']) &&
+             data.keys().hasOnly(['uid', 'simulationId', 'action', 'timestamp']) &&
              data.uid == request.auth.uid &&
              data.simulationId is string && data.simulationId.size() <= 128 &&
              data.action is string && data.action.size() <= 128 &&
@@ -47,23 +49,24 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow get: if isOwner(uid);
-      allow create: if isOwner(uid) && isVerified() && isValidUserProfile(incoming()) && incoming().createdAt == request.time;
-      allow update: if isOwner(uid) && isVerified() && isValidUserProfile(incoming()) && 
+      allow create: if isOwner(uid) && isValidId(uid) && isVerified() && isValidUserProfile(incoming()) && incoming().createdAt == request.time;
+      allow update: if isOwner(uid) && isValidId(uid) && isVerified() && isValidUserProfile(incoming()) && 
                        incoming().uid == existing().uid &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().updatedAt == request.time;
       
       match /progress/current {
         allow get: if isOwner(uid);
-        allow create: if isOwner(uid) && isVerified() && isValidUserProgress(incoming());
-        allow update: if isOwner(uid) && isVerified() && isValidUserProgress(incoming()) &&
+        allow create: if isOwner(uid) && isVerified() && userExists(uid) && isValidUserProgress(incoming()) &&
+                        incoming().updatedAt == request.time;
+        allow update: if isOwner(uid) && isVerified() && userExists(uid) && isValidUserProgress(incoming()) &&
                          incoming().uid == existing().uid &&
                          incoming().updatedAt == request.time;
       }
     }
 
     match /telemetry/{logId} {
-      allow create: if isVerified() && isValidTelemetry(incoming());
+      allow create: if isVerified() && isValidId(logId) && isValidTelemetry(incoming());
       allow read: if false; // Only accessible via GCP console or restricted admin views
     }
   }

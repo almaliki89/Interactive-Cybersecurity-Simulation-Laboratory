@@ -1,11 +1,20 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
+import appletConfig from '../../firebase-applet-config.json';
+
+const apiKey = (import.meta.env.VITE_FIREBASE_API_KEY ?? '').trim();
+
+export const firebaseConfig = {
+  ...appletConfig,
+  apiKey,
+};
+
+export const isCloudSyncConfigured = apiKey.length > 0;
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId);
-export const auth = getAuth(app);
+export const db = getFirestore(app, appletConfig.firestoreDatabaseId);
+export const auth = isCloudSyncConfigured ? getAuth(app) : null;
 export const googleProvider = new GoogleAuthProvider();
 
 // Connection Validation (invoked only when user signs in to sync with Firestore)

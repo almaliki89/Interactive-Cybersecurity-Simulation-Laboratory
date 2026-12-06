@@ -2,18 +2,17 @@ import React from 'react';
 import {
   Activity,
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Cloud,
   Compass,
-  Cpu,
   Fingerprint,
   KeyRound,
   Layers3,
   Network,
-  Search,
   Play,
-  CheckCircle2,
+  Search,
   ShieldCheck,
   Workflow,
 } from 'lucide-react';
@@ -21,9 +20,12 @@ import type { LucideIcon } from 'lucide-react';
 import { useSimulationStore, SimulationId } from '../../stores/simulationStore';
 import { CURRICULUM_LESSONS, CURRICULUM_MILESTONES } from '../../data/curriculumData';
 import { MACRO_DOMAINS } from '../../data/universeData';
+import { DomainAtlas } from './DomainAtlas';
+import { MacroDomainId } from '../../types/universe';
 
 type Workspace = {
   id: string;
+  code: string;
   titleAr: string;
   titleEn: string;
   descriptionAr: string;
@@ -32,12 +34,12 @@ type Workspace = {
   labelAr: string;
   labelEn: string;
   icon: LucideIcon;
-  tone: string;
 };
 
 const workspaces: Workspace[] = [
   {
     id: 'foundations',
+    code: 'FOUNDATIONS',
     titleAr: 'الأساسيات والأنظمة',
     titleEn: 'Foundations & Systems',
     descriptionAr: 'افهم مبادئ أمن المعلومات، بنية الحاسوب، وأنظمة التشغيل من خلال تجارب واضحة.',
@@ -46,10 +48,10 @@ const workspaces: Workspace[] = [
     labelAr: 'ابدأ من الأساس',
     labelEn: 'Start with the basics',
     icon: ShieldCheck,
-    tone: 'mint',
   },
   {
     id: 'networking',
+    code: 'NETWORK',
     titleAr: 'الشبكات والبنية التحتية',
     titleEn: 'Networks & Infrastructure',
     descriptionAr: 'استكشف حركة البيانات، البروتوكولات، التوجيه، وتقنيات الحماية الشبكية.',
@@ -58,10 +60,10 @@ const workspaces: Workspace[] = [
     labelAr: 'مختبر الشبكات',
     labelEn: 'Network laboratory',
     icon: Network,
-    tone: 'blue',
   },
   {
     id: 'identity',
+    code: 'IDENTITY',
     titleAr: 'الأنظمة والهوية الرقمية',
     titleEn: 'Systems & Digital Identity',
     descriptionAr: 'تعرّف على Linux وWindows وإدارة الهوية والصلاحيات المؤسسية.',
@@ -70,10 +72,10 @@ const workspaces: Workspace[] = [
     labelAr: 'مختبر الهوية',
     labelEn: 'Identity laboratory',
     icon: Fingerprint,
-    tone: 'violet',
   },
   {
     id: 'appsec',
+    code: 'APPSEC',
     titleAr: 'أمن التطبيقات والويب',
     titleEn: 'Application & Web Security',
     descriptionAr: 'تعلّم كيف تُبنى التطبيقات الآمنة وكيف تُختبر ضوابط الويب وواجهات API.',
@@ -82,10 +84,10 @@ const workspaces: Workspace[] = [
     labelAr: 'مختبر التطبيقات',
     labelEn: 'Application laboratory',
     icon: KeyRound,
-    tone: 'amber',
   },
   {
     id: 'cloud',
+    code: 'CLOUD',
     titleAr: 'السحابة والحاويات',
     titleEn: 'Cloud & Containers',
     descriptionAr: 'افهم بيئات السحابة والحاويات وكوبرنيتيس وسياسات الوصول والعزل.',
@@ -94,10 +96,10 @@ const workspaces: Workspace[] = [
     labelAr: 'مختبر السحابة',
     labelEn: 'Cloud laboratory',
     icon: Cloud,
-    tone: 'cyan',
   },
   {
     id: 'operations',
+    code: 'SECOPS',
     titleAr: 'مركز العمليات والتحقيق',
     titleEn: 'Security Operations & Forensics',
     descriptionAr: 'حلّل التنبيهات والسجلات، وابنِ تصوراً واضحاً للاستجابة للحوادث الرقمية.',
@@ -106,7 +108,6 @@ const workspaces: Workspace[] = [
     labelAr: 'محطة العمليات',
     labelEn: 'Operations workstation',
     icon: Activity,
-    tone: 'rose',
   },
 ];
 
@@ -116,6 +117,13 @@ const quickLinks = [
   { id: 'paths' as SimulationId, ar: 'اختر مسارك المهني', en: 'Choose a career path', icon: Workflow },
   { id: 'glossary' as SimulationId, ar: 'ارجع إلى المعجم التقني', en: 'Open the technical glossary', icon: BookOpen },
 ];
+
+const formatSimTime = (value: number) => {
+  const total = Math.max(0, Math.floor(value || 0));
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+};
 
 export const ZorgDashboard: React.FC = () => {
   const language = useSimulationStore((state) => state.language);
@@ -132,17 +140,26 @@ export const ZorgDashboard: React.FC = () => {
   const activeLessonId = useSimulationStore((state) => state.activeLessonId);
   const completedLessons = useSimulationStore((state) => state.completedLessons);
   const lessonProgress = useSimulationStore((state) => state.lessonProgress);
+  const completedChallenges = useSimulationStore((state) => state.completedChallenges);
+  const clockStatus = useSimulationStore((state) => state.clockStatus);
+  const virtualTime = useSimulationStore((state) => state.virtualTime);
+  const setSelectedMacroDomainId = useSimulationStore((state) => state.setSelectedMacroDomainId);
 
   const activeLesson = CURRICULUM_LESSONS[activeLessonId] || CURRICULUM_LESSONS['lesson-01-cia-triad'];
   const activeMilestone = CURRICULUM_MILESTONES.find((item) => item.id === activeLesson?.milestoneId);
   const totalLessons = Object.keys(CURRICULUM_LESSONS).length;
   const progress = Math.min(100, Math.round((completedLessons.length / Math.max(totalLessons, 1)) * 100));
   const lessonState = lessonProgress[activeLessonId];
-  const lessonStarted = Boolean(lessonState && (lessonState.currentStage > 0 || Object.keys(lessonState.checkedTaskSteps || {}).length > 0));
+  const lessonStarted = Boolean(
+    lessonState &&
+      (lessonState.currentStage > 0 || Object.keys(lessonState.checkedTaskSteps || {}).length > 0)
+  );
   const domainCount = MACRO_DOMAINS.length;
   const worldCount = MACRO_DOMAINS.reduce((total, domain) => total + domain.worldIds.length, 0);
+  const filledSegments = Math.round((progress / 100) * 20);
 
   const text = (ar: string, en: string) => (isAr ? ar : en);
+  const Arrow = isAr ? ArrowLeft : ArrowRight;
 
   const handleFirewallModeChange = (mode: 'strict' | 'permissive' | 'block_all') => {
     setLandingFirewallMode(mode);
@@ -163,279 +180,368 @@ export const ZorgDashboard: React.FC = () => {
     recordOnboardingAction('inspect_firewall');
   };
 
-  return (
-    <div className="zorg-page flex-1 overflow-y-auto">
-      <div className="zorg-container">
-        <section className="zorg-hero">
-          <div className="zorg-hero-copy">
-            <div className="zorg-eyebrow">
-              <span className="zorg-live-dot" />
-              <span>{text('منصة التدريب السيبراني التفاعلي', 'INTERACTIVE CYBERSECURITY LEARNING')}</span>
-              <span className="zorg-eyebrow-divider" />
-              <span className="zorg-eyebrow-subtle">ZORG</span>
-            </div>
+  const openDomain = (id: MacroDomainId) => {
+    setSelectedMacroDomainId(id);
+    setActiveSimulation('explorer');
+  };
 
+  return (
+    <div className="atlas-dashboard flex-1 overflow-y-auto">
+      <div className="atlas-container">
+        <section className="atlas-hero">
+          <div className="atlas-hero-copy">
+            <span className="atlas-kicker">
+              {text('ZORG ATLAS · الميدان السيبراني الوطني', 'ZORG ATLAS · NATIONAL CYBER RANGE')}
+            </span>
             <h1>
               {text('تعلّم الأمن السيبراني', 'Learn cybersecurity')}
-              <span>{text('بالتجربة، لا بالمشاهدة فقط.', 'by doing, not just observing.')}</span>
+              <em>{text('بالتجربة، لا بالمشاهدة.', 'by doing, not observing.')}</em>
             </h1>
-            <p className="zorg-hero-description">
+            <p>
               {text(
-                'مساحة تدريب تجمع المنهج والمختبرات والمحاكاة في تجربة واحدة واضحة. اختر نقطة البداية، نفّذ التجربة، وافهم أثر كل قرار.',
-                'A focused training space that brings lessons, laboratories, and simulations together. Choose where to begin, run an exercise, and understand every decision.'
+                'عشرة نطاقات وستون عالماً تفاعلياً في مساحة واحدة. اقرأ الفكرة، نفّذها داخل المختبر، ثم قِس أثر قرارك على الشبكة.',
+                'Ten domains and sixty interactive worlds in a single space. Read the idea, run it inside the lab, then measure the impact of every decision.'
               )}
             </p>
-
-            <div className="zorg-hero-actions">
-              <button
-                type="button"
-                className="zorg-button-primary"
-                onClick={() => setActiveSimulation('lesson')}
-              >
-                <BookOpen size={18} />
-                <span>{text('ابدأ التعلّم من الصفر', 'Start learning from the beginning')}</span>
-                <ArrowUpRight size={17} className={isAr ? 'zorg-arrow-rtl' : ''} />
+            <div className="atlas-hero-actions">
+              <button type="button" className="atlas-btn atlas-btn-primary" onClick={() => setActiveSimulation('lesson')}>
+                <BookOpen size={17} />
+                <span>{text('ابدأ الدرس الأول', 'Start the first lesson')}</span>
+                <ArrowUpRight size={16} className={isAr ? 'rotate-90' : ''} />
               </button>
-              <button
-                type="button"
-                className="zorg-button-secondary"
-                onClick={() => setActiveSimulation('explorer')}
-              >
+              <button type="button" className="atlas-btn atlas-btn-ghost" onClick={() => setActiveSimulation('range')}>
                 <Compass size={17} />
-                <span>{text('استكشف المختبرات', 'Explore laboratories')}</span>
+                <span>{text('ادخل الميدان', 'Enter the range')}</span>
               </button>
             </div>
-
-            <div className="zorg-hero-footnote">
-              <span>{text('مناسب للمبتدئ والمتقدم', 'For beginners and advanced learners')}</span>
-              <span className="zorg-footnote-separator" />
-              <span>{text('واجهة عربية وإنجليزية', 'Arabic and English interface')}</span>
-            </div>
-          </div>
-
-          <div className="zorg-hero-visual" aria-label={text('تصور بصري لشبكة المختبرات', 'Visual overview of the lab network')}>
-            <div className="zorg-visual-topline">
-              <span>{text('بيئة المحاكاة', 'SIMULATION ENVIRONMENT')}</span>
-              <span className="zorg-visual-status"><i /> {text('جاهزة', 'READY')}</span>
-            </div>
-            <div className="zorg-orbit-stage">
-              <div className="zorg-orbit-ring zorg-orbit-ring-one" />
-              <div className="zorg-orbit-ring zorg-orbit-ring-two" />
-              <div className="zorg-orbit-ring zorg-orbit-ring-three" />
-              <div className="zorg-orbit-center">
-                <ShieldCheck size={34} strokeWidth={1.5} />
-                <strong>ZORG</strong>
-                <small>{text('مختبر تفاعلي', 'INTERACTIVE LAB')}</small>
-              </div>
-              <div className="zorg-orbit-node zorg-node-one"><Network size={17} /></div>
-              <div className="zorg-orbit-node zorg-node-two"><Cloud size={17} /></div>
-              <div className="zorg-orbit-node zorg-node-three"><Cpu size={17} /></div>
-              <div className="zorg-orbit-node zorg-node-four"><Activity size={17} /></div>
-            </div>
-            <div className="zorg-visual-stats">
-              <div>
+            <ul className="atlas-hero-facts">
+              <li>
                 <strong>{domainCount}</strong>
-                <span>{text('مجالات رئيسية', 'CORE DOMAINS')}</span>
-              </div>
-              <div>
+                <span>{text('نطاقات تدريبية', 'DOMAINS')}</span>
+              </li>
+              <li>
                 <strong>{worldCount}</strong>
-                <span>{text('عوالم تدريبية', 'LEARNING WORLDS')}</span>
-              </div>
-              <div>
+                <span>{text('عالماً تفاعلياً', 'WORLDS')}</span>
+              </li>
+              <li>
                 <strong>{totalLessons}</strong>
-                <span>{text('دروس منظمة', 'STRUCTURED LESSONS')}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="zorg-first-steps" aria-labelledby="zorg-first-steps-title">
-          <div className="zorg-first-steps-heading">
-            <div>
-              <span className="zorg-section-kicker">{text('دليل البداية السريع', 'YOUR FIRST STEPS')}</span>
-              <h2 id="zorg-first-steps-title">{text('مستخدم جديد؟ اتبع هذه الخطوات الثلاث', 'New here? Follow these three steps')}</h2>
-              <p>{text('لا تبدأ بتصفح كل العوالم. تعلّم فكرة واحدة، جرّبها في المختبر، ثم أكمل الدرس.', 'Do not start by browsing every world. Learn one idea, practice it in the lab, then complete the lesson.')}</p>
-            </div>
-            <button type="button" className="zorg-first-steps-start" data-testid="zorg-first-step-btn" onClick={() => setActiveSimulation('lesson')}>
-              <BookOpen size={17} />
-              {text('ابدأ الدرس الأول', 'Start the first lesson')}
-              <ArrowUpRight size={16} className={isAr ? 'zorg-arrow-rtl' : ''} />
-            </button>
-          </div>
-          <div className="zorg-first-steps-grid">
-            <article className="zorg-first-step-card">
-              <span className="zorg-first-step-number">01</span>
-              <span className="zorg-first-step-icon"><BookOpen size={20} /></span>
-              <h3>{text('تعلّم الفكرة', 'Learn the idea')}</h3>
-              <p>{text('ابدأ من «ابدأ هنا». اقرأ الأهداف والشرح ولا تحتاج إلى إعداد أي شيء.', 'Open “Start Here”. Read the goals and explanation. No setup is required.')}</p>
-            </article>
-            <article className="zorg-first-step-card">
-              <span className="zorg-first-step-number">02</span>
-              <span className="zorg-first-step-icon"><Play size={20} /></span>
-              <h3>{text('جرّب بنفسك', 'Try it yourself')}</h3>
-              <p>{text('عند ظهور المهمة العملية، افتح المختبر المرتبط بالدرس وجرّب الخطوات داخله.', 'When you reach the practical task, open its linked lab and try the steps there.')}</p>
-            </article>
-            <article className="zorg-first-step-card">
-              <span className="zorg-first-step-number">03</span>
-              <span className="zorg-first-step-icon"><CheckCircle2 size={20} /></span>
-              <h3>{text('أكمل وانتقل', 'Complete and continue')}</h3>
-              <p>{text('ارجع إلى الدرس، أجب عن الأسئلة، ثم أكمل لتُحفظ متابعتك وتنتقل للدرس التالي.', 'Return to the lesson, answer the questions, then complete it to save progress and continue.')}</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="zorg-resume-section">
-          <div className="zorg-section-heading">
-            <div>
-              <span className="zorg-section-kicker">{text('مسارك الحالي', 'YOUR LEARNING PATH')}</span>
-              <h2>{text('تابع من حيث توقفت', 'Pick up where you left off')}</h2>
-            </div>
-            <button type="button" className="zorg-text-link" onClick={() => setActiveSimulation('lesson')}>
-              {text('عرض المنهج', 'View curriculum')} <ArrowLeft size={16} className={!isAr ? 'zorg-arrow-ltr' : ''} />
-            </button>
-          </div>
-
-          <div className="zorg-resume-card">
-            <div className="zorg-resume-icon"><BookOpen size={22} /></div>
-            <div className="zorg-resume-copy">
-              <span>{activeMilestone ? (isAr ? activeMilestone.titleAr : activeMilestone.titleEn) : text('المسار التأسيسي', 'Foundation track')}</span>
-              <strong>{isAr ? activeLesson.titleAr : activeLesson.titleEn}</strong>
-              <small>{isAr ? activeLesson.whyItMattersAr : activeLesson.whyItMattersEn}</small>
-            </div>
-            <div className="zorg-resume-progress">
-              <div className="zorg-progress-label">
-                <span>{text('إنجاز المنهج', 'CURRICULUM PROGRESS')}</span>
+                <span>{text('درساً منظماً', 'LESSONS')}</span>
+              </li>
+              <li>
                 <strong>{progress}%</strong>
-              </div>
-              <div className="zorg-progress-track"><i style={{ width: progress + '%' }} /></div>
-              <small>{completedLessons.length} / {totalLessons} {text('درساً مكتملًا', 'lessons completed')}</small>
+                <span>{text('إنجازك', 'YOUR PROGRESS')}</span>
+              </li>
+            </ul>
+          </div>
+
+          <DomainAtlas
+            isAr={isAr}
+            onSelectDomain={openDomain}
+            onOpenAtlas={() => setActiveSimulation('explorer')}
+            totalWorlds={worldCount}
+          />
+        </section>
+
+        <section className="atlas-strip" aria-label={text('مؤشرات الجلسة', 'Session indicators')}>
+          <div className="atlas-strip-cell">
+            <span className="atlas-strip-label">{text('إنجاز المنهج', 'CURRICULUM')}</span>
+            <span className="atlas-strip-value">
+              <b>{progress}%</b>
+              <small>{completedLessons.length}/{totalLessons}</small>
+            </span>
+            <div className="atlas-mini-track">
+              <i style={{ width: `${Math.max(2, progress)}%` }} />
             </div>
-            <button
-              type="button"
-              className="zorg-resume-button"
-              data-testid="hero-resume-learning-btn"
-              onClick={() => setActiveSimulation('lesson')}
-            >
-              {text(lessonStarted ? 'متابعة الدرس' : 'ابدأ الدرس', lessonStarted ? 'Continue lesson' : 'Start lesson')}
-              <ArrowUpRight size={17} className={isAr ? 'zorg-arrow-rtl' : ''} />
-            </button>
+          </div>
+          <div className="atlas-strip-cell">
+            <span className="atlas-strip-label">{text('الدرس الحالي', 'CURRENT LESSON')}</span>
+            <span className="atlas-strip-value">
+              <span style={{ fontSize: 13 }}>
+                {isAr ? activeLesson.titleAr : activeLesson.titleEn}
+              </span>
+            </span>
+          </div>
+          <div className="atlas-strip-cell">
+            <span className="atlas-strip-label">{text('المختبرات المنفّذة', 'LABS COMPLETED')}</span>
+            <span className="atlas-strip-value">
+              <b>{completedChallenges.length}</b>
+              <small>{text('تحديث مباشر', 'LIVE')}</small>
+            </span>
+          </div>
+          <div className="atlas-strip-cell">
+            <span className="atlas-strip-label">{text('ساعة المحاكاة', 'SIM CLOCK')}</span>
+            <span className="atlas-strip-value">
+              <b style={{ fontSize: 17 }} dir="ltr">
+                T+{formatSimTime(virtualTime)}
+              </b>
+              <small>
+                {clockStatus === 'running'
+                  ? text('تعمل', 'RUNNING')
+                  : clockStatus === 'paused'
+                  ? text('موقوفة', 'PAUSED')
+                  : text('جاهزة', 'READY')}
+              </small>
+            </span>
           </div>
         </section>
 
-
-        <section className="zorg-onboarding-section">
-          <div className="zorg-onboarding-copy">
-            <span className="zorg-section-kicker">{text('تجربة قصيرة اختيارية للمبتدئين', 'OPTIONAL FIRST EXERCISE')}</span>
-            <h2>{text('جرّب كيف يتخذ جدار الحماية قراره', 'See how a firewall makes a decision')}</h2>
-            <p>{text('هذه تجربة جانبية للتعرّف على المحاكاة، وليست شرطاً لإكمال المنهج. يمكنك تجاوزها والبدء بالدرس الأول مباشرة.', 'This is an optional tour of the simulator, not a requirement. You can skip it and start the first lesson directly.')}</p>
-            <div className="zorg-onboarding-steps">
-              <span className={onboardingStep >= 2 ? 'is-complete' : 'is-current'}><i>1</i>{text('افحص الجدار', 'Inspect the firewall')}</span>
-              <span className="zorg-step-connector" />
-              <span className={onboardingStep >= 3 ? 'is-complete' : onboardingStep === 2 ? 'is-current' : ''}><i>2</i>{text('غيّر السياسة', 'Change the policy')}</span>
-            </div>
-          </div>
-          <div className="zorg-onboarding-card">
-            {onboardingStep === 1 && (
-              <div className="zorg-onboarding-prompt">
-                <span className="zorg-prompt-number">01</span>
-                <strong>{text('خطوة 1: انقر على جدار الحماية', 'Step 1: Select the firewall')}</strong>
-                <small>{text('ابدأ بفحص عنصر الجدار في البيئة الافتراضية.', 'Start by inspecting the firewall in the virtual environment.')}</small>
-              </div>
-            )}
-            {onboardingStep === 2 && (
-              <div className="zorg-onboarding-prompt">
-                <span className="zorg-prompt-number">02</span>
-                <strong>{text('خطوة 2: غير سياسة الجدار', 'Step 2: Change the firewall policy')}</strong>
-                <small>{text('اختر سياسة مختلفة ولاحظ كيف يتغير سلوك الاتصال.', 'Choose a different policy and observe how connection behavior changes.')}</small>
-              </div>
-            )}
-            {onboardingStep >= 3 && (
-              <div className="zorg-onboarding-prompt is-success">
-                <span className="zorg-prompt-number">✓</span>
-                <strong>{text('رائع! لقد غيرت سلوك الدفاع المحيطي', 'Excellent! You changed the perimeter defense behavior')}</strong>
-                <small>{text('أكملت التجربة التمهيدية. يمكنك الآن متابعة رحلة التعلم.', 'You completed the introductory exercise. Continue your learning journey.')}</small>
-              </div>
-            )}
-            <div className="zorg-firewall-controls">
-              <button type="button" data-testid="hero-node-firewall" onClick={inspectFirewall} className={'zorg-firewall-node' + (selectedEntity?.id === 'fw-01' ? ' is-selected' : '')}>
-                <ShieldCheck size={19} />
-                <span>{text('جدار الحماية المحيطي', 'Perimeter Firewall')}</span>
-                <small>{selectedEntity?.id === 'fw-01' ? text('تم الفحص', 'INSPECTED') : text('انقر للفحص', 'SELECT')}</small>
-              </button>
-              <div className="zorg-policy-options">
-                <button type="button" onClick={() => handleFirewallModeChange('strict')} className={landingFirewallMode === 'strict' ? 'is-selected' : ''}>
-                  {text('صارم (443/53)', 'Strict (443/53)')}
-                </button>
-                <button type="button" onClick={() => handleFirewallModeChange('permissive')} className={landingFirewallMode === 'permissive' ? 'is-selected' : ''}>
-                  {text('سماح واسع', 'Permissive')}
-                </button>
-                <button type="button" onClick={() => handleFirewallModeChange('block_all')} className={landingFirewallMode === 'block_all' ? 'is-selected' : ''}>
-                  {text('حظر شامل', 'Block all')}
-                </button>
-              </div>
-            </div>
-            {selectedEntity?.id === 'fw-01' && (
-              <div className="zorg-firewall-inspector">
-                <span>{text('العنصر المحدد', 'SELECTED COMPONENT')}</span>
-                <strong>{text('جدار الحماية المحيطي', 'Perimeter Firewall')}</strong>
-              </div>
-            )}
-            {onboardingStep >= 3 && (
-              <button type="button" className="zorg-onboarding-finish" onClick={() => setActiveSimulation('explorer')}>
-                {text('ابدأ رحلة التعلم في العوالم', 'Continue to the learning worlds')}
-                <ArrowUpRight size={16} />
-              </button>
-            )}
-          </div>
-        </section>
-
-        <section className="zorg-workspaces-section">
-          <div className="zorg-section-heading">
+        <section className="atlas-section">
+          <div className="atlas-section-head">
             <div>
-              <span className="zorg-section-kicker">{text('مساحات العمل', 'WORKSPACES')}</span>
-              <h2>{text('استكشف المجالات بعد أن تتعرف على الأساسيات', 'Explore domains after learning the basics')}</h2>
-              <p>{text('هذه مداخل للاستكشاف الحر وليست خطوات مطلوبة للبداية. اختر مجالاً، ثم افتح المختبر المناسب.', 'These are optional exploration areas, not required first steps. Choose a domain, then open a related lab.')}</p>
+              <span className="atlas-kicker">{text('الأطلس', 'THE ATLAS')}</span>
+              <h2 className="atlas-h2">
+                {text('عشرة نطاقات. ستون عالماً. مسار واحد.', 'Ten domains. Sixty worlds. One path.')}
+              </h2>
+              <p>
+                {text(
+                  'كل نطاق مدخل مستقل إلى جانب من جوانب الأمن. ابدأ من الأساسيات، ثم توسّع بحسب مسارك.',
+                  'Each domain is a self-contained entry point into one side of security. Start with the foundations, then expand along your path.'
+                )}
+              </p>
             </div>
-            <button type="button" className="zorg-button-tertiary" onClick={() => setActiveSimulation('explorer')}>
-              {text('جميع العوالم', 'All worlds')} <ArrowUpRight size={16} />
+            <button type="button" className="atlas-link" onClick={() => setActiveSimulation('explorer')}>
+              {text('الأطلس الكامل', 'Full atlas')}
             </button>
           </div>
 
-          <div className="zorg-workspace-grid">
-            {workspaces.map((workspace) => {
+          <div className="atlas-index">
+            {workspaces.map((workspace, index) => {
               const Icon = workspace.icon;
               return (
                 <button
                   type="button"
                   key={workspace.id}
-                  className={'zorg-workspace-card zorg-workspace-' + workspace.tone}
+                  className="atlas-index-row"
                   onClick={() => setActiveSimulation(workspace.simulation)}
                 >
-                  <div className="zorg-workspace-card-top">
-                    <span className="zorg-workspace-icon"><Icon size={21} strokeWidth={1.8} /></span>
-                    <ArrowUpRight size={17} className="zorg-workspace-open" />
-                  </div>
-                  <span className="zorg-workspace-label">{text(workspace.labelAr, workspace.labelEn)}</span>
-                  <strong>{text(workspace.titleAr, workspace.titleEn)}</strong>
-                  <p>{text(workspace.descriptionAr, workspace.descriptionEn)}</p>
+                  <span className="atlas-index-num">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="atlas-index-icon">
+                    <Icon size={19} strokeWidth={1.7} />
+                  </span>
+                  <span className="atlas-index-main">
+                    <strong>{text(workspace.titleAr, workspace.titleEn)}</strong>
+                    <span>{workspace.code}</span>
+                  </span>
+                  <span className="atlas-index-desc">{text(workspace.descriptionAr, workspace.descriptionEn)}</span>
+                  <span className="atlas-index-arrow">
+                    <Arrow size={15} />
+                  </span>
                 </button>
               );
             })}
           </div>
         </section>
 
-        <section className="zorg-quick-section">
-          <div className="zorg-section-heading">
-            <div>
-              <span className="zorg-section-kicker">{text('وصول سريع', 'QUICK ACCESS')}</span>
-              <h2>{text('أدواتك ومساراتك', 'Tools and pathways')}</h2>
+        <section className="atlas-section">
+          <div className="atlas-resume">
+            <div className="atlas-resume-main">
+              <span className="atlas-kicker">{text('تابع من حيث توقفت', 'CONTINUE WHERE YOU LEFT OFF')}</span>
+              <h2 className="atlas-resume-title">
+                {isAr ? activeLesson.titleAr : activeLesson.titleEn}
+              </h2>
+              <p className="atlas-resume-note">
+                {isAr ? activeLesson.whyItMattersAr : activeLesson.whyItMattersEn}
+              </p>
+              <div className="atlas-resume-progress">
+                <div className="atlas-resume-progress-head">
+                  <span>{text('إنجاز المنهج الكامل', 'TOTAL CURRICULUM')}</span>
+                  <b>{progress}%</b>
+                </div>
+                <div className="atlas-segments" aria-hidden="true">
+                  {Array.from({ length: 20 }, (_, index) => (
+                    <i key={index} className={index < filledSegments ? 'is-filled' : ''} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="atlas-resume-side">
+              <dl className="atlas-resume-dossier">
+                <div>
+                  <dt>{text('المسار', 'TRACK')}</dt>
+                  <dd>{activeMilestone ? (isAr ? activeMilestone.titleAr : activeMilestone.titleEn) : text('تأسيسي', 'Foundation')}</dd>
+                </div>
+                <div>
+                  <dt>{text('الحالة', 'STATE')}</dt>
+                  <dd>
+                    {completedLessons.includes(activeLesson.id)
+                      ? text('مكتمل', 'COMPLETE')
+                      : lessonStarted
+                      ? text('قيد التقدم', 'IN PROGRESS')
+                      : text('جاهز للبدء', 'READY')}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{text('الدروس المكتملة', 'COMPLETED')}</dt>
+                  <dd dir="ltr">{completedLessons.length} / {totalLessons}</dd>
+                </div>
+              </dl>
+              <button
+                type="button"
+                className="atlas-btn atlas-btn-primary"
+                data-testid="hero-resume-learning-btn"
+                onClick={() => setActiveSimulation('lesson')}
+              >
+                <span>{text(lessonStarted ? 'متابعة الدرس' : 'ابدأ الدرس', lessonStarted ? 'Continue lesson' : 'Start lesson')}</span>
+                <ArrowUpRight size={16} />
+              </button>
             </div>
           </div>
-          <div className="zorg-quick-grid">
+        </section>
+
+        <section className="atlas-section">
+          <div className="atlas-section-head">
+            <div>
+              <span className="atlas-kicker">{text('دليل البداية', 'GETTING STARTED')}</span>
+              <h2 className="atlas-h2">{text('ثلاث خطوات، لا أكثر.', 'Three steps, nothing more.')}</h2>
+            </div>
+            <button type="button" className="atlas-link" data-testid="zorg-first-step-btn" onClick={() => setActiveSimulation('lesson')}>
+              {text('ابدأ الآن', 'Begin now')}
+            </button>
+          </div>
+          <div className="atlas-steps">
+            <article className="atlas-step">
+              <span className="atlas-step-num">01 · {text('تعلّم', 'LEARN')}</span>
+              <h3>{text('افهم الفكرة', 'Understand the idea')}</h3>
+              <p>
+                {text(
+                  'افتح «ابدأ هنا»، واقرأ الهدف والشرح. لا تحتاج إلى أي إعداد مسبق.',
+                  'Open “Start Here”, read the goal and the explanation. No setup required.'
+                )}
+              </p>
+              <div className="atlas-step-icon"><BookOpen size={18} /></div>
+            </article>
+            <article className="atlas-step">
+              <span className="atlas-step-num">02 · {text('نفّذ', 'RUN')}</span>
+              <h3>{text('جرّبها في المختبر', 'Run it in the lab')}</h3>
+              <p>
+                {text(
+                  'عند المهمة العملية، افتح المختبر المرتبط ونفّذ الخطوات بنفسك داخل المحاكاة.',
+                  'At the practical task, open the linked lab and carry out the steps inside the simulation.'
+                )}
+              </p>
+              <div className="atlas-step-icon"><Play size={18} /></div>
+            </article>
+            <article className="atlas-step">
+              <span className="atlas-step-num">03 · {text('أثبت', 'PROVE')}</span>
+              <h3>{text('أكمل وواصل', 'Complete and continue')}</h3>
+              <p>
+                {text(
+                  'ارجع للدرس، أجب عن الأسئلة، ثم أكمل ليُحفظ تقدمك وتنتقل للدرس التالي.',
+                  'Return to the lesson, answer the questions, then complete it so your progress is saved and the next lesson opens.'
+                )}
+              </p>
+              <div className="atlas-step-icon"><ShieldCheck size={18} /></div>
+            </article>
+          </div>
+        </section>
+
+        <section className="atlas-section">
+          <div className="atlas-console">
+            <div className="atlas-console-copy">
+              <span className="atlas-kicker">{text('محاكاة سريعة · اختيارية', 'QUICK SIMULATION · OPTIONAL')}</span>
+              <h2>{text('كيف يتخذ جدار الحماية قراره؟', 'How does a firewall decide?')}</h2>
+              <p>
+                {text(
+                  'تجربة جانبية من خطوتين: افحص العنصر، ثم غيّر السياسة ولاحظ الفرق. ليست شرطاً لإكمال المنهج.',
+                  'A two-step side exercise: inspect the component, then change the policy and watch the difference. It is not required for the curriculum.'
+                )}
+              </p>
+              <div className="atlas-console-steps">
+                <span className={`atlas-console-step ${onboardingStep >= 2 ? 'is-complete' : 'is-current'}`}>
+                  <i>1</i> {text('افحص', 'INSPECT')}
+                </span>
+                <span className="atlas-console-dash" />
+                <span className={`atlas-console-step ${onboardingStep >= 3 ? 'is-complete' : onboardingStep === 2 ? 'is-current' : ''}`}>
+                  <i>2</i> {text('غيّر السياسة', 'CHANGE POLICY')}
+                </span>
+              </div>
+            </div>
+
+            <div className="atlas-console-panel">
+              <div className="atlas-console-bar">
+                <span><i /> SANDBOX / FW-01</span>
+                <span>{text('بيئة معزولة', 'ISOLATED')}</span>
+              </div>
+              <div className="atlas-console-body">
+                {onboardingStep === 1 && (
+                  <div className="atlas-console-prompt">
+                    <b>01</b>
+                    <strong>{text('اختر جدار الحماية المحيطي', 'Select the perimeter firewall')}</strong>
+                    <small>{text('ابدأ بفحص العنصر في البيئة الافتراضية.', 'Start by inspecting the component in the virtual environment.')}</small>
+                  </div>
+                )}
+                {onboardingStep === 2 && (
+                  <div className="atlas-console-prompt">
+                    <b>02</b>
+                    <strong>{text('غيّر سياسة الجدار', 'Change the firewall policy')}</strong>
+                    <small>{text('اختر سياسة مختلفة ولاحظ كيف يتغير سلوك الاتصال.', 'Choose a different policy and observe how connection behavior changes.')}</small>
+                  </div>
+                )}
+                {onboardingStep >= 3 && (
+                  <div className="atlas-console-prompt is-success">
+                    <b>✓</b>
+                    <strong>{text('تغيّر سلوك الدفاع المحيطي', 'Perimeter defense behavior changed')}</strong>
+                    <small>{text('أكملت التجربة التمهيدية. واصل الآن إلى العوالم.', 'You completed the introductory exercise. Continue to the worlds.')}</small>
+                  </div>
+                )}
+
+                <div className="atlas-console-controls">
+                  <button
+                    type="button"
+                    data-testid="hero-node-firewall"
+                    onClick={inspectFirewall}
+                    className={`atlas-node-btn${selectedEntity?.id === 'fw-01' ? ' is-selected' : ''}`}
+                  >
+                    <ShieldCheck size={18} />
+                    <span>
+                      {text('جدار الحماية', 'Perimeter firewall')}
+                      <br />
+                      <small>{selectedEntity?.id === 'fw-01' ? text('تم الفحص', 'INSPECTED') : text('انقر للفحص', 'SELECT')}</small>
+                    </span>
+                  </button>
+                  <div className="atlas-policy">
+                    <button type="button" onClick={() => handleFirewallModeChange('strict')} className={landingFirewallMode === 'strict' ? 'is-selected' : ''}>
+                      {text('صارم 443/53', 'Strict 443/53')}
+                    </button>
+                    <button type="button" onClick={() => handleFirewallModeChange('permissive')} className={landingFirewallMode === 'permissive' ? 'is-selected' : ''}>
+                      {text('سماح واسع', 'Permissive')}
+                    </button>
+                    <button type="button" onClick={() => handleFirewallModeChange('block_all')} className={landingFirewallMode === 'block_all' ? 'is-selected' : ''}>
+                      {text('حظر شامل', 'Block all')}
+                    </button>
+                  </div>
+                </div>
+
+                {selectedEntity?.id === 'fw-01' && (
+                  <div className="atlas-inspector">
+                    <span>{text('العنصر المحدد', 'SELECTED')}</span>
+                    <strong>{text('جدار الحماية المحيطي', 'PERIMETER FIREWALL')}</strong>
+                  </div>
+                )}
+
+                {onboardingStep >= 3 && (
+                  <button type="button" className="atlas-console-finish" onClick={() => setActiveSimulation('explorer')}>
+                    <span>{text('ابدأ رحلة التعلم في العوالم', 'Continue to the learning worlds')}</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="atlas-section">
+          <div className="atlas-section-head">
+            <div>
+              <span className="atlas-kicker">{text('وصول سريع', 'QUICK ACCESS')}</span>
+              <h2 className="atlas-h2">{text('أدواتك ومساراتك.', 'Your tools and pathways.')}</h2>
+            </div>
+          </div>
+          <div className="atlas-quick">
             {quickLinks.map((link) => {
               const Icon = link.icon;
               return (
-                <button type="button" className="zorg-quick-link" key={link.id} onClick={() => setActiveSimulation(link.id)}>
+                <button type="button" className="atlas-quick-link" key={link.id} onClick={() => setActiveSimulation(link.id)}>
                   <span><Icon size={18} /></span>
                   <strong>{text(link.ar, link.en)}</strong>
                   <ArrowUpRight size={16} />
@@ -443,14 +549,14 @@ export const ZorgDashboard: React.FC = () => {
               );
             })}
           </div>
-        </section>
 
-        <footer className="zorg-dashboard-footer">
-          <span>ZORG · {text('منصة المحاكاة والتدريب السيبراني', 'CYBERSECURITY SIMULATION & TRAINING')}</span>
-          <button type="button" onClick={() => setIsSearchOpen(true)}>
-            <Search size={14} /> {text('ابحث عن مختبر أو مفهوم', 'Search labs and concepts')}
-          </button>
-        </footer>
+          <footer className="atlas-footer">
+            <span>ZORG ATLAS · {text('منصة المحاكاة والتدريب السيبراني', 'CYBERSECURITY SIMULATION & TRAINING')}</span>
+            <button type="button" onClick={() => setIsSearchOpen(true)}>
+              <Search size={13} /> {text('ابحث عن مختبر أو مفهوم', 'Search labs and concepts')}
+            </button>
+          </footer>
+        </section>
       </div>
     </div>
   );

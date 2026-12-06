@@ -159,7 +159,7 @@ export const LinuxWorldMap: React.FC<LinuxWorldMapProps> = ({ onSelectLab }) => 
         </div>
 
         {/* Relational Flow Visualizer */}
-        <div className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-4 rounded-xl flex items-center justify-center gap-2.5 text-xs font-mono text-[var(--zorg-text-secondary)] overflow-x-auto">
+        <div className="bg-[var(--zorg-bg-surface)] border border-[var(--zorg-border-subtle)] p-4 rounded-xl flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 text-xs font-mono text-[var(--zorg-text-secondary)]">
           <span className="text-cyan-600 dark:text-cyan-400 font-bold whitespace-nowrap">{isAr ? 'المستخدم' : 'User'}</span>
           <ArrowIcon className="w-3.5 h-3.5 text-[var(--zorg-text-muted)] shrink-0" />
           <span className="text-cyan-600 dark:text-cyan-400 font-bold whitespace-nowrap">{isAr ? 'المجموعات' : 'Groups'}</span>
@@ -215,7 +215,7 @@ export const LinuxWorldMap: React.FC<LinuxWorldMapProps> = ({ onSelectLab }) => 
                   {/* Concepts list */}
                   <div className="mt-4 space-y-1.5 border-t border-[var(--zorg-border-subtle)] pt-3">
                     {(isAr ? cluster.conceptsAr : cluster.conceptsEn).map((concept, i) => (
-                      <div key={i} className="text-[11px] text-[var(--zorg-text-muted)] font-mono truncate">
+                      <div key={i} className="text-[11px] text-[var(--zorg-text-muted)] font-mono break-words">
                         · {concept}
                       </div>
                     ))}

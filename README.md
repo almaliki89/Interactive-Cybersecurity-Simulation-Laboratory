@@ -96,6 +96,7 @@ bun run test:e2e
 
 ## 🛡️ Security Model
 
+- Cloud sync credentials are not committed: copy `.env.example` to `.env.local` and set `VITE_FIREBASE_API_KEY`. Without a key the platform runs entirely on local storage and sign-in stays disabled.
 - Deterministic security verification without reliance on system time (`Date.now()`) or non-deterministic math.
 - Hardened authentication with strict password checking, account lockout logic, and explicit educational bypass isolation.
 - Perimeter and host firewall evaluation enforcing strict CIDR bounds, protocol matching, and explicit deny precedence.

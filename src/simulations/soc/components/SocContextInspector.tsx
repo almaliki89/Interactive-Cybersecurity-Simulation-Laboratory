@@ -34,7 +34,7 @@ export const SocContextInspector: React.FC<SocContextInspectorProps> = ({ select
         <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center">
           <Info className="w-6 h-6 text-slate-700" />
         </div>
-        <p className="text-[10px] font-mono text-slate-600 uppercase tracking-widest leading-relaxed">
+        <p className="text-[11px] font-mono text-slate-400 uppercase tracking-widest leading-relaxed">
           {isAr ? 'اختر حدثاً للمعاينة' : 'Select event for context'}
         </p>
       </div>

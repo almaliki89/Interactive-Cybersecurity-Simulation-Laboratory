@@ -68,7 +68,7 @@ export const LabShellBar: React.FC<LabShellBarProps> = ({
   return (
     <div
       data-testid={barTestId}
-      className="h-11 border-b border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-surface)] px-3 sm:px-4 flex items-center justify-between gap-3 shrink-0 z-20 overflow-x-auto no-scrollbar transition-colors duration-200"
+      className="min-h-11 border-b border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-surface)] px-3 sm:px-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 shrink-0 z-20 no-scrollbar transition-colors duration-200"
     >
       {/* Left / Start: Back & Lab Context Identity */}
       <div className="flex items-center gap-2.5 min-w-0 shrink-0">
@@ -89,7 +89,7 @@ export const LabShellBar: React.FC<LabShellBarProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           {Icon && <Icon className="w-4 h-4 text-cyan-500 dark:text-cyan-400 shrink-0" />}
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs font-bold text-[var(--zorg-text-primary)] truncate max-w-[160px] sm:max-w-xs md:max-w-none whitespace-nowrap">
+            <span className="text-xs font-bold text-[var(--zorg-text-primary)] line-clamp-2 max-w-[190px] sm:max-w-xs md:max-w-none">
               {title}
             </span>
             {subtitle && (
@@ -123,7 +123,7 @@ export const LabShellBar: React.FC<LabShellBarProps> = ({
           <div
             ref={tabsContainerRef}
             onScroll={checkOverflow}
-            className="flex items-center gap-1 p-0.5 rounded-lg border border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-canvas)] overflow-x-auto no-scrollbar min-w-0"
+            className="flex items-center gap-1 p-0.5 rounded-lg border border-[var(--zorg-border-subtle)] bg-[var(--zorg-bg-canvas)] flex-wrap no-scrollbar min-w-0"
           >
             {tabs.map((tab) => {
               const isActive = activeTabId === tab.id;

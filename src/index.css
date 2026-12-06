@@ -25,59 +25,62 @@
   :root,
   html.modern {
     color-scheme: dark;
-    --zorg-bg-canvas: #0B1020;
-    --zorg-bg-surface: #10172B;
-    --zorg-bg-elevated: #162038;
-    --zorg-surface-elevated: #162038;
-    --zorg-surface-hover: #1E293B;
-    --zorg-bg-muted: rgba(17, 24, 39, 0.72);
-    --zorg-border-subtle: rgba(148, 163, 184, 0.14);
-    --zorg-border-strong: rgba(148, 163, 184, 0.24);
-    --zorg-text-primary: #F1F5F9;
-    --zorg-text-secondary: #CBD5E1;
-    --zorg-text-muted: #94A3B8;
-    --zorg-accent-cyan: #22D3EE;
-    --zorg-accent-emerald: #10B981;
-    --zorg-accent-amber: #F59E0B;
-    --zorg-accent-rose: #F43F5E;
+    --zorg-bg-canvas: #06080A;
+    --zorg-bg-surface: #0B0F13;
+    --zorg-bg-elevated: #11171C;
+    --zorg-surface-elevated: #11171C;
+    --zorg-surface-hover: #171F25;
+    --zorg-bg-muted: rgba(11, 15, 19, 0.76);
+    --zorg-border-subtle: rgba(233, 240, 226, 0.1);
+    --zorg-border-strong: rgba(233, 240, 226, 0.2);
+    --zorg-text-primary: #F2F4EA;
+    --zorg-text-secondary: #CDD5CC;
+    --zorg-text-muted: #9BA79E;
+    --zorg-accent: #CDF75B;
+    --zorg-accent-cyan: #CDF75B;
+    --zorg-accent-emerald: #7BE0A8;
+    --zorg-accent-amber: #F2C46D;
+    --zorg-accent-rose: #FF8A5B;
   }
 
   html.dark {
     color-scheme: dark;
-    --zorg-bg-canvas: #020617;
-    --zorg-bg-surface: #090F1E;
-    --zorg-bg-elevated: #0F172A;
-    --zorg-surface-elevated: #0F172A;
-    --zorg-surface-hover: #1E293B;
-    --zorg-bg-muted: rgba(15, 23, 42, 0.75);
-    --zorg-border-subtle: rgba(30, 41, 59, 0.9);
-    --zorg-border-strong: rgba(51, 65, 85, 0.9);
-    --zorg-text-primary: #F8FAFC;
-    --zorg-text-secondary: #CBD5E1;
-    --zorg-text-muted: #94A3B8;
-    --zorg-accent-cyan: #22D3EE;
-    --zorg-accent-emerald: #10B981;
-    --zorg-accent-amber: #F59E0B;
-    --zorg-accent-rose: #F43F5E;
+    --zorg-bg-canvas: #06080A;
+    --zorg-bg-surface: #0B0F13;
+    --zorg-bg-elevated: #11171C;
+    --zorg-surface-elevated: #11171C;
+    --zorg-surface-hover: #171F25;
+    --zorg-bg-muted: rgba(11, 15, 19, 0.76);
+    --zorg-border-subtle: rgba(233, 240, 226, 0.1);
+    --zorg-border-strong: rgba(233, 240, 226, 0.2);
+    --zorg-text-primary: #F2F4EA;
+    --zorg-text-secondary: #CDD5CC;
+    --zorg-text-muted: #9BA79E;
+    --zorg-accent: #CDF75B;
+    --zorg-accent-cyan: #CDF75B;
+    --zorg-accent-emerald: #7BE0A8;
+    --zorg-accent-amber: #F2C46D;
+    --zorg-accent-rose: #FF8A5B;
   }
 
   html.light {
     color-scheme: light;
-    --zorg-bg-canvas: #F8FAFC;
-    --zorg-bg-surface: #FFFFFF;
-    --zorg-bg-elevated: #F1F5F9;
-    --zorg-surface-elevated: #F1F5F9;
-    --zorg-surface-hover: #E2E8F0;
-    --zorg-bg-muted: rgba(241, 245, 249, 0.85);
-    --zorg-border-subtle: #E2E8F0;
-    --zorg-border-strong: #CBD5E1;
-    --zorg-text-primary: #0F172A;
-    --zorg-text-secondary: #334155;
-    --zorg-text-muted: #64748B;
-    --zorg-accent-cyan: #0891B2;
-    --zorg-accent-emerald: #059669;
-    --zorg-accent-amber: #D97706;
-    --zorg-accent-rose: #E11D48;
+    --zorg-bg-canvas: #F3F0E6;
+    --zorg-bg-surface: #FBFAF4;
+    --zorg-bg-elevated: #EDE9DC;
+    --zorg-surface-elevated: #EDE9DC;
+    --zorg-surface-hover: #E3DECD;
+    --zorg-bg-muted: rgba(251, 250, 244, 0.86);
+    --zorg-border-subtle: rgba(22, 29, 20, 0.12);
+    --zorg-border-strong: rgba(22, 29, 20, 0.24);
+    --zorg-text-primary: #131A12;
+    --zorg-text-secondary: #3E4A41;
+    --zorg-text-muted: #58645B;
+    --zorg-accent: #3F5F00;
+    --zorg-accent-cyan: #3F5F00;
+    --zorg-accent-emerald: #1F6B3A;
+    --zorg-accent-amber: #8A5A00;
+    --zorg-accent-rose: #A83A16;
   }
 
   html {
@@ -173,6 +176,35 @@
   }
   html.light .text-slate-500 {
     color: #64748b !important;
+  }
+  /* Accent text colours that were tuned for the dark canvas need darkening on paper. */
+  html.light .text-emerald-300,
+  html.light .text-emerald-400,
+  html.light .text-emerald-500 {
+    color: #047857 !important;
+  }
+  html.light .text-cyan-300,
+  html.light .text-cyan-400,
+  html.light .text-cyan-500 {
+    color: #0e7490 !important;
+  }
+  html.light .text-amber-300,
+  html.light .text-amber-400,
+  html.light .text-amber-500 {
+    color: #92400e !important;
+  }
+  html.light .text-rose-300,
+  html.light .text-rose-400,
+  html.light .text-rose-500 {
+    color: #be123c !important;
+  }
+  html.light .text-indigo-300,
+  html.light .text-indigo-400 {
+    color: #4338ca !important;
+  }
+  html.light .text-sky-300,
+  html.light .text-sky-400 {
+    color: #0369a1 !important;
   }
 
   html.modern .bg-slate-950 {

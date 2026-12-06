@@ -36,7 +36,7 @@ export const SocAlertQueue: React.FC<SocAlertQueueProps> = ({ alerts }) => {
             <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto">
               <ShieldAlert className="w-5 h-5 text-slate-700" />
             </div>
-            <p className="text-[10px] font-mono text-slate-600 uppercase tracking-widest leading-relaxed">
+            <p className="text-[11px] font-mono text-slate-400 uppercase tracking-widest leading-relaxed">
               {isAr ? 'لا توجد تنبيهات نشطة' : 'No Active Alerts'}
             </p>
           </div>

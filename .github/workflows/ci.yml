@@ -65,12 +65,10 @@ jobs:
       - name: Run E2E Visual QA tests
         run: bun run test:e2e
 
-      # Diagnostic reports upload: only uploads on failure to preserve storage quota.
-      # If repository storage quota is exhausted, continue-on-error ensures diagnostic upload
-      # issues do not fail an otherwise passing test, while failed tests remain strictly blocking.
+      # Diagnostic reports upload on failure. A failed upload fails the job, so quota
+      # problems surface instead of being hidden.
       - name: Upload E2E Test Reports & Diagnostic Traces (On Failure)
         if: failure()
-        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: e2e-playwright-report
