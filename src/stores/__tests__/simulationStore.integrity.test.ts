@@ -16,6 +16,16 @@ import {
   validateCiaControls,
   calculateCiaHealth,
 } from '../../simulations/foundations/CiaTriadSimulation';
+import { simulationRegistry } from '../../simulations/registry';
+import { getLabGuide } from '../../data/labGuides';
+import {
+  COMPANION_CACHE_KEY,
+  getLabProgress,
+  getRecentLabs,
+  readCompanionStorage,
+  shouldAutoOpen,
+  useLabCompanionStore,
+} from '../labCompanionStore';
 
 describe('SimulationStore Integrity & Gating (OMEGA MAX)', () => {
   beforeEach(() => {
@@ -711,5 +721,111 @@ describe('SimulationStore Integrity & Gating (OMEGA MAX)', () => {
       expect(isSimulationId('__proto__')).toBe(false);
       expect(isSimulationId('toString')).toBe(false);
     });
+  });
+});
+
+describe('Lab Companion: guide coverage, progress separation and first visit', () => {
+  const LAB_IDS = (Object.values(simulationRegistry) as Array<{ id: string; category?: string }>)
+    .filter((item) => item.category === 'lab')
+    .map((item) => item.id);
+
+  beforeEach(() => {
+    localStorage.clear();
+    useLabCompanionStore.setState({
+      visited: {},
+      completedSteps: {},
+      dismissedAutoOpen: {},
+      isOpen: false,
+      visitedLabId: null,
+    });
+  });
+
+  it('has a distinct bilingual guide with at least three steps for all 49 labs', () => {
+    expect(LAB_IDS).toHaveLength(49);
+
+    for (const labId of LAB_IDS) {
+      const guide = getLabGuide(labId);
+      expect(guide, `missing guide for ${labId}`).toBeDefined();
+      if (!guide) continue;
+
+      expect(guide.steps.length, labId).toBeGreaterThanOrEqual(3);
+      expect(guide.goalAr.trim(), labId).not.toBe('');
+      expect(guide.goalEn.trim(), labId).not.toBe('');
+      expect(guide.goalAr, labId).not.toBe(guide.goalEn);
+      expect(guide.watchAr.length, labId).toBe(guide.watchEn.length);
+      expect(guide.tipAr.trim(), labId).not.toBe(guide.tipEn.trim());
+
+      const stepIds = guide.steps.map((step) => step.id);
+      expect(new Set(stepIds).size, labId).toBe(stepIds.length);
+      for (const step of guide.steps) {
+        expect(step.titleAr.trim(), `${labId} step titleAr`).not.toBe('');
+        expect(step.titleEn.trim(), `${labId} step titleEn`).not.toBe('');
+        expect(step.detailAr.trim(), `${labId} step detailAr`).not.toBe('');
+        expect(step.detailEn.trim(), `${labId} step detailEn`).not.toBe('');
+        expect(step.titleAr, `${labId} step title`).not.toBe(step.titleEn);
+      }
+    }
+  });
+
+  it('keeps visited status separate from completed steps and persists both', () => {
+    const store = useLabCompanionStore.getState();
+    const guide = getLabGuide('tcp');
+    expect(guide).toBeDefined();
+
+    expect(store.markVisited('tcp', 1_000)).toBe(true);
+    expect(useLabCompanionStore.getState().completedSteps.tcp).toBeUndefined();
+
+    useLabCompanionStore.getState().toggleStep('tcp', guide!.steps[0].id);
+    const afterStep = useLabCompanionStore.getState();
+    expect(afterStep.completedSteps.tcp).toEqual([guide!.steps[0].id]);
+    expect(getLabProgress(afterStep.completedSteps, 'tcp', guide!.steps.length)).toEqual({
+      completed: 1,
+      total: guide!.steps.length,
+      ratio: 1 / guide!.steps.length,
+    });
+
+    // Visiting again updates recency but never invents or clears progress.
+    expect(useLabCompanionStore.getState().markVisited('tcp', 5_000)).toBe(false);
+    const revisited = useLabCompanionStore.getState();
+    expect(revisited.visited.tcp.firstVisitedAt).toBe(1_000);
+    expect(revisited.visited.tcp.lastVisitedAt).toBe(5_000);
+    expect(revisited.completedSteps.tcp).toEqual([guide!.steps[0].id]);
+
+    const raw = JSON.parse(localStorage.getItem(COMPANION_CACHE_KEY) ?? '{}');
+    expect(raw.completedSteps.tcp).toEqual([guide!.steps[0].id]);
+    expect(readCompanionStorage().visited.tcp.lastVisitedAt).toBe(5_000);
+  });
+
+  it('allows the first-visit auto-open exactly once and honours explicit dismissal', () => {
+    expect(shouldAutoOpen('tcp', {}, {})).toBe(true);
+
+    useLabCompanionStore.getState().markVisited('tcp', 1_000);
+    const { visited } = useLabCompanionStore.getState();
+    expect(shouldAutoOpen('tcp', visited, {})).toBe(false);
+
+    // A lab never visited but explicitly dismissed stays closed.
+    expect(shouldAutoOpen('dns', {}, { dns: true })).toBe(false);
+  });
+
+  it('lists recently visited labs newest first for the resume card', () => {
+    const store = useLabCompanionStore.getState();
+    store.markVisited('tcp', 100);
+    store.markVisited('dns', 300);
+    store.markVisited('linux', 200);
+
+    const recent = getRecentLabs(useLabCompanionStore.getState().visited, 2);
+    expect(recent.map((item) => item.labId)).toEqual(['dns', 'linux']);
+    expect(getRecentLabs({}, 4)).toEqual([]);
+  });
+
+  it('resetLab clears only that lab’s completed steps', () => {
+    const store = useLabCompanionStore.getState();
+    store.toggleStep('tcp', 'tcp-1');
+    store.toggleStep('dns', 'dns-1');
+
+    useLabCompanionStore.getState().resetLab('tcp');
+    const state = useLabCompanionStore.getState();
+    expect(state.completedSteps.tcp).toBeUndefined();
+    expect(state.completedSteps.dns).toEqual(['dns-1']);
   });
 });

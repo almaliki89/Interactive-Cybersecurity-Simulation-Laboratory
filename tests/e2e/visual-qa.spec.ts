@@ -82,6 +82,13 @@ async function navigateToWorld(page: Page, worldId: string) {
   await page.evaluate(() => document.fonts.ready);
   // The visible header is the readiness signal; screenshots disable animations.
   await expect(page.locator('header')).toBeVisible({ timeout: 10000 });
+  // A lab's first visit opens the Lab Companion; dismiss it so QA captures the lab surface.
+  await page.waitForTimeout(600);
+  const closeGuide = page.getByTestId('lab-companion-close');
+  if (await closeGuide.isVisible().catch(() => false)) {
+    await closeGuide.click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(250);
+  }
 }
 
 test.describe('OMEGA Phase 4B — Real Browser Visual QA', () => {
@@ -799,4 +806,25 @@ test.describe('OMEGA Phase 4B — Real Browser Visual QA', () => {
     });
   });
 
+});
+
+test('exam sheet stays visible above the lab guide', async ({ page }) => {
+  await page.setViewportSize(VIEWPORTS.mobile);
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+
+  const examCenterStart = page.getByTestId('exam-center-start');
+  await expect(examCenterStart).toBeVisible({ timeout: 10000 });
+  await examCenterStart.click();
+
+  await expect(page.getByTestId('exam-runner')).toBeVisible({ timeout: 10000 });
+  await expect(page.getByTestId('exam-start')).toBeVisible({ timeout: 10000 });
+  await expect(page.getByTestId('exam-start')).toBeInViewport();
+
+  const bodyClasses = await page.locator('body').getAttribute('class');
+  if (bodyClasses?.includes('lab-companion-open')) {
+    await expect(page.getByTestId('exam-start')).toBeVisible();
+  }
+
+  await assertNoHorizontalOverflow(page, 'exam sheet at 390px');
 });

@@ -22,6 +22,10 @@ A production-grade, deterministic, and event-driven cybersecurity simulation pla
   - **Cloud & Kubernetes Security**: RBAC auditing, NetworkPolicy enforcement, container isolation, and admission controller validation.
 - **Simulation Engine & Clock**:
   - Authoritative virtual clock with speed scaling (0.25x to 4.0x), seeking, pause/resume, and causal event tracing.
+- **Exam Centre (Assessment Layer)**:
+  - A timed exam for every one of the 49 labs: four bilingual questions per lab, an 8-minute clock, a pass mark of 75 and automatic submission when time runs out.
+  - Labs with a registered challenge weight their verified practical work at 30%, read from the simulation state itself rather than self-report; completing the challenge is what moves the score.
+  - Every attempt is stored locally with a score out of 100, a per-skill breakdown (concepts, operations, analysis), the answers missed with explanations, and a certificate per track once every lab in that domain has passed.
 - **Bilingual Interface**:
   - Native Arabic (RTL) and English (LTR) with directional layout persistence.
 

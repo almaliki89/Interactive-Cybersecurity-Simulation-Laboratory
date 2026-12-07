@@ -45,6 +45,13 @@ async function navigateToWorld(page: Page, worldId: string) {
   console.log('[AD-E2E] navigateToWorld: goto #' + worldId);
   await page.goto(`/#${worldId}`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('header')).toBeVisible({ timeout: 15000 });
+  // Dismiss the first-visit Lab Companion so the desktop stays clickable.
+  await page.waitForTimeout(600);
+  const closeGuide = page.getByTestId('lab-companion-close');
+  if (await closeGuide.isVisible().catch(() => false)) {
+    await closeGuide.click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(250);
+  }
   await expect(page.getByTestId('cyber-range-root')).toBeVisible({ timeout: 20000 });
   await expect(page.getByTestId('nav-device-FIN-WS01')).toBeVisible({ timeout: 20000 });
 }

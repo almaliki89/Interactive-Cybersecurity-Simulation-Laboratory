@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "title": "Lab Companion — ZORG ATLAS",
+  "theme": {
+    "background": "#0a0e12",
+    "surface": "#0d1216",
+    "text": "#f2f5f0",
+    "muted": "#9aa79f",
+    "accent": "#cdf75b",
+    "accent2": "#8fafff",
+    "font": "IBM Plex Sans",
+    "heading": "Space Grotesk",
+    "style": "grid"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "kicker": "ZORG ATLAS · Learning layer",
+      "title": "Every lab now explains itself",
+      "subtitle": "A bilingual Lab Companion across 49 cybersecurity simulations",
+      "notes": "Introduce the Companion as a guide layer on top of the existing simulations: nothing in the engines was rewritten. It answers the beginner question, what do I actually do here?"
+    },
+    {
+      "layout": "statement",
+      "kicker": "The problem",
+      "title": "Beginners stop guessing what to click",
+      "highlight": "what to click",
+      "body": "Each lab now opens with a purpose, numbered actions, what to watch and a practical tip.",
+      "notes": "The previous labs were realistic but silent about intent. The Companion states the goal of the lab in plain language before the learner touches the console."
+    },
+    {
+      "layout": "metric",
+      "kicker": "Coverage",
+      "title": "Guided from the first lab to the last",
+      "stats": [
+        { "value": "49", "label": "labs with a dedicated guide" },
+        { "value": "2", "label": "languages, Arabic and English" },
+        { "value": "0", "label": "simulation engines rewritten" }
+      ],
+      "body": "Each guide is written for its own lab, not from a shared template.",
+      "notes": "Stress that the guides are lab-specific, not one template repeated. A test enforces full coverage so a new lab cannot ship without its guide."
+    },
+    {
+      "layout": "diagram",
+      "title": "One flow from landing page to finished steps",
+      "diagram": {
+        "kind": "flow",
+        "nodes": [
+          { "id": "enter", "label": "Enter a lab", "icon": "compass" },
+          { "id": "open", "label": "Guide opens once", "body": "First visit only", "icon": "book" },
+          { "id": "tick", "label": "Tick real steps", "body": "Saved locally", "icon": "check" },
+          { "id": "resume", "label": "Resume card", "body": "On the landing page", "icon": "history" }
+        ],
+        "edges": [
+          { "from": "enter", "to": "open" },
+          { "from": "open", "to": "tick" },
+          { "from": "tick", "to": "resume" }
+        ],
+        "highlight": "open"
+      },
+      "notes": "The auto-open happens exactly once per lab. After dismissal the guide is never forced again; the header keeps a Lab guide button for reopening."
+    },
+    {
+      "layout": "features",
+      "title": "Four things every guide answers",
+      "items": [
+        { "icon": "target", "title": "Why this lab", "body": "One sentence naming the skill you will practise." },
+        { "icon": "layers", "title": "What to do", "body": "Three to five numbered actions tied to the lab's own controls." },
+        { "icon": "eye", "title": "What to watch", "body": "Observations that turn clicking into understanding." },
+        { "icon": "lightbulb", "title": "Field tip", "body": "A real-world consequence worth remembering after the lab." }
+      ],
+      "notes": "These four blocks are the shared anatomy, but the content inside each one is written per lab. The tip is where the transfer to real work happens."
+    },
+    {
+      "layout": "compare",
+      "title": "From exploration to a learning path",
+      "items": [
+        {
+          "title": "Before",
+          "points": ["Open a lab and guess", "No record of what was completed", "Progress lived only in memory"]
+        },
+        {
+          "title": "With the Companion",
+          "tag": "New",
+          "points": ["Purpose and steps up front", "Persistent per-lab checklist", "Resume card shows real progress"]
+        }
+      ],
+      "notes": "This is the core shift: the laboratory still looks and behaves the same, but the learner now has a path through it and a record to return to."
+    },
+    {
+      "layout": "steps",
+      "title": "Progress that survives a refresh",
+      "items": [
+        { "title": "Visit", "body": "Opening a lab records the visit time, separate from task completion." },
+        { "title": "Complete", "body": "Ticking a step stores its id in localStorage per lab." },
+        { "title": "Return", "body": "The landing card lists recent labs newest first with completed counts." },
+        { "title": "Reset", "body": "A per-lab reset clears steps without erasing the visit record." }
+      ],
+      "notes": "Visited status and completed steps are two different things in the store, which keeps the resume card honest: opening a lab is not the same as doing it."
+    },
+    {
+      "layout": "table",
+      "title": "Coverage spans every domain",
+      "table": {
+        "columns": ["Domain", "Labs", "Example"],
+        "rows": [
+          ["Infrastructure", "18", "TCP handshake"],
+          ["Investigation", "9", "Chain of custody"],
+          ["DevSecOps", "5", "SBOM inventory"],
+          ["AppSec", "4", "SQL injection"],
+          ["Cloud & containers", "5", "IAM least privilege"],
+          ["Foundations, crypto, identity, secops", "8", "Active Directory, TLS"]
+        ],
+        "highlight": 1
+      },
+      "notes": "Counts come from the simulation registry: 49 lab entries spread across eleven domains, all covered by the guide test."
+    },
+    {
+      "layout": "closing",
+      "title": "Built, checked and ready to review",
+      "subtitle": "Type check clean · 1,079 unit tests · 42 Playwright journeys",
+      "notes": "The Companion passed the full check set on the final code, including phone and desktop layouts in Arabic and English. Nothing was committed or pushed."
+    }
+  ]
+}

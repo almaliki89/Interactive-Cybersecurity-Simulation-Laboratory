@@ -13,11 +13,17 @@ import {
   Sun,
   Workflow,
   HelpCircle,
+  ListChecks,
+  GraduationCap,
   X,
 } from 'lucide-react';
 import { useSimulationStore } from '../../stores/simulationStore';
 import { simulationRegistry } from '../../simulations/registry';
 import { GettingStartedGuide } from './GettingStartedGuide';
+import { useLabCompanionStore } from '../../stores/labCompanionStore';
+import { hasLabGuide } from '../../data/labGuides';
+import { hasLabExam } from '../../data/examIndex';
+import { useExamStore } from '../../stores/examStore';
 
 const primaryNavigation = [
   { id: 'landing', ar: 'الرئيسية', en: 'Home', icon: Compass },
@@ -164,6 +170,32 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileSidebar }) => {
         </nav>
 
         <div className="atlas-actions">
+          {hasLabGuide(activeSimulationId) && (
+            <button
+              type="button"
+              className="atlas-guide-btn atlas-labguide-btn"
+              onClick={() => useLabCompanionStore.getState().open()}
+              aria-label={isAr ? 'دليل هذا المختبر' : 'Guide for this lab'}
+              title={isAr ? 'افتح دليل المختبر خطوة بخطوة' : 'Open the step-by-step lab guide'}
+              data-testid="lab-guide-btn"
+            >
+              <ListChecks size={16} />
+              <span>{isAr ? 'دليل المختبر' : 'Lab guide'}</span>
+            </button>
+          )}
+          {hasLabExam(activeSimulationId) && (
+            <button
+              type="button"
+              className="atlas-guide-btn atlas-exam-btn"
+              onClick={() => useExamStore.getState().open(activeSimulationId)}
+              aria-label={isAr ? 'اختبر نفسك في هذا المختبر' : 'Exam on this lab'}
+              title={isAr ? 'اختبار موقوت على هذا المختبر' : 'Timed exam on this lab'}
+              data-testid="lab-exam-btn"
+            >
+              <GraduationCap size={16} />
+              <span>{isAr ? 'اختبرني' : 'Exam'}</span>
+            </button>
+          )}
           <button
             type="button"
             className="atlas-guide-btn"

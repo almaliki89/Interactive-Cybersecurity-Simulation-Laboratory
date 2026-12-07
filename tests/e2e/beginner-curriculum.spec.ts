@@ -82,6 +82,12 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
 
     // Verify inside CIA Triad Simulation Workspace
     const returnToLessonBtn = page.getByTestId('return-to-lesson-btn');
+    // First visit opens the Lab Companion as a modal; dismiss it to reach the workspace.
+    const closeLabGuide = page.getByTestId('lab-companion-close');
+    if (await closeLabGuide.isVisible().catch(() => false)) {
+      await closeLabGuide.click();
+      await page.waitForTimeout(250);
+    }
     await expect(returnToLessonBtn).toBeVisible({ timeout: 20000 });
     const validateBtn = page.getByTestId('challenge-validate-btn');
     await expect(validateBtn).toBeVisible();
@@ -231,6 +237,12 @@ test.describe('Beginner-First Curriculum E2E Journey', () => {
     await openLabL6Btn.click();
 
     const returnBtnL6 = page.getByTestId('return-to-lesson-btn');
+    // First visit opens the Lab Companion as a modal; dismiss it to reach the workspace.
+    const closeLabGuideL6 = page.getByTestId('lab-companion-close');
+    if (await closeLabGuideL6.isVisible().catch(() => false)) {
+      await closeLabGuideL6.click();
+      await page.waitForTimeout(250);
+    }
     await expect(returnBtnL6).toBeVisible({ timeout: 20000 });
     await returnBtnL6.click();
 

@@ -21,6 +21,8 @@ import { useSimulationStore, SimulationId } from '../../stores/simulationStore';
 import { CURRICULUM_LESSONS, CURRICULUM_MILESTONES } from '../../data/curriculumData';
 import { MACRO_DOMAINS } from '../../data/universeData';
 import { DomainAtlas } from './DomainAtlas';
+import { ResumeLearningCard } from './ResumeLearningCard';
+import { ExamProgressCard } from './ExamProgressCard';
 import { MacroDomainId } from '../../types/universe';
 
 type Workspace = {
@@ -389,12 +391,20 @@ export const ZorgDashboard: React.FC = () => {
         </section>
 
         <section className="atlas-section">
+          <ResumeLearningCard />
+        </section>
+
+        <section className="atlas-section">
+          <ExamProgressCard />
+        </section>
+
+        <section className="atlas-section">
           <div className="atlas-section-head">
             <div>
               <span className="atlas-kicker">{text('دليل البداية', 'GETTING STARTED')}</span>
               <h2 className="atlas-h2">{text('ثلاث خطوات، لا أكثر.', 'Three steps, nothing more.')}</h2>
             </div>
-            <button type="button" className="atlas-link" data-testid="zorg-first-step-btn" onClick={() => setActiveSimulation('lesson')}>
+            <button type="button" className="atlas-link" data-testid="zorg-first-step-btn" onClick={() => setActiveSimulation('cia_triad')}>
               {text('ابدأ الآن', 'Begin now')}
             </button>
           </div>

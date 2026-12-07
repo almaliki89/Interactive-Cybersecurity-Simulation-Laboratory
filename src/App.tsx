@@ -1,6 +1,9 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { Header } from './components/ui/Header';
 import { EnterpriseSidebar } from './components/navigation/EnterpriseSidebar';
+import { LabCompanion } from './components/labs/LabCompanion';
+
+const ExamRunner = React.lazy(() => import('./components/exams/ExamRunner').then((m) => ({ default: m.ExamRunner })));
 import { useSimulationStore, isSimulationId, simulationIdFromHash } from './stores/simulationStore';
 import { GlobalSearchModal } from './components/search/GlobalSearchModal';
 import { getRegisteredSimulation, simulationRegistry } from './simulations/registry';
@@ -227,6 +230,11 @@ export default function App() {
           </SimulationErrorBoundary>
         </main>
       </div>
+
+      <LabCompanion />
+      <React.Suspense fallback={null}>
+        <ExamRunner />
+      </React.Suspense>
     </div>
   );
 }
